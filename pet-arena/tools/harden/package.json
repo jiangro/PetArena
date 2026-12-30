@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@electron/fuses": "1.8.0",
+    "resedit": "2.0.3"
+  }
+}

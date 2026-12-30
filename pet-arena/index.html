@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桌宠擂台</title>
+<!-- 窗口、标题栏与便携程序使用同一套应龙图标。 -->
+<link rel="icon" href="/yinglong.png">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/theme.css">
+<link rel="stylesheet" href="/src/expedition.css">
+<link rel="stylesheet" href="/src/chroma.css">
+<link rel="stylesheet" href="/src/mecha.css">
+<link rel="stylesheet" href="/src/bag.css">
+<link rel="stylesheet" href="/src/pacts.css">
+<link rel="stylesheet" href="/src/strategy.css">
+<link rel="stylesheet" href="/src/battle-window.css">
+<link rel="stylesheet" href="/src/qinglan.css">
+</head>
+<body>
+<div id="root">
+  <!-- 读取进度和解码立绘期间保持透明，避免闪现空图片与错误的默认等级。 -->
+  <div id="petLayer" hidden>
+    <div id="petWrap">
+      <div id="pet">
+        <img id="petImg" class="sprite" alt="" fetchpriority="high" draggable="false">
+        <div id="rigOverlay" class="ov"></div>
+      </div>
+      <div id="deco"></div>
+      <div id="formBadge"></div>
+      <div id="idleBadge" hidden>挂机中</div>
+    </div>
+    <!-- 称号独立于立绘缩放，避免大尺寸宠物把文字顶出窗口。 -->
+    <div id="petTitle" hidden></div>
+    <div id="bubble"></div>
+  </div>
+
+  <div id="panelLayer" hidden>
+    <div class="panel-head">
+      <!-- 仅窄窗展开折叠菜单，标题栏其余区域仍可拖动。 -->
+      <button id="navToggle" aria-label="导航菜单" aria-expanded="false" aria-controls="tabs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <img class="crest" loading="lazy" src="/yinglong.png" alt="">
+      <div class="panel-title">桌宠擂台 <span class="ver"></span></div>
+      <div id="profileMini"></div><span id="lanStatus">连接中</span><button id="soundToggle" aria-label="音效偏好"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3ZM16 8q4 4 0 8m3-11q6 7 0 14"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3ZM17 9l5 6m0-6-5 6"/></svg></button>
+      <!-- 面板缩放入口保持原生尺寸，极小时也能直接还原和退出。 -->
+      <div class="battle-size" role="group" aria-label="控制面板大小">
+        <button id="pSmaller" title="缩小控制面板" aria-label="缩小控制面板">−</button>
+        <button id="pResetSize" title="还原为 840 × 620" aria-label="还原控制面板">100%</button>
+        <button id="pLarger" title="放大控制面板" aria-label="放大控制面板">+</button>
+      </div>
+      <button id="closePanel" class="icon-btn" title="回到桌面">×</button>
+    </div>
+    <div id="panelViewport"><div id="panelContent" class="panel-body">
+      <nav id="tabs" aria-label="游戏导航">
+        <button class="tab on" data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11c-2-7 3-8 3-3 0 3-2 4-3 3ZM14 8c0-5 5-4 3 3-1 1-3 0-3-3ZM5 15c-3 1-5-5-2-5 2 0 4 4 2 5ZM19 15c3 1 5-5 2-5-2 0-4 4-2 5ZM6 19c0-3 4-7 6-7s6 4 6 7-4 1-6 1-6 2-6-1Z"/></svg>宠物</button>
+        <button class="tab" data-tab="feed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18c-1 6-4 8-9 8s-8-2-9-8ZM8 22h8M7 9c-4-3 3-4 0-7M12 9c-4-3 3-4 0-7M17 9c-4-3 3-4 0-7"/></svg>喂食</button>
+        <button class="tab" data-tab="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 15a9 9 0 0 1-11-12 9.3 9.3 0 1 0 11 12ZM16 2l1.5 4L22 8l-4.5 1.5L16 14l-1.5-4.5L10 8l4.5-2Z"/></svg>挂机</button>
+        <button class="tab" data-tab="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v10H5ZM9 4a3 3 0 0 1 6 0M5 12H2v7h3m14-7h3v7h-3M8 20v-7h8v7M9 9h6"/></svg>背包</button>
+        <button class="tab" data-tab="expedition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 10 5l4 7 3-5 6 12H2ZM6 12l3 1 2-2 3 2M10 5V2h5l-1 1.7L15 5h-5"/></svg>闯关</button>
+        <button class="tab" data-tab="arena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l5 1 12 14-3 3L3 7ZM14 20l6-6M19 19l3 3M13.5 8l4-5 4-1-1 5-4.5 4M10 15l-6 6M4 15l5 5M2 22l3-3"/></svg>对战</button>
+        <button class="tab" data-tab="avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4l5 3 4-2 4 2 5-3v10l-4 5-5 2-5-2-4-5ZM6 11l4 2m8-2-4 2M11 16h2"/></svg>形象</button>
+        <button class="tab" data-tab="pacts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v6l9 9 9-9V7ZM3 7l9 4 9-4M12 11v11M8 5l8 4"/></svg>契约</button>
+        <button class="tab" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 10 1.8h4L15 4l2 .8 2.4-.5 2.2 3.6L20 10v4l1.6 2-2.2 3.6-2.4-.4-2 .8-1 2.2h-4L9 20l-2-.8-2.4.4L2.4 16 4 14v-4L2.4 8l2.2-3.7 2.4.5L9 4ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg>设置</button>
+      </nav>
+      <section id="tab-stats" class="tabpane"></section>
+      <section id="tab-feed" class="tabpane" hidden></section>
+      <section id="tab-bag" class="tabpane" hidden></section>
+      <section id="tab-idle" class="tabpane" hidden></section>
+      <!-- 广播只更新好友区，保留上方模式与配招选择。 -->
+      <section id="tab-expedition" class="tabpane" hidden></section>
+      <section id="tab-arena" class="tabpane" hidden><div id="matchDesk"></div><div id="nearby"></div></section>
+      <section id="tab-pacts" class="tabpane" hidden></section>
+      <section id="tab-avatar" class="tabpane" hidden></section>
+      <section id="tab-settings" class="tabpane" hidden></section>
+    </div></div>
+  </div>
+
+  <div id="battleLayer" hidden>
+    <!-- 标题栏保留原生拖动热区。结算界面依然可以调整窗口和还原大小。 -->
+    <div class="bhead"><b id="bMode">桌宠擂台 · 对战</b><span id="bTurn">第 1 回合</span>
+      <div class="battle-size" role="group" aria-label="对战窗口大小">
+        <button id="bSmaller" title="缩小对战窗口" aria-label="缩小对战窗口">−</button>
+        <button id="bResetSize" title="还原为 900 × 620" aria-label="还原对战窗口">100%</button>
+        <button id="bLarger" title="放大对战窗口" aria-label="放大对战窗口">+</button>
+      </div>
+    </div>
+    <!-- 视口承接窗口真实大小，战场和控制区使用同一套逻辑坐标。 -->
+    <div id="battleViewport"><div id="battleContent">
+    <div class="bhud">
+      <!-- 环形秒表只显示选招进度，正式判负仍由联机主进程裁决。 -->
+      <strong id="bClock" role="timer" aria-live="off"></strong>
+      <div class="bcard"><div class="brow"><span class="bname" id="bName0">我</span><span hidden class="talent" id="trait0"></span><span id="bHp0">0 / 0</span></div><div class="bbar" id="bBar0"><i style="width:100%"></i></div></div>
+      <div class="bcard"><div class="brow"><span class="bname" id="bName1">对手</span><span hidden class="talent" id="trait1"></span><span id="bHp1">0 / 0</span></div><div class="bbar" id="bBar1"><i style="width:100%"></i></div></div>
+    </div>
+    <div class="barena" id="bArena">
+      <div class="scene-bg" id="sceneBg"></div>
+      <div class="scene-vignette"></div>
+      <div class="scene-motes" id="sceneMotes"></div>
+      <div class="scene-banner" id="sceneBanner"></div>
+      <div id="intent" hidden></div>
+      <!-- 天气与双方队伍独立于技能画布，换宠保留原擂台。 -->
+      <div id="sky" aria-hidden="true"></div><div id="climate" hidden></div>
+      <div class="scene-tag" id="sceneTag"></div>
+      <div class="bground l"></div><div class="bground r"></div>
+      <img id="bSprite0" class="bsprite l actor0" draggable="false" alt="我方">
+      <img id="bSprite1" class="bsprite r actor1" draggable="false" alt="对手">
+      <!-- 两层画布分别承载招式与异兽光纹。 -->
+      <!-- 只在进入对战时预取技能图集，避免在桌面待机时解码整张大图。 -->
+      <img hidden id="spirits" data-src="./skills/spirit-atlas.png" alt="">
+      <div class="fxlayer classic" id="fxLayer"></div>
+      <canvas class="castLayer"></canvas><canvas class="spiritLayer"></canvas>
+    </div>
+    <div id="bench" hidden></div>
+    <div class="bctl">
+      <div class="blog" id="bLog" hidden></div>
+      <div class="bskills" id="bSkills"></div>
+      <div class="bfoot"><button id="showLog" aria-expanded="false" aria-controls="bLog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14q6-2 10 0 4-2 10 0V5q-6-1-10 1v13"/></svg> 战报</button><span id="lastAction"></span><span id="bTip">选一个技能出招</span><span><button class="btn" id="bArmor" hidden></button> <button class="btn" id="bForfeit">认输</button> <button class="btn" id="bExit">回桌面</button></span></div>
+    </div>
+    <div class="result" id="bResult" hidden>
+      <!-- 胜负图标与文字共用本机视角的结算结果。 -->
+      <img id="bResultIcon" width="68" height="68" alt="">
+      <h2 id="bResultTitle">VICTORY</h2>
+      <p id="bResultDesc"></p>
+      <div><button class="btn primary" id="bAgain">回到对战列表</button> <button class="btn" id="bBack">回到大厅</button></div>
+    </div>
+    </div></div>
+  </div>
+
+  <!-- 同一张邀请卡适配桌宠和面板，保持原窗口大小和位置。 -->
+  <dialog id="inviteCard" aria-labelledby="inviteTitle">
+    <div class="invitation-head"><b id="inviteTitle"></b><span id="inviteTime"></span></div>
+    <div class="invite-player"><img id="inviteArt" alt=""><div><b id="inviteName"></b><small id="inviteInfo"></small></div></div>
+    <p id="inviteHint"></p>
+    <div class="invite-buttons"><button id="inviteNo" class="btn" autofocus>拒绝</button>
+      <button id="inviteYes" class="btn primary">接受挑战</button></div>
+  </dialog>
+  <div id="ctxMenu" hidden>
+    <button data-act="feed">喂食</button>
+    <button data-act="idle" id="ctxIdle">开始挂机</button>
+    <button data-act="stats">属性</button>
+    <button data-act="arena">对战大厅</button>
+    <button data-act="avatar">换形象</button>
+    <button data-act="panel">游戏设置</button>
+    <button data-act="hide">暂时隐藏 10 秒</button>
+    <button data-act="quit">退出</button>
+  </div>
+
+  <!-- 启动异常时在原窗口内提示，避免透明窗口无法退出。 -->
+  <div id="bootError" class="card" role="alert" hidden>
+    <p>桌宠启动失败，请检查存档和游戏文件后重新启动。</p>
+    <button type="button" class="btn" id="bootExit">退出</button>
+  </div>
+  <div id="toast"></div>
+</div>
+<script type="module" src="/src/renderer/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* 契约页保持五个选择入口同屏，窄屏允许详情自然换行。 */
+.pact-head,.pact-head span,.pact-list button,.pact-income,.pact-more div{display:flex;align-items:center;gap:8px}
+.pact-head,.pact-task>b,.pact-task>div{display:flex;justify-content:space-between;align-items:center}
+.pact-head h3{margin:0;font-size:19px}
+.pact-head small{font-size:12px;margin-left:8px;color:#607872}
+.pact-head img{width:26px}
+.pact-head span{color:#81551f;font-size:13px;background:#fcf0d7;padding:3px 11px;border-radius:16px}
+.pact-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+.pact-list button,.pact-income button{border:1px solid #d6e0d7;border-radius:10px;padding:7px;background:#fffdf7;color:#193f39;cursor:pointer;font-weight:700}
+.pact-list button[aria-pressed=true]{background:#12473f;color:#fff5d8;border-color:#bb9755;box-shadow:inset 0 0 0 2px #15514a}
+.pact-list img{width:44%;aspect-ratio:1;object-fit:contain}
+.pact-list small{display:block;font-size:11px;opacity:.8;margin-top:4px;font-weight:500}
+.pact-list button:hover,.pact-income button:hover{border-color:#bf8b3d}
+.pact-main{display:grid;grid-template-columns:43% 1fr;background:#fffdf9;border:1px solid #dfdacc;border-radius:14px;overflow:hidden}
+.pact-art{position:relative;isolation:isolate;display:grid;justify-items:center;align-items:center;grid-template-rows:auto 1fr auto;padding:14px;background-size:cover;background-position:center;color:#ffe296}
+.pact-art:before{content:'';position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid #eccc8066;box-shadow:0 0 0 6px #ffeb9d14,0 0 38px #ffe6a14a inset;z-index:-1}
+.pact-art strong{letter-spacing:4px;font-size:20px;color:white}
+.pact-art small{letter-spacing:1px;font-size:12px;color:#ffdc8d}
+.pact-art img{width:100%;height:166px;object-fit:contain}
+.pact-art span{font-size:12px;letter-spacing:1px}
+.sealed,.locked-legend img{filter:brightness(0) saturate(0) drop-shadow(0 0 3px #ffe6a8aa);opacity:.78}
+.pact-task{padding:15px 17px;font-size:13px;align-self:center}
+.pact-task>div{color:#326b5b;padding:5px 0}
+.pact-task>b{font-size:16px;color:#173f39;margin-bottom:6px}
+.pact-task div+b{border-top:1px solid var(--line);margin-top:9px;padding-top:12px}
+.pact-task em{font-size:12px;font-weight:500;color:#946527;font-style:normal}
+.pact-task p,.pact-more p{line-height:1.6;color:#65726f;margin:6px 0 10px}
+.pact-task button+button{margin-left:6px}
+.pact-info{font-size:12px;line-height:1.6;padding:10px;background:#e6f0e9;color:#285549;border-radius:9px;margin-top:10px}
+.pact-more{margin:10px 0;padding:9px 12px;border:1px solid var(--line);background:#fff;border-radius:9px;font-size:13px}
+.pact-more summary{cursor:pointer;font-weight:bold}
+.pact-more div{padding:5px 0;line-height:1.5}
+.pact-income{font-size:13px;flex-wrap:wrap}
+.pact-income button{font-size:12px;padding:6px 10px}
+/* 获得契约时点亮剪影，称号光晕独立于异色滤镜。 */
+.pact-won .pact-art img{animation:pact-light 1.3s ease-out}
+@keyframes pact-light{0%{opacity:.25;filter:brightness(0)}55%{filter:brightness(2.5) drop-shadow(0 0 21px gold)}100%{filter:none}}
+.sovereign #petTitle{background:linear-gradient(110deg,#79441f,#ffc558,#85411b);border:1px solid #ffe4a3;color:white;text-shadow:0 1px 3px #602700;box-shadow:0 0 10px #f5b626aa}
+.sovereign #pet{filter:drop-shadow(0 0 8px #ffc442d9)}
+@media(max-width:700px){.pact-list button{gap:2px;flex-direction:column}.pact-list img{width:36px}.pact-main{grid-template-columns:38% 1fr}.pact-task{padding:10px}.pact-art{padding:8px}}
+
+/* 两种符按效果区分，确认步骤同时展示神兽名和实际扣除的数量。 */
+.seal-row,.seal-check{display:flex;gap:9px;margin:10px 0;align-items:stretch}
+.seal-row button,.seal-check{border:1px solid #b0d4cc;border-radius:11px;color:#184e4a;background:#edf8f6;padding:8px 12px;align-items:center}
+.seal-row button{display:flex;flex:1;text-align:left;font-weight:700;gap:10px;cursor:pointer}
+.seal-row [data-seal=royal],.seal-check{color:#813723;background:#fff1db;border-color:#e8bd84}
+.seal-row img{width:38px;height:40px}
+.seal-row small,.seal-check small{display:block;font-size:12px;font-weight:400;margin-top:3px}
+.seal-row button:not(:disabled):hover,.seal-row button.focus{box-shadow:inset 0 0 0 1px currentColor}
+.seal-row button:disabled{cursor:default;opacity:.62}
+.seal-check>div{flex:1}
+.seal-check .btn{white-space:nowrap}
+@media(max-width:650px){.seal-row,.seal-check{flex-wrap:wrap}.seal-row button,.seal-check>div{min-width:195px}}

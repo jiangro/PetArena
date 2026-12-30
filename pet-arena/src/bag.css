@@ -1,0 +1,102 @@
+/* 背包沿用现有松绿主题，将筛选、物品和当前穿戴放在同一屏。 */
+#tabs{overflow-y:auto}
+#petTitle{position:absolute;top:6px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:linear-gradient(125deg,#164d45,#0c312e);border:1px solid #f2cf86;color:#ffdf9d;
+  padding:4px 14px;font-size:12px;letter-spacing:2px;border-radius:15px;z-index:2;pointer-events:none}
+.bag-head,#bagGroups,.outfit,.rank-row{display:flex;align-items:center;gap:8px}
+.bag-head{height:34px;margin-bottom:14px}
+.bag-head>span,.bag-head>label{margin-left:auto;color:var(--sub);font-size:12px}
+.bag-head label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.bag-head input{accent-color:var(--orange)}
+.bag-head select,#bagSearch{font-size:12px;height:31px;border:1px solid var(--line);color:var(--ink);border-radius:8px;background:#fff;padding:4px 9px}
+#bagSearch{width:118px;user-select:text}
+.bag-head button,#bagGroups button,.outfit button,.bag-cell{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:white;font-weight:600}
+.bag-head button{padding:8px 11px;white-space:nowrap}
+/* 兑换页使用背包内的独立内容区，多种奖励按宽度换列，长码只在输入框内滚动。 */
+.gift-panel{background:white;border-radius:15px;border:1px solid var(--line);padding:18px}
+.gift-banner{background:linear-gradient(110deg,#123f38,#246458);color:#ffdfa0;padding:10px 16px;display:flex;align-items:center;gap:15px;border-radius:12px;margin-bottom:17px}
+.gift-banner img{width:66px;height:66px;object-fit:contain}
+.gift-banner h3{color:inherit;font-size:19px;margin:0 0 4px}
+.gift-banner p{font-size:12px;margin:0;color:#ebf6ed}
+.gift-panel label{font-size:13px;font-weight:600}
+#giftCode{width:100%;height:65px;resize:none;user-select:text;margin:7px 0 10px;border:1px solid #bdcfc8;background:#f7faf8;color:#153b35;border-radius:9px;padding:10px;font:12px/1.65 Consolas,monospace;overflow-wrap:anywhere}
+#giftCode:focus{outline:2px solid #478779}
+.gift-actions,.gift-item{display:flex;align-items:center;gap:9px}
+.gift-actions button{flex:none}
+#giftNotice{color:#146051;font-size:12px}
+#giftNotice.failed{color:#a43a21}
+#giftRewards:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:7px;margin-top:14px;max-height:clamp(128px,calc(100vh - 429px),260px);overflow:auto}
+.gift-item{background:#f6f4ed;border-radius:9px;padding:4px 6px;font-size:12px;gap:4px}
+.gift-item img{width:30px;height:30px;object-fit:contain}
+.gift-item b{margin-left:auto;color:#99511a}
+/* 窄窗口优先保留领取按钮和三行奖励，其余条目在清单内滚动。 */
+@media(max-height:555px){
+  .gift-panel{padding:12px}
+  .gift-banner{padding:6px 10px;margin-bottom:9px}
+  .gift-banner img{width:46px;height:46px}
+  #giftCode{height:53px;margin:4px 0;padding:6px}
+}
+.bag-head button[aria-pressed=true]{color:var(--gold);background:var(--pine);border-color:var(--pine)}
+#bagGroups{background:#e5eeea;border-radius:11px;padding:4px;gap:3px;margin-bottom:13px}
+#bagGroups button{flex:1;border-color:transparent;background:none;padding:6px 0;font-size:12px;color:var(--sub)}
+#bagGroups button[aria-pressed=true]{background:white;color:var(--orange);box-shadow:0 2px 6px #14342a14}
+#bagGroups small{margin-left:4px;opacity:.85;font-size:11px}
+.bag-split{display:grid;grid-template-columns:minmax(0,1fr) 229px;gap:14px;height:clamp(350px,calc(100vh - 275px),530px)}
+#bagGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(91px,1fr));grid-auto-rows:108px;gap:8px;overflow-y:auto;align-content:start;padding:2px 5px 3px 2px}
+.bag-cell{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;gap:3px;padding:4px}
+.bag-cell img{object-fit:contain;width:60px;height:60px;filter:drop-shadow(0 3px 3px #05232014)}
+.bag-cell small{font-size:11px;font-weight:500;color:var(--sub)}
+.bag-cell.locked img{opacity:.5;filter:grayscale(.6)}
+#tab-bag button:hover:enabled{border-color:var(--orange)}
+.bag-cell[aria-pressed=true]{background:linear-gradient(160deg,#fff9ea,#fff1cf);border-color:#c59341;box-shadow:inset 0 0 0 1px #d8ae64;color:#734d19}
+#bagDetail{border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;background:#fff;overflow:auto;text-align:center;padding-bottom:12px}
+.bag-art{background:linear-gradient(95deg,#082d38d9,#175442a8),url('/scenes/verdant-grove.webp') center 54%/cover;
+  width:100%;height:105px;flex:none;display:grid;place-items:center;position:relative}
+.bag-art:before{content:'';position:absolute;border-radius:50%;width:88px;height:88px;border:1px solid #f3cf824d;background:radial-gradient(#ffdc8a59,transparent 76%);box-shadow:0 0 0 7px #f5dc9221}
+.bag-art img{height:90px;width:90px;object-fit:contain;filter:drop-shadow(0 4px 4px #061d23aa)}
+#bagDetail h3{margin:10px 0 5px;font-size:17px}
+#bagDetail h3 small{font-size:12px;color:var(--sub)}
+#bagDetail p{margin:9px 10px;font-size:12px;line-height:1.55}
+#bagDetail>small{color:var(--orange);font-weight:700}
+#bagDetail p.bag-source{margin:3px 10px 8px;color:var(--sub);font-size:11px}
+.bag-actions{margin-top:auto;display:flex;flex-direction:column;gap:5px;width:86%}
+.bag-actions button{padding:7px 3px}
+.outfit{margin-top:12px;padding:9px 12px;border-radius:12px;background:linear-gradient(116deg,#103635,#165247);color:var(--gold)}
+.outfit>b{font-size:12px;padding:0 6px}
+.outfit button{flex:1;color:white;font-size:12px;border:1px solid #ffffff2e;background:#ffffff0b;padding:4px 2px}
+.outfit small{display:block;font-weight:400;font-size:11px;color:#a8d9c8;margin-bottom:2px}
+.bag-empty{grid-column:1/-1;display:grid;justify-items:center;gap:14px;padding-top:102px;color:var(--sub)}
+.rank-hero{border-radius:14px;padding:15px 22px;background:linear-gradient(90deg,#103635,#112f36aa 48%,#17353233),url('/scenes/astral-nexus.webp') center 46%/cover;color:white;font-size:12px}
+.rank-hero h3{color:var(--gold);margin:3px 0 6px;font-size:24px}
+.rank-list{border-radius:12px;border:1px solid var(--line);overflow:hidden;margin:12px 0;background:white}
+.rank-row{padding:11px 16px;gap:16px;border-bottom:1px solid var(--line)}
+.rank-row.me{background:var(--orange-soft)}
+.rank-row strong{min-width:30px;color:var(--orange)}
+.rank-row span,.rank-row small{color:var(--sub);font-size:12px}
+.rank-row small{margin-left:auto}
+.rank-row strong:last-child{text-align:right}
+@media(max-width:750px){
+  #tab-bag{padding:13px 12px}
+  .bag-head{height:auto;flex-wrap:wrap;gap:5px}
+  .bag-head button{padding:7px 9px;font-size:12px}
+  #bagSearch{width:94px}
+  .bag-split{grid-template-columns:minmax(0,1fr) 194px;gap:8px;height:365px}
+  .outfit{gap:5px;padding:8px}
+  .outfit>b{display:none}
+}
+/* 在系统允许的最小高度内保留操作键与穿戴栏，只滚动物品网格。 */
+@media(max-height:595px){
+  #tab-bag{padding:10px 12px}
+  .bag-head,#bagGroups{margin-bottom:7px}
+  /* 最小窗口按缩放前的可用高度布局，避免 220px 窗高把物品格压成零高。 */
+  .bag-split{height:clamp(269px,calc(var(--panel-height,100vh) - 221px),530px)}
+  .bag-art{height:60px}
+  .bag-art:before{height:50px;width:50px}
+  .bag-art img{height:54px;width:54px}
+  #bagDetail{padding-bottom:6px}
+  #bagDetail h3{font-size:14px;margin:4px 0}
+  #bagDetail p,#bagDetail .bag-source{font-size:11px;line-height:1.3;margin:4px 6px}
+  .bag-actions button{padding:5px 1px}
+  .outfit{margin-top:6px;padding:5px 8px}
+  .bag-empty{padding-top:60px}
+}

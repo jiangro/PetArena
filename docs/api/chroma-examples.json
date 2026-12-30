@@ -1,0 +1,364 @@
+{
+  "saveData": {
+    "request": [
+      {
+        "version": 1,
+        "pet": {
+          "name": "应龙",
+          "level": 50,
+          "exp": 0,
+          "element": "water",
+          "satiety": 40,
+          "intimacy": 0,
+          "branch": null,
+          "tendency": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spd": 0
+          },
+          "size": 100,
+          "tone": "none",
+          "mirror": false,
+          "showName": true,
+          "avatar": null,
+          "templateId": 6,
+          "lastSeen": 1798516085121,
+          "offlineExp": 0
+        },
+        "settings": {
+          "alwaysOnTop": true,
+          "sound": true,
+          "opacity": 1
+        },
+        "inventory": {
+          "apple": 3,
+          "jerky": 3,
+          "milk": 3,
+          "nut": 3,
+          "spicy": 2,
+          "candy": 0,
+          "rice": 1,
+          "fish": 1,
+          "peach": 1,
+          "mushroom": 1,
+          "bao": 1,
+          "honey": 1
+        },
+        "idle": {
+          "active": false,
+          "at": 1798516085121,
+          "since": 0,
+          "earned": 0
+        },
+        "expedition": {
+          "best": 100,
+          "floor": 0,
+          "boons": [],
+          "choices": [],
+          "cleared": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "bag": {
+          "stock": {
+            "chest": 1,
+            "crystal": 0
+          },
+          "issued": 1,
+          "worn": [],
+          "title": null,
+          "wins": 0,
+          "losses": 0,
+          "upset": false,
+          "clutch": false
+        },
+        "chroma": {
+          "earned": 1,
+          "beasts": {}
+        }
+      },
+      {
+        "chroma": "devour",
+        "target": 6
+      }
+    ],
+    "response": true
+  },
+  "loadSave": {
+    "request": [],
+    "response": {
+      "version": 1,
+      "pet": {
+        "name": "应龙",
+        "level": 50,
+        "exp": 0,
+        "element": "water",
+        "satiety": 40,
+        "intimacy": 0,
+        "branch": null,
+        "tendency": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spd": 0
+        },
+        "size": 100,
+        "tone": "none",
+        "mirror": false,
+        "showName": true,
+        "avatar": null,
+        "templateId": 6,
+        "lastSeen": 1798516085121,
+        "offlineExp": 0
+      },
+      "settings": {
+        "alwaysOnTop": true,
+        "sound": true,
+        "opacity": 1
+      },
+      "inventory": {
+        "apple": 3,
+        "jerky": 3,
+        "milk": 3,
+        "nut": 3,
+        "spicy": 2,
+        "candy": 0,
+        "rice": 1,
+        "fish": 1,
+        "peach": 1,
+        "mushroom": 1,
+        "bao": 1,
+        "honey": 1
+      },
+      "idle": {
+        "active": false,
+        "at": 1798516085121,
+        "since": 0,
+        "earned": 0
+      },
+      "expedition": {
+        "best": 100,
+        "floor": 0,
+        "boons": [],
+        "choices": [],
+        "cleared": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "bag": {
+        "stock": {
+          "chest": 1,
+          "crystal": 0
+        },
+        "issued": 1,
+        "worn": [],
+        "title": null,
+        "wins": 0,
+        "losses": 0,
+        "upset": false,
+        "clutch": false
+      },
+      "chroma": {
+        "earned": 1,
+        "beasts": {
+          "6": {
+            "active": true,
+            "trial": false
+          }
+        }
+      }
+    }
+  },
+  "playSolo": {
+    "request": {
+      "type": "trial",
+      "target": 6
+    },
+    "response": {
+      "match": {
+        "sides": [
+          {
+            "pet": {
+              "id": "hero",
+              "name": "应龙",
+              "level": 50,
+              "element": "water",
+              "templateId": 6,
+              "form": "lv50",
+              "hp": 293,
+              "atk": 108,
+              "def": 59,
+              "spd": 58,
+              "skills": [
+                {
+                  "id": "finalTide",
+                  "name": "终焉·潮",
+                  "element": "water",
+                  "power": 160,
+                  "accuracy": 75,
+                  "pp": 2,
+                  "priority": 0,
+                  "unlock": 45,
+                  "fx": "finalTide",
+                  "desc": "Lv.45 解锁，终焉潮灭 · 专属大招特效",
+                  "target": "enemy",
+                  "icon": "skills/finalTide.webp"
+                },
+                {
+                  "id": "chasm",
+                  "name": "深渊",
+                  "element": "water",
+                  "power": 140,
+                  "accuracy": 80,
+                  "pp": 3,
+                  "priority": 0,
+                  "unlock": 35,
+                  "fx": "chasm",
+                  "desc": "Lv.35 解锁，深渊吞没",
+                  "target": "enemy",
+                  "icon": "skills/chasm.webp"
+                },
+                {
+                  "id": "unity",
+                  "fx": "unity",
+                  "name": "万象归一",
+                  "unlock": 50,
+                  "power": 150,
+                  "accuracy": 90,
+                  "pp": 2,
+                  "priority": 0,
+                  "desc": "无视目标防御强化，护盾仍然有效。",
+                  "element": "normal",
+                  "icon": "skills/unity.webp",
+                  "target": "enemy"
+                },
+                {
+                  "id": "rage",
+                  "fx": "rage",
+                  "name": "狂暴",
+                  "unlock": 28,
+                  "power": 0,
+                  "accuracy": 100,
+                  "pp": 4,
+                  "priority": 0,
+                  "desc": "攻击提升 40%，防御下降 20%，持续 2 回合。",
+                  "element": "normal",
+                  "icon": "skills/rage.webp",
+                  "target": "self"
+                }
+              ]
+            },
+            "hp": 293,
+            "pp": [
+              2,
+              3,
+              2,
+              4
+            ],
+            "effects": {},
+            "barrier": 0
+          },
+          {
+            "pet": {
+              "id": "guardian",
+              "name": "应龙",
+              "templateId": 6,
+              "level": 50,
+              "element": "water",
+              "form": "lv40",
+              "hp": 322,
+              "atk": 82,
+              "def": 59,
+              "spd": 58,
+              "skills": [
+                {
+                  "id": "finalTide",
+                  "name": "终焉·潮",
+                  "element": "water",
+                  "power": 160,
+                  "accuracy": 75,
+                  "pp": 2,
+                  "priority": 0,
+                  "unlock": 45,
+                  "fx": "finalTide",
+                  "desc": "Lv.45 解锁，终焉潮灭 · 专属大招特效",
+                  "target": "enemy",
+                  "icon": "skills/finalTide.webp"
+                },
+                {
+                  "id": "chasm",
+                  "name": "深渊",
+                  "element": "water",
+                  "power": 140,
+                  "accuracy": 80,
+                  "pp": 3,
+                  "priority": 0,
+                  "unlock": 35,
+                  "fx": "chasm",
+                  "desc": "Lv.35 解锁，深渊吞没",
+                  "target": "enemy",
+                  "icon": "skills/chasm.webp"
+                },
+                {
+                  "id": "unity",
+                  "fx": "unity",
+                  "name": "万象归一",
+                  "unlock": 50,
+                  "power": 150,
+                  "accuracy": 90,
+                  "pp": 2,
+                  "priority": 0,
+                  "desc": "无视目标防御强化，护盾仍然有效。",
+                  "element": "normal",
+                  "icon": "skills/unity.webp",
+                  "target": "enemy"
+                },
+                {
+                  "id": "rage",
+                  "fx": "rage",
+                  "name": "狂暴",
+                  "unlock": 28,
+                  "power": 0,
+                  "accuracy": 100,
+                  "pp": 4,
+                  "priority": 0,
+                  "desc": "攻击提升 40%，防御下降 20%，持续 2 回合。",
+                  "element": "normal",
+                  "icon": "skills/rage.webp",
+                  "target": "self"
+                }
+              ]
+            },
+            "hp": 322,
+            "pp": [
+              2,
+              3,
+              2,
+              4
+            ],
+            "effects": {},
+            "barrier": 0
+          }
+        ],
+        "turn": 1,
+        "winner": null,
+        "seed": 2826275325
+      },
+      "warning": "击破应龙觉醒时的护盾　｜　六成血觉醒 · 预留破盾招式　｜　预计出招  万象归一"
+    },
+    "beforeUnlock": "Error: 请先为当前宠物吞噬逆鳞"
+  }
+}

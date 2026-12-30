@@ -1,0 +1,46 @@
+/* 形象页异色图鉴沿用面板缩放，独立显示永久进化、当前佩戴和试炼进度。 */
+#chroma{padding:14px;border-radius:16px;color:#f9edda;margin:0 0 18px;background:linear-gradient(125deg,#142935,#201d31);box-shadow:0 4px 14px #14293518}
+.rare-head,.rare-scene,.rare-buttons,.rare-head strong{display:flex;align-items:center;gap:9px}
+.rare-head{flex-wrap:wrap;margin-bottom:10px}
+.rare-head b,.rare-info b{font-size:15px;letter-spacing:1px}
+.rare-head span,#chroma small{color:#becbce;font-size:11px}
+.rare-head strong{margin-left:auto;color:#ffdc97}
+.rare-head img{width:30px}
+.rare-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#chroma button{background:#ffffff09;color:#ffefd8;border:1px solid #fff2;border-radius:9px;padding:6px;cursor:pointer;font-size:12px}
+#chroma button:hover:not(:disabled),#chroma button[aria-pressed=true]{border-color:var(--glow);background:#ffffff16}
+#chroma button:disabled{opacity:.65;cursor:default}
+.rare-list img,.rare-list b,.rare-list small{display:block}
+.rare-list img{width:100%;height:66px;object-fit:contain;margin-bottom:4px}
+.rare-scene{margin-top:10px;padding:6px;background:linear-gradient(105deg,#ffffff0d,transparent);border-radius:12px}
+.rare-focus{position:relative;width:124px;flex-shrink:0;display:grid;place-items:center}
+.rare-art{width:100%;filter:drop-shadow(0 4px 6px #0005)}
+.rare-token,.rare-burst{position:absolute;opacity:0;width:49%;z-index:1;pointer-events:none}
+.rare-burst{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid var(--glow);box-shadow:0 0 20px var(--glow),inset 0 0 20px var(--glow);background:repeating-conic-gradient(transparent 0deg 14deg,var(--glow) 15deg 16deg);mask:radial-gradient(transparent 40%,black 70%)}
+.rare-info b{color:var(--glow)}
+#chroma p{color:#d9dfdf;font-size:12px;line-height:1.6;margin:6px 0}
+.rare-buttons{flex-wrap:wrap;gap:5px}
+#chroma .rare-buttons button{padding:7px 11px}
+#chroma .rare-buttons button:first-child{background:#f9d58e;color:#372203;font-weight:700}
+@media(max-width:570px){
+  .rare-list{grid-template-columns:repeat(3,1fr)}
+  .rare-list img{height:44px}
+  .rare-focus{width:86px}
+}
+/* 试炼后光环跟随透明轮廓，不遮挡血条。各自使用独立的入场动作，保留双方朝向。 */
+.rare-aura{filter:drop-shadow(0 0 4px var(--glow)) drop-shadow(0 0 12px color-mix(in srgb,var(--glow) 65%,transparent))}
+@media(prefers-reduced-motion:no-preference){
+  .bsprite.rare-arrive{animation:var(--arrival) .85s ease-out}
+  [data-beast="6"]{--arrival:rise-tide}
+  [data-beast="7"]{--arrival:ghost-fire}
+  [data-beast="8"]{--arrival:moon-step}
+  [data-beast="9"]{--arrival:drum-strike}
+  [data-beast="10"]{--arrival:sakura}
+  [data-beast="11"]{--arrival:rainbow}
+}
+@keyframes rise-tide{from{clip-path:inset(100% 0 0);translate:0 20%}55%{translate:0 -6%;filter:brightness(1.7) drop-shadow(0 0 18px var(--glow))}to{clip-path:inset(-20%)}}
+@keyframes ghost-fire{from{opacity:0;filter:blur(12px)}55%{filter:drop-shadow(-22px 0 6px var(--glow)) drop-shadow(22px 0 6px var(--glow))}}
+@keyframes moon-step{from{opacity:0;translate:0 -17%}60%{filter:brightness(2) drop-shadow(0 10px 9px var(--glow));translate:0 3%}}
+@keyframes drum-strike{from{opacity:0;translate:0 -34%}40%{translate:0 4%;filter:brightness(2.5)}52%,70%{translate:2% 0}60%,80%{translate:-2% 0}}
+@keyframes sakura{from{clip-path:circle(0 at 55% 55%);filter:brightness(2.5)}to{clip-path:circle(90% at 55% 55%)}}
+@keyframes rainbow{from{opacity:0;translate:0 15%;filter:hue-rotate(210deg)}55%{translate:0 -9%;filter:drop-shadow(0 20px 6px var(--glow)) hue-rotate(70deg)}}

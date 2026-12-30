@@ -1,0 +1,555 @@
+{
+  "offer": {
+    "t": "matchOffer",
+    "mode": "team",
+    "profile": {
+      "id": "p1",
+      "honors": {
+        "wins": 0,
+        "losses": 0,
+        "tower": 0,
+        "bond": 0,
+        "collection": 1,
+        "title": ""
+      },
+      "name": "炽核",
+      "level": 1,
+      "templateId": 0,
+      "form": "lv1",
+      "element": "火",
+      "status": "在线",
+      "protocol": 7,
+      "variants": true,
+      "strategy": true,
+      "listening": true,
+      "version": "2.8.12"
+    },
+    "pet": {
+      "id": "p1",
+      "name": "炽核",
+      "level": 1,
+      "element": "fire",
+      "templateId": 0,
+      "form": "lv1",
+      "hp": 45,
+      "atk": 12,
+      "def": 8,
+      "spd": 10,
+      "skills": [
+        {
+          "id": "spark",
+          "name": "火花",
+          "element": "fire",
+          "power": 40,
+          "accuracy": 100,
+          "pp": 15,
+          "priority": 0,
+          "unlock": 1,
+          "fx": "spark",
+          "desc": "火属性弹丸，克制草属性",
+          "target": "enemy",
+          "icon": "skills/spark.webp"
+        },
+        {
+          "id": "tackle",
+          "name": "冲撞",
+          "element": "normal",
+          "power": 40,
+          "accuracy": 100,
+          "pp": 20,
+          "priority": 0,
+          "unlock": 1,
+          "fx": "tackle",
+          "desc": "普通属性基础攻击，稳定但威力一般",
+          "target": "enemy",
+          "icon": "skills/tackle.webp"
+        }
+      ]
+    },
+    "slots": [
+      {
+        "templateId": 6,
+        "skills": [
+          "water",
+          "tackle"
+        ]
+      },
+      {
+        "templateId": 9,
+        "skills": [
+          "boltLv1",
+          "tackle"
+        ]
+      },
+      {
+        "templateId": 10,
+        "skills": [
+          "iceLv1",
+          "tackle"
+        ]
+      }
+    ]
+  },
+  "waiting": {
+    "t": "waiting"
+  },
+  "accept": {
+    "t": "matchAccept",
+    "mode": "team",
+    "profile": {
+      "id": "p2",
+      "honors": {
+        "wins": 0,
+        "losses": 0,
+        "tower": 0,
+        "bond": 0,
+        "collection": 1,
+        "title": ""
+      },
+      "name": "炽核",
+      "level": 1,
+      "templateId": 0,
+      "form": "lv1",
+      "element": "火",
+      "status": "在线",
+      "protocol": 7,
+      "variants": true,
+      "strategy": true,
+      "listening": true,
+      "version": "2.8.12"
+    },
+    "pet": {
+      "id": "p2",
+      "name": "炽核",
+      "level": 1,
+      "element": "fire",
+      "templateId": 0,
+      "form": "lv1",
+      "hp": 45,
+      "atk": 12,
+      "def": 8,
+      "spd": 10,
+      "skills": [
+        {
+          "id": "spark",
+          "name": "火花",
+          "element": "fire",
+          "power": 40,
+          "accuracy": 100,
+          "pp": 15,
+          "priority": 0,
+          "unlock": 1,
+          "fx": "spark",
+          "desc": "火属性弹丸，克制草属性",
+          "target": "enemy",
+          "icon": "skills/spark.webp"
+        },
+        {
+          "id": "tackle",
+          "name": "冲撞",
+          "element": "normal",
+          "power": 40,
+          "accuracy": 100,
+          "pp": 20,
+          "priority": 0,
+          "unlock": 1,
+          "fx": "tackle",
+          "desc": "普通属性基础攻击，稳定但威力一般",
+          "target": "enemy",
+          "icon": "skills/tackle.webp"
+        }
+      ]
+    },
+    "slots": [
+      {
+        "templateId": 7,
+        "skills": [
+          "spark",
+          "tackle"
+        ]
+      },
+      {
+        "templateId": 8,
+        "skills": [
+          "vine",
+          "tackle"
+        ]
+      },
+      {
+        "templateId": 11,
+        "skills": [
+          "windLv1",
+          "tackle"
+        ]
+      }
+    ],
+    "seed": 123
+  },
+  "ready": {
+    "t": "ready",
+    "mode": "team",
+    "seed": 123,
+    "strategy": true,
+    "fighters": [
+      {
+        "id": "p2",
+        "name": "朱厌",
+        "templateId": 7,
+        "level": 1,
+        "element": "fire",
+        "form": "lv1",
+        "hp": 45,
+        "atk": 12,
+        "def": 8,
+        "spd": 10,
+        "skills": [
+          {
+            "id": "spark",
+            "name": "火花",
+            "element": "fire",
+            "power": 40,
+            "accuracy": 100,
+            "pp": 15,
+            "priority": 0,
+            "unlock": 1,
+            "fx": "spark",
+            "desc": "火属性弹丸，克制草属性",
+            "target": "enemy",
+            "icon": "skills/spark.webp"
+          },
+          {
+            "id": "tackle",
+            "name": "冲撞",
+            "element": "normal",
+            "power": 40,
+            "accuracy": 100,
+            "pp": 20,
+            "priority": 0,
+            "unlock": 1,
+            "fx": "tackle",
+            "desc": "普通属性基础攻击，稳定但威力一般",
+            "target": "enemy",
+            "icon": "skills/tackle.webp"
+          }
+        ]
+      },
+      {
+        "id": "p1",
+        "name": "应龙",
+        "templateId": 6,
+        "level": 1,
+        "element": "water",
+        "form": "lv1",
+        "hp": 48,
+        "atk": 10,
+        "def": 10,
+        "spd": 9,
+        "skills": [
+          {
+            "id": "water",
+            "name": "水弹",
+            "element": "water",
+            "power": 40,
+            "accuracy": 100,
+            "pp": 15,
+            "priority": 0,
+            "unlock": 1,
+            "fx": "water",
+            "desc": "水属性弹丸，克制火属性",
+            "target": "enemy",
+            "icon": "skills/water.webp"
+          },
+          {
+            "id": "tackle",
+            "name": "冲撞",
+            "element": "normal",
+            "power": 40,
+            "accuracy": 100,
+            "pp": 20,
+            "priority": 0,
+            "unlock": 1,
+            "fx": "tackle",
+            "desc": "普通属性基础攻击，稳定但威力一般",
+            "target": "enemy",
+            "icon": "skills/tackle.webp"
+          }
+        ]
+      }
+    ],
+    "teams": [
+      [
+        {
+          "id": "p2",
+          "name": "朱厌",
+          "templateId": 7,
+          "level": 1,
+          "element": "fire",
+          "form": "lv1",
+          "hp": 45,
+          "atk": 12,
+          "def": 8,
+          "spd": 10,
+          "skills": [
+            {
+              "id": "spark",
+              "name": "火花",
+              "element": "fire",
+              "power": 40,
+              "accuracy": 100,
+              "pp": 15,
+              "priority": 0,
+              "unlock": 1,
+              "fx": "spark",
+              "desc": "火属性弹丸，克制草属性",
+              "target": "enemy",
+              "icon": "skills/spark.webp"
+            },
+            {
+              "id": "tackle",
+              "name": "冲撞",
+              "element": "normal",
+              "power": 40,
+              "accuracy": 100,
+              "pp": 20,
+              "priority": 0,
+              "unlock": 1,
+              "fx": "tackle",
+              "desc": "普通属性基础攻击，稳定但威力一般",
+              "target": "enemy",
+              "icon": "skills/tackle.webp"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "name": "鹿蜀",
+          "templateId": 8,
+          "level": 1,
+          "element": "grass",
+          "form": "lv1",
+          "hp": 52,
+          "atk": 9,
+          "def": 12,
+          "spd": 8,
+          "skills": [
+            {
+              "id": "vine",
+              "name": "藤鞭",
+              "element": "grass",
+              "power": 40,
+              "accuracy": 100,
+              "pp": 15,
+              "priority": 0,
+              "unlock": 1,
+              "fx": "vine",
+              "desc": "草属性鞭击，克制水属性",
+              "target": "enemy",
+              "icon": "skills/vine.webp"
+            },
+            {
+              "id": "tackle",
+              "name": "冲撞",
+              "element": "normal",
+              "power": 40,
+              "accuracy": 100,
+              "pp": 20,
+              "priority": 0,
+              "unlock": 1,
+              "fx": "tackle",
+              "desc": "普通属性基础攻击，稳定但威力一般",
+              "target": "enemy",
+              "icon": "skills/tackle.webp"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "name": "毕方",
+          "templateId": 11,
+          "level": 1,
+          "element": "wind",
+          "form": "lv1",
+          "hp": 52,
+          "atk": 9,
+          "def": 12,
+          "spd": 8,
+          "skills": [
+            {
+              "id": "windLv1",
+              "name": "青羽",
+              "element": "wind",
+              "power": 40,
+              "accuracy": 100,
+              "pp": 15,
+              "priority": 0,
+              "unlock": 1,
+              "fx": "windLv1",
+              "desc": "风系直接攻击，克制火、雷系。",
+              "target": "enemy",
+              "icon": "skills/windLv1.webp"
+            },
+            {
+              "id": "tackle",
+              "name": "冲撞",
+              "element": "normal",
+              "power": 40,
+              "accuracy": 100,
+              "pp": 20,
+              "priority": 0,
+              "unlock": 1,
+              "fx": "tackle",
+              "desc": "普通属性基础攻击，稳定但威力一般",
+              "target": "enemy",
+              "icon": "skills/tackle.webp"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "id": "p1",
+          "name": "应龙",
+          "templateId": 6,
+          "level": 1,
+          "element": "water",
+          "form": "lv1",
+          "hp": 48,
+          "atk": 10,
+          "def": 10,
+          "spd": 9,
+          "skills": [
+            {
+              "id": "water",
+              "name": "水弹",
+              "element": "water",
+              "power": 40,
+              "accuracy": 100,
+              "pp": 15,
+              "priority": 0,
+              "unlock": 1,
+              "fx": "water",
+              "desc": "水属性弹丸，克制火属性",
+              "target": "enemy",
+              "icon": "skills/water.webp"
+            },
+            {
+              "id": "tackle",
+              "name": "冲撞",
+              "element": "normal",
+              "power": 40,
+              "accuracy": 100,
+              "pp": 20,
+              "priority": 0,
+              "unlock": 1,
+              "fx": "tackle",
+              "desc": "普通属性基础攻击，稳定但威力一般",
+              "target": "enemy",
+              "icon": "skills/tackle.webp"
+            }
+          ]
+        },
+        {
+          "id": "p1",
+          "name": "夔牛",
+          "templateId": 9,
+          "level": 1,
+          "element": "bolt",
+          "form": "lv1",
+          "hp": 45,
+          "atk": 12,
+          "def": 8,
+          "spd": 10,
+          "skills": [
+            {
+              "id": "boltLv1",
+              "name": "电芒",
+              "element": "bolt",
+              "power": 40,
+              "accuracy": 100,
+              "pp": 15,
+              "priority": 0,
+              "unlock": 1,
+              "fx": "boltLv1",
+              "desc": "雷系直接攻击，克制水、冰系。",
+              "target": "enemy",
+              "icon": "skills/boltLv1.webp"
+            },
+            {
+              "id": "tackle",
+              "name": "冲撞",
+              "element": "normal",
+              "power": 40,
+              "accuracy": 100,
+              "pp": 20,
+              "priority": 0,
+              "unlock": 1,
+              "fx": "tackle",
+              "desc": "普通属性基础攻击，稳定但威力一般",
+              "target": "enemy",
+              "icon": "skills/tackle.webp"
+            }
+          ]
+        },
+        {
+          "id": "p1",
+          "name": "九尾狐",
+          "templateId": 10,
+          "level": 1,
+          "element": "ice",
+          "form": "lv1",
+          "hp": 48,
+          "atk": 10,
+          "def": 10,
+          "spd": 9,
+          "skills": [
+            {
+              "id": "iceLv1",
+              "name": "冰棱",
+              "element": "ice",
+              "power": 40,
+              "accuracy": 100,
+              "pp": 15,
+              "priority": 0,
+              "unlock": 1,
+              "fx": "iceLv1",
+              "desc": "冰系直接攻击，克制草、风系。",
+              "target": "enemy",
+              "icon": "skills/iceLv1.webp"
+            },
+            {
+              "id": "tackle",
+              "name": "冲撞",
+              "element": "normal",
+              "power": 40,
+              "accuracy": 100,
+              "pp": 20,
+              "priority": 0,
+              "unlock": 1,
+              "fx": "tackle",
+              "desc": "普通属性基础攻击，稳定但威力一般",
+              "target": "enemy",
+              "icon": "skills/tackle.webp"
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "command": {
+    "t": "cmd",
+    "turn": 1,
+    "cmd": {
+      "type": "switch",
+      "slot": 1
+    }
+  },
+  "turn": {
+    "t": "turn",
+    "turn": 1,
+    "picks": [
+      0,
+      5
+    ],
+    "reward": null
+  }
+}

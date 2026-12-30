@@ -1,0 +1,127 @@
+/* 喂食与原色图鉴共用可滚动的选择区，详情和主要操作始终占用独立一列。 */
+#tab-feed:not([hidden]),#tab-avatar:not([hidden]){display:flex;flex-direction:column;gap:14px}
+#panelLayer .qnotice{background:#e6eee5;border-radius:7px;padding:9px 12px;color:#32635d;font-size:13px}
+.qsplit{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:16px;flex:1;min-height:310px;overflow:hidden}
+.qsplit aside,.forge-preview,.rare-scene{display:flex;flex-direction:column;align-items:center;border-radius:12px;border:1px solid #cfc4a7;background:#fffdf6;overflow:auto;text-align:center;padding-bottom:14px}
+.qsplit .qart,#bagDetail .bag-art,.rare-focus{display:grid;place-items:center;width:100%;height:154px;flex:none;background:linear-gradient(#fffffb38,#f6eeda80),var(--land) left center/cover;margin-bottom:12px}
+.qsplit .qart img{height:125px;max-width:95%;object-fit:contain;filter:drop-shadow(0 6px 4px #0c2f3440)}
+#original .qart{height:42%}#original .qart img{height:170px;max-height:100%}
+.qsplit aside p,.qsplit aside small{margin:8px 14px;font-size:13px;color:#536861}
+.qsplit aside p{line-height:1.7;text-align:left;border-top:1px solid var(--line);padding-top:12px;width:calc(100% - 28px)}
+.qsplit aside .btn{margin-top:auto;width:86%}
+.inventory{overflow-y:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:8px;padding-right:4px}
+.inventory button,#bagGrid .bag-cell,#panelLayer .pact-list button,#tab-avatar :is(.forge-grid,.rare-list) button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border:1px solid var(--line);background:#fffdf6;border-radius:9px;position:relative;height:100px;cursor:pointer;font-size:13px;color:var(--ink);padding:3px}
+.inventory button small,#bagGrid .bag-cell small{position:absolute;top:4px;right:5px;font-size:11px;color:#47615d;background:#fffdf3d6;padding:0 3px;border-radius:4px}
+.inventory img{width:60px;height:60px;object-fit:contain}
+.inventory.creatures,.forge-grid,.rare-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.creatures img{width:80px;height:80px}
+.inventory.creatures button{height:114px}
+#panelLayer :is(.inventory,#bagGrid,.forge-grid,.rare-list,.pact-list,.jstrip) button:hover:enabled{border-color:#6e9b8d}
+#panelLayer #panelContent :is(.inventory,#bagGrid,.forge-grid,.rare-list,.pact-list,.jstrip) button[aria-pressed=true]{background:#fff3d7;color:#79501f;border-color:#be8938;box-shadow:inset 0 0 0 1px #d0a45d}
+.galleryHead,.galleryTabs{display:flex;align-items:center;justify-content:space-between}
+.galleryTabs,#panelLayer .segments,#panelLayer #bagGroups{gap:2px;background:#e8e9df;border-radius:8px;padding:3px}
+.galleryTabs button,#panelLayer .segments button,#panelLayer #bagGroups button{background:none;padding:7px 13px;cursor:pointer;border:0;font-size:13px;border-radius:6px;color:#51645f}
+#panelLayer :is(.galleryTabs,.segments,#bagGroups,.jnav,.jranks) button[aria-pressed=true]{background:#17665e;color:white}
+#panelLayer #bagGroups button{padding-inline:2px}
+#tab-bag .bag-head button{background:#fffdf6;color:var(--jade);border-radius:7px}
+#tab-bag .bag-head [aria-pressed=true]{order:-1;font:700 23px var(--serif);background:none;color:var(--ink);padding-left:0;border:0}
+#tab-bag .bag-split{height:clamp(338px,calc(var(--panel-height,620px) - 267px),640px)}
+#bagGrid{grid-auto-rows:100px;gap:7px}
+#bagGrid .bag-cell{font-size:12px}
+#bagDetail{background:#fffdf6}
+#bagDetail .bag-art{height:clamp(82px,calc(var(--panel-height,620px) - 494px),160px);margin-bottom:0}
+#bagDetail .bag-art:before{display:none}
+#bagDetail .bag-art img{height:82px}
+#bagDetail h3{font-size:19px;margin:8px 0 5px}
+#bagDetail .bag-actions button{padding:7px}
+#bagDetail p{margin:6px 10px}
+#tab-bag .outfit{background:#e6eee5;color:var(--ink);padding:6px 10px}
+#tab-bag .outfit button{color:var(--ink);background:#fffdf9aa;border-color:#cad9cc}
+#tab-bag .outfit small{color:var(--muted)}
+/* 机铠和异色复用各自原有的确认及试炼按钮，左侧选宠、右侧展示详情。 */
+#tab-avatar :is(#workshop,#chroma){flex:1;min-height:350px;padding:0;margin:0;display:grid;gap:10px 16px;grid-template-columns:minmax(0,1fr) 42%;grid-template-rows:auto minmax(0,1fr) auto auto;background:transparent;color:var(--ink);box-shadow:none}
+#tab-avatar :is(.forge-title,.rare-head,.forge-parts,#workshop>small){grid-column:1/-1;margin:0}
+#tab-avatar :is(.forge-title b,.forge-title span,.rare-head strong,.rare-head span,#workshop small,#chroma small){color:#64664e}
+#tab-avatar :is(.forge-grid,.rare-list){grid-column:1;grid-row:2;align-content:start;margin:0;gap:7px;overflow-y:auto;padding-right:2px}
+#tab-avatar :is(.forge-grid,.rare-list) img{width:100%;height:69px;object-fit:contain;margin:0}
+#tab-avatar .rare-list button{height:132px}
+#tab-avatar .rare-list img{height:79px}
+#tab-avatar :is(.forge-preview,.rare-scene){grid-column:2;grid-row:2;margin:0;gap:0;min-height:0;display:flex;flex-wrap:nowrap;padding:0 0 10px;flex-direction:column;align-items:center;background:#fffdf6}
+#tab-avatar .forge-preview>img,#tab-avatar .rare-focus{width:100%;max-width:none;object-fit:contain;height:clamp(105px,calc(var(--panel-height,620px) - 460px),225px);padding:4px 0;background:linear-gradient(#fff4,#fff3),var(--land) left center/cover;flex:none;margin:0 0 6px}
+#tab-avatar .rare-art{max-height:100%;width:auto;height:clamp(94px,calc(var(--panel-height,620px) - 474px),212px)}
+#tab-avatar :is(.rare-info,.forge-preview>div){padding:2px 11px}
+#tab-avatar :is(.rare-info>b,.forge-preview h3){color:var(--ink);font:700 18px var(--serif)}
+#tab-avatar :is(.rare-info p,.forge-preview p){color:#435f59;font-size:12px;text-align:left;line-height:1.45}
+#tab-avatar :is(.forge-controls,.rare-buttons){justify-content:center;margin-top:9px}
+#tab-avatar :is(.forge-controls,.rare-buttons,.forge-title) button{background:#f6f3e8;color:var(--jade);border-color:#c1ccb9}
+#tab-avatar :is(.forge-controls,.rare-buttons) button:first-child{background:var(--jade);color:white}
+#tab-avatar .forge-parts{border-color:var(--line);background:#f0ead7;border-radius:6px}
+#tab-avatar :is(#chroma,#workshop)>p{color:var(--muted);grid-column:2;grid-row:2;align-self:center}
+/* 大厅保留竞技编队入口和连接信息，非当前模式不展开其他操作。 */
+#matchDesk .modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 2px}
+#matchDesk .modes button{height:96px;padding:12px 0 0 10px}
+#matchDesk .modes button[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px #be8a44}
+.qlineup{display:flex;align-items:center;gap:8px;border-radius:9px;padding:7px 13px;margin-bottom:12px;background:#e7efe8;border:1px solid #cbdad1;font-size:12px}
+.qlineup b{display:block;font-size:14px;margin-right:12px}
+.qlineup img{width:34px;height:34px;object-fit:contain;border-radius:6px}
+.qlineup img:first-child{width:52px;height:52px}
+#editPet{margin-left:auto;color:var(--jade)}
+#nearby .neighbor{border:0;border-radius:0;box-shadow:none;background:none;border-bottom:1px solid var(--line);padding:10px 0;margin:0}
+#nearby .neighbor .btn{min-width:76px}
+#panelLayer .jnav h3{font-size:26px;margin-right:auto}
+.jnav span{margin-left:3px}.jnav button{border-radius:7px}
+.jbody:has(.jstrip){display:grid;grid-template-columns:24% 1fr;gap:13px 16px;grid-template-rows:auto auto auto}
+#panelLayer .jstrip{grid-row:1/4;display:grid;grid-template-columns:1fr;gap:7px}
+#panelLayer .jstrip button{padding:5px;display:grid;align-items:center;grid-template-columns:39px 1fr;border-radius:8px;background:#fffdf6}
+#panelLayer .jstrip button img{height:39px;grid-row:1/3;margin:0}
+#panelLayer .jstrip button small{margin:0;color:#a66e1b}
+.jbody:has(.jstrip) .jhero{height:clamp(205px,calc(var(--panel-height,620px) - 360px),350px)}
+#panelLayer .jhero h2{font-size:30px;color:#fff8e1}
+#panelLayer .jranks,#panelLayer .jfoot{margin:0}
+#panelLayer .jranks button{padding:8px 3px}
+#panelLayer .jfoot{padding:10px;gap:5px}
+#panelLayer .jfoot button{flex:none;padding:8px 10px}
+#panelLayer .pact-list button{height:116px;gap:1px}
+#panelLayer .pact-list img{height:65px;width:100%}
+#tab-settings .card,#tab-idle .card{background-color:#fffdf8;margin-top:12px}
+#tab-settings .row,#tab-settings .ck{padding:10px 0}
+#panelLayer #idleHero{background:linear-gradient(90deg,#153634ed,#1d5451b5),var(--land) center/cover}
+@media(max-width:560px),(max-height:405px){
+  #panelLayer .tabpane:not(#tab-stats){padding:12px}
+  #panelLayer .bag-head{gap:5px;margin-bottom:6px}
+  #tab-bag .bag-head button{font-size:13px;padding:7px}
+  #panelLayer #bagGroups{margin-bottom:7px}
+  /* 为物品操作和穿戴栏保留空间，物品与说明独立滚动。 */
+  #tab-bag .bag-split{height:clamp(272px,calc(var(--panel-height) - 201px),550px)}
+  #panelLayer #bagDetail h3{font-size:17px}
+  #bagDetail p{margin:4px 6px}
+  #bagGrid{grid-template-columns:repeat(3,1fr)}
+  #bagDetail .bag-art{height:70px}
+  #bagDetail .bag-art img{height:62px}
+  .qsplit{grid-template-columns:1fr 210px;gap:10px}
+  /* 立绘压缩后，常规食物说明和确认按钮在最小窗口内也能同时看到。 */
+  .qsplit .qart,#original .qart{height:96px;margin-bottom:4px}
+  .qsplit .qart img,#original .qart img{height:90px}
+  .qsplit aside p,.qsplit aside small{margin:4px 8px;padding-top:3px}
+  .qsplit aside .btn{position:sticky;bottom:0;flex:none}
+  #tab-feed .qnotice{padding:5px 9px}
+  .inventory{grid-template-columns:repeat(3,1fr)}
+  .inventory button,.inventory.creatures button{height:97px}
+  .creatures img{height:64px}
+  /* 窄窗不让旧横排的换行规则把说明和操作挤到立绘右侧。 */
+  #tab-avatar .forge-preview>div{flex:none;width:100%}
+  #tab-avatar .forge-grid img{height:60px}
+  #tab-avatar .rare-list b{font-size:11px}
+  #tab-avatar .rare-list button{height:105px}
+  #tab-avatar .rare-list img{height:49px}
+  #matchDesk .modes button{padding-left:6px}
+  #matchDesk .modes b{font-size:16px}
+  .jnav{gap:5px}.jnav button{padding:9px}
+  #panelLayer .jhero h2{font-size:23px}
+  /* 缩小秘境路线图与图片留白，保留奖励说明和挑战入口。 */
+  #panelLayer .jstrip{gap:4px}
+  #panelLayer .jstrip button{padding:2px}
+  #panelLayer .jstrip button img{height:32px}
+  #panelLayer .jbody:has(.jstrip){row-gap:8px}
+  #panelLayer .jbody:has(.jstrip) .jhero{height:clamp(158px,calc(var(--panel-height) - 336px),280px);padding:12px 15px;margin:3px 0}
+}

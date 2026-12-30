@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- 卷轴上的不同徽记与底色用于区分试炼资格和直接签约。 -->
+  <defs>
+    <linearGradient id="ink" x2=".4" y2="1"><stop stop-color="#318995"/><stop offset="1" stop-color="#12354e"/></linearGradient>
+    <linearGradient id="foil" x2=".7" y2="1"><stop stop-color="#fff0b4"/><stop offset=".55" stop-color="#eca448"/><stop offset=".8" stop-color="#ffeaa1"/><stop offset="1" stop-color="#c47d2a"/></linearGradient>
+  </defs>
+  <g transform="rotate(10 50 50)" stroke-linejoin="round">
+    <path fill="url(#ink)" stroke="#814117" stroke-width="3" d="M21 12h58v80L50 80 21 92z"/>
+    <path fill="none" stroke="url(#foil)" stroke-width="2" d="M26 16h48v68L50 74 26 84z"/>
+    <rect x="13" y="8" width="74" height="12" rx="4" fill="url(#foil)" stroke="#834a21" stroke-width="2"/>
+    <path fill="none" stroke="#ffe5a3" stroke-width="2" d="M34 28h32M34 69h32"/>
+    <path fill="url(#foil)" d="M50 31 31 49l19 16 19-16zM50 40l10 9-10 8-10-8z" fill-rule="evenodd"/>
+  </g>
+</svg>

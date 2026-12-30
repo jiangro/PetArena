@@ -1,0 +1,966 @@
+{
+  "save": {
+    "request": [
+      {
+        "version": 1,
+        "pet": {
+          "name": "应龙",
+          "level": 50,
+          "exp": 0,
+          "element": "water",
+          "satiety": 40,
+          "intimacy": 0,
+          "branch": null,
+          "tendency": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spd": 0
+          },
+          "size": 100,
+          "tone": "none",
+          "mirror": false,
+          "showName": true,
+          "avatar": null,
+          "templateId": 6,
+          "lastSeen": 1798538424101,
+          "offlineExp": 0,
+          "loadouts": {
+            "6": [
+              "tackle",
+              "guard",
+              "rage",
+              "unity"
+            ]
+          }
+        },
+        "settings": {
+          "alwaysOnTop": true,
+          "opacity": 1,
+          "sound": true
+        },
+        "inventory": {
+          "apple": 3,
+          "jerky": 3,
+          "milk": 3,
+          "nut": 3,
+          "spicy": 2,
+          "candy": 0,
+          "rice": 1,
+          "fish": 1,
+          "peach": 1,
+          "mushroom": 1,
+          "bao": 1,
+          "honey": 1
+        },
+        "idle": {
+          "active": false,
+          "at": 1798538424101,
+          "since": 0,
+          "earned": 0
+        },
+        "workshop": {
+          "wins": 3,
+          "beasts": {}
+        }
+      },
+      {
+        "mecha": "build",
+        "target": 6
+      }
+    ],
+    "result": true,
+    "read": {
+      "version": 1,
+      "pet": {
+        "name": "应龙",
+        "level": 50,
+        "exp": 0,
+        "element": "water",
+        "satiety": 40,
+        "intimacy": 0,
+        "branch": null,
+        "tendency": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spd": 0
+        },
+        "size": 100,
+        "tone": "none",
+        "mirror": false,
+        "showName": true,
+        "avatar": null,
+        "templateId": 6,
+        "lastSeen": 1798538424101,
+        "offlineExp": 0,
+        "loadouts": {
+          "6": [
+            "tackle",
+            "guard",
+            "rage",
+            "unity"
+          ]
+        }
+      },
+      "settings": {
+        "alwaysOnTop": true,
+        "sound": true,
+        "opacity": 1
+      },
+      "inventory": {
+        "apple": 3,
+        "jerky": 3,
+        "milk": 3,
+        "nut": 3,
+        "spicy": 2,
+        "candy": 0,
+        "rice": 1,
+        "fish": 1,
+        "peach": 1,
+        "mushroom": 1,
+        "bao": 1,
+        "honey": 1
+      },
+      "idle": {
+        "active": false,
+        "at": 1798538424101,
+        "since": 0,
+        "earned": 0
+      },
+      "workshop": {
+        "wins": 3,
+        "beasts": {
+          "6": {
+            "active": true,
+            "mastered": false
+          }
+        }
+      },
+      "bag": {
+        "stock": {
+          "chest": 1,
+          "crystal": 0
+        },
+        "issued": 1,
+        "worn": [],
+        "title": null,
+        "wins": 0,
+        "losses": 0,
+        "upset": false,
+        "clutch": false
+      },
+      "chroma": {
+        "earned": 0,
+        "beasts": {}
+      },
+      "pacts": {
+        "signed": [],
+        "active": null,
+        "changed": 0,
+        "earned": 0,
+        "spent": 0,
+        "realmDay": 0,
+        "friendDay": 0
+      }
+    },
+    "repeat": "机铠等级、材料或解锁状态不符"
+  },
+  "forge": {
+    "request": {
+      "type": "forge"
+    },
+    "result": {
+      "match": {
+        "sides": [
+          {
+            "pet": {
+              "id": "hero",
+              "name": "应龙",
+              "level": 50,
+              "element": "water",
+              "templateId": 6,
+              "form": "lv50",
+              "hp": 322,
+              "atk": 119,
+              "def": 65,
+              "spd": 64,
+              "skills": [
+                {
+                  "id": "tackle",
+                  "name": "冲撞",
+                  "element": "normal",
+                  "power": 40,
+                  "accuracy": 100,
+                  "pp": 20,
+                  "priority": 0,
+                  "unlock": 1,
+                  "fx": "tackle",
+                  "desc": "普通属性基础攻击，稳定但威力一般",
+                  "target": "enemy",
+                  "icon": "skills/tackle.webp"
+                },
+                {
+                  "id": "guard",
+                  "fx": "guard",
+                  "name": "防御姿态",
+                  "unlock": 3,
+                  "power": 0,
+                  "accuracy": 100,
+                  "pp": 8,
+                  "priority": 2,
+                  "desc": "本回合受到的直接伤害降低 50%。",
+                  "element": "normal",
+                  "icon": "skills/guard.webp",
+                  "target": "self"
+                },
+                {
+                  "id": "rage",
+                  "fx": "rage",
+                  "name": "狂暴",
+                  "unlock": 28,
+                  "power": 0,
+                  "accuracy": 100,
+                  "pp": 4,
+                  "priority": 0,
+                  "desc": "攻击提升 40%，防御下降 20%，持续 2 回合。",
+                  "element": "normal",
+                  "icon": "skills/rage.webp",
+                  "target": "self"
+                },
+                {
+                  "id": "unity",
+                  "fx": "unity",
+                  "name": "万象归一",
+                  "unlock": 50,
+                  "power": 150,
+                  "accuracy": 90,
+                  "pp": 2,
+                  "priority": 0,
+                  "desc": "无视目标防御强化，护盾仍然有效。",
+                  "element": "normal",
+                  "icon": "skills/unity.webp",
+                  "target": "enemy"
+                }
+              ]
+            },
+            "hp": 322,
+            "pp": [
+              20,
+              8,
+              4,
+              2
+            ],
+            "effects": {},
+            "barrier": 0,
+            "entered": true
+          },
+          {
+            "pet": {
+              "id": "guardian",
+              "name": "巡轨兽",
+              "templateId": 2,
+              "level": 50,
+              "element": "water",
+              "form": "lv50",
+              "hp": 329,
+              "atk": 81,
+              "def": 59,
+              "spd": 58,
+              "skills": [
+                {
+                  "id": "strike",
+                  "name": "齿轮冲击",
+                  "fx": "struggle",
+                  "element": "normal",
+                  "unlock": 1,
+                  "power": 50,
+                  "accuracy": 100,
+                  "priority": 0,
+                  "pp": 99,
+                  "desc": "所有招式耗尽后可用，不消耗 PP。",
+                  "target": "enemy",
+                  "icon": ""
+                }
+              ]
+            },
+            "hp": 329,
+            "pp": [
+              99
+            ],
+            "effects": {},
+            "barrier": 0,
+            "entered": true
+          }
+        ],
+        "turn": 1,
+        "winner": null,
+        "seed": 2319282339,
+        "field": {
+          "active": [
+            0,
+            0
+          ],
+          "remaining": 3,
+          "weather": "water"
+        }
+      },
+      "warning": "齿轮冲击"
+    }
+  },
+  "master": {
+    "request": {
+      "type": "master",
+      "target": 6
+    },
+    "result": {
+      "match": {
+        "sides": [
+          {
+            "pet": {
+              "id": "hero",
+              "name": "应龙",
+              "level": 50,
+              "element": "water",
+              "templateId": 6,
+              "form": "lv50",
+              "hp": 322,
+              "atk": 119,
+              "def": 65,
+              "spd": 64,
+              "skills": [
+                {
+                  "id": "tackle",
+                  "name": "冲撞",
+                  "element": "normal",
+                  "power": 40,
+                  "accuracy": 100,
+                  "pp": 20,
+                  "priority": 0,
+                  "unlock": 1,
+                  "fx": "tackle",
+                  "desc": "普通属性基础攻击，稳定但威力一般",
+                  "target": "enemy",
+                  "icon": "skills/tackle.webp"
+                },
+                {
+                  "id": "guard",
+                  "fx": "guard",
+                  "name": "防御姿态",
+                  "unlock": 3,
+                  "power": 0,
+                  "accuracy": 100,
+                  "pp": 8,
+                  "priority": 2,
+                  "desc": "本回合受到的直接伤害降低 50%。",
+                  "element": "normal",
+                  "icon": "skills/guard.webp",
+                  "target": "self"
+                },
+                {
+                  "id": "rage",
+                  "fx": "rage",
+                  "name": "狂暴",
+                  "unlock": 28,
+                  "power": 0,
+                  "accuracy": 100,
+                  "pp": 4,
+                  "priority": 0,
+                  "desc": "攻击提升 40%，防御下降 20%，持续 2 回合。",
+                  "element": "normal",
+                  "icon": "skills/rage.webp",
+                  "target": "self"
+                },
+                {
+                  "id": "unity",
+                  "fx": "unity",
+                  "name": "万象归一",
+                  "unlock": 50,
+                  "power": 150,
+                  "accuracy": 90,
+                  "pp": 2,
+                  "priority": 0,
+                  "desc": "无视目标防御强化，护盾仍然有效。",
+                  "element": "normal",
+                  "icon": "skills/unity.webp",
+                  "target": "enemy"
+                }
+              ]
+            },
+            "hp": 322,
+            "pp": [
+              20,
+              8,
+              4,
+              2
+            ],
+            "effects": {},
+            "barrier": 0,
+            "entered": true
+          },
+          {
+            "pet": {
+              "id": "guardian",
+              "name": "天工演武机",
+              "templateId": 0,
+              "level": 50,
+              "element": "fire",
+              "form": "lv50",
+              "hp": 372,
+              "atk": 83,
+              "def": 57,
+              "spd": 59,
+              "skills": [
+                {
+                  "id": "strike",
+                  "name": "齿轮冲击",
+                  "fx": "struggle",
+                  "element": "normal",
+                  "unlock": 1,
+                  "power": 38,
+                  "accuracy": 100,
+                  "priority": 0,
+                  "pp": 99,
+                  "desc": "所有招式耗尽后可用，不消耗 PP。",
+                  "target": "enemy",
+                  "icon": ""
+                }
+              ]
+            },
+            "hp": 372,
+            "pp": [
+              99
+            ],
+            "effects": {},
+            "barrier": 0,
+            "entered": true
+          }
+        ],
+        "turn": 1,
+        "winner": null,
+        "seed": 2319282339,
+        "field": {
+          "active": [
+            0,
+            0
+          ],
+          "remaining": 3,
+          "weather": "water"
+        }
+      },
+      "warning": "试炼目标 · 接住重击并反击"
+    }
+  },
+  "early": "机铠能量不足或已使用",
+  "cast": {
+    "request": {
+      "type": "cast",
+      "turn": 3,
+      "slot": 0,
+      "armor": true
+    },
+    "result": {
+      "match": {
+        "sides": [
+          {
+            "pet": {
+              "id": "hero",
+              "name": "应龙",
+              "level": 50,
+              "element": "water",
+              "templateId": 6,
+              "form": "lv50",
+              "hp": 322,
+              "atk": 119,
+              "def": 65,
+              "spd": 64,
+              "skills": [
+                {
+                  "id": "tackle",
+                  "name": "冲撞",
+                  "element": "normal",
+                  "power": 40,
+                  "accuracy": 100,
+                  "pp": 20,
+                  "priority": 0,
+                  "unlock": 1,
+                  "fx": "tackle",
+                  "desc": "普通属性基础攻击，稳定但威力一般",
+                  "target": "enemy",
+                  "icon": "skills/tackle.webp"
+                },
+                {
+                  "id": "guard",
+                  "fx": "guard",
+                  "name": "防御姿态",
+                  "unlock": 3,
+                  "power": 0,
+                  "accuracy": 100,
+                  "pp": 8,
+                  "priority": 2,
+                  "desc": "本回合受到的直接伤害降低 50%。",
+                  "element": "normal",
+                  "icon": "skills/guard.webp",
+                  "target": "self"
+                },
+                {
+                  "id": "rage",
+                  "fx": "rage",
+                  "name": "狂暴",
+                  "unlock": 28,
+                  "power": 0,
+                  "accuracy": 100,
+                  "pp": 4,
+                  "priority": 0,
+                  "desc": "攻击提升 40%，防御下降 20%，持续 2 回合。",
+                  "element": "normal",
+                  "icon": "skills/rage.webp",
+                  "target": "self"
+                },
+                {
+                  "id": "unity",
+                  "fx": "unity",
+                  "name": "万象归一",
+                  "unlock": 50,
+                  "power": 150,
+                  "accuracy": 90,
+                  "pp": 2,
+                  "priority": 0,
+                  "desc": "无视目标防御强化，护盾仍然有效。",
+                  "element": "normal",
+                  "icon": "skills/unity.webp",
+                  "target": "enemy"
+                }
+              ]
+            },
+            "hp": 279,
+            "pp": [
+              17,
+              8,
+              4,
+              2
+            ],
+            "effects": {},
+            "barrier": 0,
+            "entered": true
+          },
+          {
+            "pet": {
+              "id": "guardian",
+              "name": "天工演武机",
+              "templateId": 0,
+              "level": 50,
+              "element": "fire",
+              "form": "lv50",
+              "hp": 372,
+              "atk": 83,
+              "def": 57,
+              "spd": 59,
+              "skills": [
+                {
+                  "id": "strike",
+                  "name": "齿轮冲击",
+                  "fx": "struggle",
+                  "element": "normal",
+                  "unlock": 1,
+                  "power": 38,
+                  "accuracy": 100,
+                  "priority": 0,
+                  "pp": 99,
+                  "desc": "所有招式耗尽后可用，不消耗 PP。",
+                  "target": "enemy",
+                  "icon": ""
+                }
+              ]
+            },
+            "hp": 232,
+            "pp": [
+              96
+            ],
+            "effects": {},
+            "barrier": 0,
+            "entered": true
+          }
+        ],
+        "turn": 4,
+        "winner": null,
+        "seed": 1885090909,
+        "field": {
+          "active": [
+            0,
+            0
+          ],
+          "remaining": 0
+        }
+      },
+      "warning": "✓ 目标完成，击败演武机",
+      "steps": [
+        {
+          "side": 0,
+          "log": "机铠启动 · 回潮壁",
+          "hp": [
+            279,
+            305
+          ]
+        },
+        {
+          "side": 0,
+          "log": "应龙 · 冲撞　暴击 −51",
+          "skill": {
+            "id": "tackle",
+            "name": "冲撞",
+            "element": "normal",
+            "power": 40,
+            "accuracy": 100,
+            "pp": 20,
+            "priority": 0,
+            "unlock": 1,
+            "fx": "tackle",
+            "desc": "普通属性基础攻击，稳定但威力一般",
+            "target": "enemy",
+            "icon": "skills/tackle.webp"
+          },
+          "missed": false,
+          "hp": [
+            279,
+            254
+          ]
+        },
+        {
+          "side": 1,
+          "log": "天工演武机 · 重击　−0 护盾抵挡 43",
+          "skill": {
+            "id": "strike",
+            "name": "重击",
+            "fx": "struggle",
+            "element": "normal",
+            "unlock": 1,
+            "power": 80,
+            "accuracy": 100,
+            "priority": 0,
+            "pp": 99,
+            "desc": "所有招式耗尽后可用，不消耗 PP。",
+            "target": "enemy",
+            "icon": ""
+          },
+          "missed": false,
+          "hp": [
+            279,
+            254
+          ]
+        },
+        {
+          "side": 0,
+          "log": "回潮壁 · 反击 −22",
+          "hp": [
+            279,
+            232
+          ]
+        }
+      ]
+    }
+  },
+  "finish": {
+    "request": {
+      "type": "cast",
+      "turn": 6,
+      "slot": 3
+    },
+    "result": {
+      "match": {
+        "sides": [
+          {
+            "pet": {
+              "id": "hero",
+              "name": "应龙",
+              "level": 50,
+              "element": "water",
+              "templateId": 6,
+              "form": "lv50",
+              "hp": 322,
+              "atk": 119,
+              "def": 65,
+              "spd": 64,
+              "skills": [
+                {
+                  "id": "tackle",
+                  "name": "冲撞",
+                  "element": "normal",
+                  "power": 40,
+                  "accuracy": 100,
+                  "pp": 20,
+                  "priority": 0,
+                  "unlock": 1,
+                  "fx": "tackle",
+                  "desc": "普通属性基础攻击，稳定但威力一般",
+                  "target": "enemy",
+                  "icon": "skills/tackle.webp"
+                },
+                {
+                  "id": "guard",
+                  "fx": "guard",
+                  "name": "防御姿态",
+                  "unlock": 3,
+                  "power": 0,
+                  "accuracy": 100,
+                  "pp": 8,
+                  "priority": 2,
+                  "desc": "本回合受到的直接伤害降低 50%。",
+                  "element": "normal",
+                  "icon": "skills/guard.webp",
+                  "target": "self"
+                },
+                {
+                  "id": "rage",
+                  "fx": "rage",
+                  "name": "狂暴",
+                  "unlock": 28,
+                  "power": 0,
+                  "accuracy": 100,
+                  "pp": 4,
+                  "priority": 0,
+                  "desc": "攻击提升 40%，防御下降 20%，持续 2 回合。",
+                  "element": "normal",
+                  "icon": "skills/rage.webp",
+                  "target": "self"
+                },
+                {
+                  "id": "unity",
+                  "fx": "unity",
+                  "name": "万象归一",
+                  "unlock": 50,
+                  "power": 150,
+                  "accuracy": 90,
+                  "pp": 2,
+                  "priority": 0,
+                  "desc": "无视目标防御强化，护盾仍然有效。",
+                  "element": "normal",
+                  "icon": "skills/unity.webp",
+                  "target": "enemy"
+                }
+              ]
+            },
+            "hp": 224,
+            "pp": [
+              16,
+              8,
+              4,
+              0
+            ],
+            "effects": {},
+            "barrier": 0,
+            "entered": true
+          },
+          {
+            "pet": {
+              "id": "guardian",
+              "name": "天工演武机",
+              "templateId": 0,
+              "level": 50,
+              "element": "fire",
+              "form": "lv50",
+              "hp": 372,
+              "atk": 83,
+              "def": 57,
+              "spd": 59,
+              "skills": [
+                {
+                  "id": "strike",
+                  "name": "齿轮冲击",
+                  "fx": "struggle",
+                  "element": "normal",
+                  "unlock": 1,
+                  "power": 38,
+                  "accuracy": 100,
+                  "priority": 0,
+                  "pp": 99,
+                  "desc": "所有招式耗尽后可用，不消耗 PP。",
+                  "target": "enemy",
+                  "icon": ""
+                }
+              ]
+            },
+            "hp": 0,
+            "pp": [
+              94
+            ],
+            "effects": {},
+            "barrier": 0,
+            "entered": true
+          }
+        ],
+        "turn": 6,
+        "winner": 0,
+        "seed": 3013590342,
+        "field": {
+          "active": [
+            0,
+            0
+          ],
+          "remaining": 0
+        }
+      },
+      "steps": [
+        {
+          "side": 0,
+          "log": "应龙 · 万象归一　−62",
+          "skill": {
+            "id": "unity",
+            "fx": "unity",
+            "name": "万象归一",
+            "unlock": 50,
+            "power": 150,
+            "accuracy": 90,
+            "pp": 2,
+            "priority": 0,
+            "desc": "无视目标防御强化，护盾仍然有效。",
+            "element": "normal",
+            "icon": "skills/unity.webp",
+            "target": "enemy"
+          },
+          "missed": false,
+          "hp": [
+            224,
+            0
+          ]
+        },
+        {
+          "side": 0,
+          "log": "应龙 获胜",
+          "hp": [
+            224,
+            0
+          ]
+        }
+      ],
+      "save": {
+        "version": 1,
+        "pet": {
+          "name": "应龙",
+          "level": 50,
+          "exp": 0,
+          "element": "water",
+          "satiety": 40,
+          "intimacy": 0,
+          "branch": null,
+          "tendency": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spd": 0
+          },
+          "size": 100,
+          "tone": "none",
+          "mirror": false,
+          "showName": true,
+          "avatar": null,
+          "templateId": 6,
+          "lastSeen": 1798538424101,
+          "offlineExp": 0,
+          "loadouts": {
+            "6": [
+              "tackle",
+              "guard",
+              "rage",
+              "unity"
+            ]
+          }
+        },
+        "settings": {
+          "alwaysOnTop": true,
+          "sound": true,
+          "opacity": 1
+        },
+        "inventory": {
+          "apple": 3,
+          "jerky": 3,
+          "milk": 3,
+          "nut": 3,
+          "spicy": 2,
+          "candy": 0,
+          "rice": 1,
+          "fish": 1,
+          "peach": 1,
+          "mushroom": 1,
+          "bao": 1,
+          "honey": 1
+        },
+        "idle": {
+          "active": false,
+          "at": 1798538424101,
+          "since": 0,
+          "earned": 0
+        },
+        "workshop": {
+          "wins": 3,
+          "beasts": {
+            "6": {
+              "active": true,
+              "mastered": true
+            }
+          }
+        },
+        "bag": {
+          "stock": {
+            "chest": 1,
+            "crystal": 0
+          },
+          "issued": 1,
+          "worn": [],
+          "title": null,
+          "wins": 0,
+          "losses": 0,
+          "upset": false,
+          "clutch": false
+        },
+        "chroma": {
+          "earned": 0,
+          "beasts": {}
+        },
+        "pacts": {
+          "signed": [],
+          "active": null,
+          "changed": 0,
+          "earned": 0,
+          "spent": 0,
+          "realmDay": 0,
+          "friendDay": 0
+        },
+        "expedition": {
+          "cleared": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "best": 0,
+          "floor": 0,
+          "boons": [],
+          "choices": []
+        }
+      },
+      "message": "精通完成 · 已解锁机铠入场与待机特效"
+    }
+  },
+  "profile": {
+    "skins": "40000000000",
+    "colors": "000000",
+    "honors": {
+      "wins": 0,
+      "losses": 0,
+      "tower": 0,
+      "bond": 0,
+      "collection": 1,
+      "title": ""
+    },
+    "name": "应龙",
+    "level": 50,
+    "templateId": 6,
+    "form": "lv50",
+    "element": "水",
+    "status": "在线"
+  }
+}

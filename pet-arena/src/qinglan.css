@@ -1,0 +1,92 @@
+@import './qinglan-home.css';
+@import './qinglan-pages.css';
+@import './qinglan-battle.css';
+/* 仅面板采用纸色，桌面透明窗口和宠物的合成方式保持不变。 */
+#panelLayer,#battleLayer{--ink:#17383a;--paper:#faf7ed;--jade:#0d6964;--muted:#607470;--line:#dbd7c4;--serif:STKaiti,KaiTi,SimSun,serif;color:var(--ink);font:14px/1.5 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;background:var(--paper);border:none}
+#panelLayer{--land:url('/scenes/qinglan.jpg')}
+#panelLayer [hidden],#battleLayer [hidden]{display:none!important}
+#panelLayer *{scrollbar-width:thin;scrollbar-color:#b3c3b9 transparent}
+.panel-head,.bhead{height:48px;flex:none;background:linear-gradient(110deg,#112f32,#174746 62%,#113638);border-bottom:1px solid #dcb568a3}
+.panel-head .crest{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px #e5c27d}
+.panel-title{font:700 22px var(--serif);color:#ffebbb}
+.panel-title .ver{display:none}
+#lanStatus{font-size:12px;color:#d2e2dd;white-space:nowrap}
+#lanStatus:before{content:'';display:inline-block;width:6px;height:6px;background:#5cd7a5;box-shadow:0 0 7px #54ebad80;border-radius:50%;margin:0 7px 2px}
+#lanStatus.offline:before{background:#ffd399}
+#profileMini{opacity:.9;margin-right:14px}
+#panelLayer:has(#tab-stats:not([hidden])) #profileMini{visibility:hidden}
+#panelLayer svg,#showLog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;flex:none}
+#navToggle,#soundToggle,#showLog,#tab-stats button:not(.btn,.learn,.move,.switch,.element){border:0;background:none;padding:0;cursor:pointer}
+#navToggle,#soundToggle,#showLog,#tab-stats button{cursor:pointer;-webkit-app-region:no-drag}
+#soundToggle{display:flex;margin:0 4px}
+#soundToggle[aria-pressed=true] svg+svg,#soundToggle[aria-pressed=false] svg:first-child,#navToggle{display:none}
+#tabs{width:111px;display:flex;flex-direction:column;padding:15px 8px 12px;gap:5px;background:linear-gradient(180deg,#102f33,#164b4b 77%,#133434)}
+#tabs .tab{height:42px;flex:none;justify-content:center;gap:11px;border-radius:7px;margin:0;padding:0;font-size:15px;letter-spacing:1px;font-weight:400}
+#tabs .tab.on{color:#183a39;font-weight:700;background:linear-gradient(115deg,#f9e6af,#e1b66d);box-shadow:inset 0 0 0 1px #f5d9a0,inset 0 0 0 3px #99631636,0 3px 8px #08202155}
+#tabs .tab:nth-child(5),#tabs .tab:nth-child(7){margin-top:15px;position:relative}
+#tabs .tab:nth-child(5):before,#tabs .tab:nth-child(7):before{content:'';position:absolute;inset:-10px 0 auto;height:1px;background:linear-gradient(90deg,transparent,#bbbe9680,transparent)}
+#tabs .tab:last-child{margin-top:auto}
+.tabpane{background:radial-gradient(ellipse at 40% 0,#fffefa,#f6f2e6);min-width:0}
+#panelLayer h3,#panelLayer h2{font:700 22px/1.4 var(--serif);color:var(--ink);margin:0}
+#panelLayer .tabpane>h3,.galleryHead h3,#panelLayer .desk-top h3,#panelLayer .pact-head h3{font-size:27px}
+#panelLayer .btn{padding:8px 14px;background:#fcfaf2;border:1px solid #a7bcb0;color:#18685f}
+#panelLayer .btn.primary,.bfoot #bArmor{background:linear-gradient(#208076,#10615c);color:#fff8df;box-shadow:0 3px 6px #184d4719,inset 0 0 0 1px #19574e,inset 0 0 0 3px #9cd6b840;border-color:#19574e}
+#panelLayer button:focus-visible,#battleLayer button:focus-visible{outline:2px solid #d89e45;outline-offset:-2px}
+#panelLayer button:enabled:hover{filter:brightness(1.05)}
+/* 主页保留短名字字号，长昵称只占剩余宽度，精确数值和形态加成分别展示。 */
+#tab-stats{padding:0;position:relative}
+#tab-stats :is(.gauge,.trait,.identity,.stageinfo,.pair,.move,.switch,.qtitle button,.pair button,.quick button,#moreStats){display:flex;align-items:center}
+#tab-stats .hero{height:clamp(328px,60%,435px)}
+#tab-stats .profile-art{background:none;border:0;padding:0;margin:0;object-fit:contain;display:block;box-shadow:none;width:87%;height:86%}
+#tab-stats .switch{gap:6px}
+#tab-stats .switch svg{width:15px}
+#tab-stats .profile{padding:26px 31px 0 10px;align-self:center;min-width:0;margin-bottom:23px}
+#tab-stats .identity h1{font:700 40px/1.2 var(--serif);margin:0;overflow:hidden;text-overflow:ellipsis}
+#tab-stats .identity strong{white-space:nowrap}
+#tab-stats .element{color:#226888;background:#e1eff3;border:1px solid #97bdca;border-radius:5px;padding:2px 7px;font-size:12px;white-space:nowrap}
+#tab-stats .stageinfo{margin-top:6px;letter-spacing:0;gap:8px;flex-wrap:wrap}
+#tab-stats #evolveLink{font-weight:bold;color:#ac441c}
+#moreStats{width:100%;justify-content:space-between;color:var(--jade);font-size:12px;margin-top:6px}
+#tab-stats .stats{margin:12px 0 14px;gap:12px 23px}
+#tab-stats .stats .skin-plus{display:inline;font:600 11px Arial;margin-left:3px;color:var(--jade)}
+#tab-stats .trait,#tab-stats .trait+p{margin-bottom:0}
+#tab-stats .lower{min-height:205px}
+#tab-stats .lower section{min-width:0}
+#tab-stats .pair button{font-size:14px;justify-content:center;gap:7px;padding:0;height:37px}
+#tab-stats .qtitle button{color:var(--jade);font-size:13px}
+#tab-stats .move{color:var(--ink);font-size:14px}
+#tab-stats .move small{color:var(--muted);font-size:12px}
+#tab-stats .move em{font-size:11px;bottom:10px}
+#tab-stats .move img{object-fit:contain}
+.sheet{position:absolute;inset:0;display:grid;place-items:center;background:#0a25338a;z-index:5}
+.sheet>div{background:var(--paper);padding:18px;width:min(610px,94%);max-height:94%;overflow:auto;border-radius:12px;border:1px solid #ccac70}
+#tab-stats #training{margin:0;padding:0;border:0;border-radius:0}
+.sheet .card,.sheet .skill-list{margin-top:9px}
+#learn .slots{position:sticky;top:-18px;padding:9px 0;z-index:1;background:var(--paper)}
+#learn .slots button.btn{padding:6px 8px}
+/* 小窗口保留原生标题栏和可点击入口，常用操作独立排列。 */
+@media(max-width:560px),(max-height:405px){
+  #panelLayer .panel-head{height:30px;gap:6px;padding:3px 7px}
+  .panel-title{font-size:15px}
+  #panelLayer .crest,#lanStatus,#soundToggle{display:none}
+  #profileMini{font-size:10px;margin-right:0}
+  #navToggle{display:flex}
+  #panelLayer #tabs{display:none}
+  #panelLayer.navOpen #tabs{display:grid;grid-template-columns:repeat(3,1fr);position:absolute;inset:0;width:100%;z-index:10;padding:12px;gap:10px}
+  #tabs .tab:nth-child(n){height:auto;margin:0;font-size:22px;background-color:#ffffff0c}
+  #tabs .tab:before{display:none}
+  #tabs .tab svg{width:24px;height:24px}
+  #tab-stats .hero{height:calc(100% - 83px);grid-template-columns:48% 52%}
+  #tab-stats .hero:before{background:linear-gradient(90deg,transparent 30%,#f8f6eb 52%),var(--land) left center/100% 100%}
+  #tab-stats .profile{padding:10px 24px 0 7px}
+  #tab-stats .lower,#tab-stats .trait,#tab-stats .trait+p{display:none}
+  #tab-stats .identity h1{font-size:38px}
+  #tab-stats .stats{font-size:19px;padding:20px 0;gap:16px}
+  #tab-stats .stats b{font-size:24px}
+  #tab-stats .stageinfo,#tab-stats #moreStats,#tab-stats .element{font-size:17px}
+  #tab-stats .quick{display:flex;align-items:center;justify-content:space-evenly;height:83px}
+  #tab-stats .quick button{font-size:20px;color:var(--jade);padding:15px 7px;gap:5px}
+  #tab-stats .quick svg{width:23px;height:23px}
+  #tab-stats .switch{height:38px;font-size:18px;bottom:9px}
+  #tab-stats .profile-art{height:82%}
+}

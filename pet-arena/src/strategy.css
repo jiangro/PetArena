@@ -1,0 +1,71 @@
+/* 三宠编队沿用大厅的擂台背景，金色框标明当前正在编辑的位置。 */
+.modes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.modes button{height:70px;padding-left:10px}
+.formation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.formation button{position:relative;overflow:hidden;border-radius:10px;background-size:cover;
+  color:#fff;text-align:left;padding:9px 12px;line-height:1.6}
+.formation button[aria-pressed=true]{box-shadow:0 0 0 2px #f9faf7,0 0 0 4px #cb8b2d}
+.formation button img{width:50%;height:98%;object-fit:contain;position:absolute;right:0;bottom:0}
+.formation b{display:block;font-size:14px}
+.formation small,.formation span{font-size:11px;color:#ffe1a7}
+.trait-info,.formation-tip{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;
+  border-radius:8px;background:#e2eee8;color:#284e47;margin:10px 0;padding:7px 10px}
+.formation-tip small,.trait-info small{margin-left:auto;color:#54736b}
+#matchDesk .recruits button{height:47px}
+.recruits img{height:41px}
+@media(max-width:730px){
+  .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modes button{height:56px}
+  .formation button{padding:6px}
+  .formation b{font-size:12px}
+  .formation button img{width:43%}
+  .recruits{grid-template-columns:repeat(4,1fr)}
+}
+/* 出战席固定在战场下沿，自己的后备可点击，倒下的队员保留空生命条。 */
+#bench:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:7px 15px;background:#0e302e}
+#bench>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#bench button{display:flex;gap:5px;align-items:center;padding:3px 6px;border:1px solid #ffffff30;
+  font-size:12px;color:#f6fcf5;background:#1b4945;border-radius:8px;text-align:left}
+#bench button:disabled{opacity:1;cursor:default}
+#bench button:enabled{cursor:pointer;background:#146454;border-color:#59b19a}
+#bench button:enabled:hover{background:#227b69;box-shadow:0 0 0 1px #acf5de}
+#bench button[aria-pressed=true]{background:#433e29;border-color:#dba853;color:#ffe09b}
+#bench img{width:36px;height:36px;object-fit:contain}
+#bench span{flex:1;white-space:nowrap}
+#bench small{color:#f4d593;margin-left:4px}
+#bench i{display:block;margin-top:4px;border-radius:5px;height:4px;background:linear-gradient(to right,#77d7a7 var(--life),#071e20 var(--life))}
+#bench button:has(i[style="--life:0%"]){filter:grayscale(1);opacity:.6}
+.talent{font-size:11px;margin:0 12px 0 auto;color:#f8d08f;cursor:help}
+.bskill{position:relative}
+.call-sky{position:absolute;top:6px;right:7px;font-size:10px;color:#115b62}
+.bskill:has(.call-sky) em{align-self:end}
+#climate{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:8;pointer-events:none;
+  color:#fff4d4;background:#082426d9;border:1px solid #d2e7d858;border-radius:20px;font-size:12px;padding:5px 15px}
+#battleLayer:has(#bench:not([hidden])) .bsprite{height:min(225px,79%);width:min(225px,30%)}
+/* 气候粒子独立于技能画布和命中判定，切换天气立即移除上一组。 */
+#sky{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#sky i{position:absolute;top:0;width:4px;height:4px;border-radius:50%;background:#f6fcff;opacity:.72;
+  box-shadow:0 0 8px currentColor;animation:fall 3.4s linear infinite}
+#sky i:nth-child(odd){opacity:.4;animation-duration:2.3s}
+#sky[data-kind=water]{background:linear-gradient(#15447766,#0e4c7311)}
+#sky[data-kind=water] i{width:1px;height:38px;color:#92ddff;background:linear-gradient(transparent,#99e5ff);animation:rainfall .8s linear infinite}
+#sky[data-kind=bolt]{background:linear-gradient(#512b8966,transparent)}
+#sky[data-kind=bolt] i{background:#c9baff;width:3px;height:52px;clip-path:polygon(100% 0,50% 50%,100% 50%,0 100%,35% 55%,0 55%);animation:flashBolt 2.4s infinite}
+#sky[data-kind=ice]{background:linear-gradient(#b7e9ff50,transparent)}
+#sky[data-kind=fire]{background:radial-gradient(ellipse at 50% 0,#ffd3686b,transparent 75%)}
+#sky[data-kind=fire] i,#sky[data-kind=grass] i{animation-direction:reverse;color:#ffb652;background:currentColor}
+#sky[data-kind=grass]{background:linear-gradient(transparent,#1ed97933)}
+#sky[data-kind=grass] i{color:#a2f591;height:9px;border-radius:100% 0}
+#sky[data-kind=wind] i{width:95px;height:2px;background:linear-gradient(to right,transparent,#bcffe9);animation:windRush 1.9s linear infinite;top:var(--altitude)}
+/* 幽夜的星点上浮，晨曦垂下光束，金鸣落下菱形铜片。 */
+#sky[data-kind=dark]{background:radial-gradient(ellipse at top,#7943b748,#19073644)}
+#sky[data-kind=dark] i{color:#dd9aff;background:currentColor;animation-direction:reverse}
+#sky[data-kind=light]{background:linear-gradient(#ffeaa555,transparent)}
+#sky[data-kind=light] i{width:3px;height:40px;color:#fcf4ac;background:linear-gradient(transparent,#fffcd3,transparent)}
+#sky[data-kind=metal]{background:linear-gradient(#ac651449,transparent)}
+#sky[data-kind=metal] i{width:9px;height:15px;background:linear-gradient(135deg,#fff2a0,#c56614);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+@keyframes fall{from{transform:translate(30px,-15px)}to{transform:translate(-30px,420px)}}
+@keyframes rainfall{from{transform:translate(45px,-45px) rotate(14deg)}to{transform:translate(-65px,430px) rotate(14deg)}}
+@keyframes windRush{from{transform:translateX(-950px)}to{transform:translateX(950px)}}
+@keyframes flashBolt{0%,35%,100%{opacity:0}20%{opacity:.8;transform:scale(3,2) translateY(22px)}}
+@media(prefers-reduced-motion:reduce){#sky i{display:none}}

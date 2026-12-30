@@ -1,0 +1,668 @@
+{
+  "playSolo": [
+    {
+      "action": {
+        "type": "pact",
+        "target": 14
+      },
+      "result": {
+        "match": {
+          "sides": [
+            {
+              "pet": {
+                "id": "hero",
+                "name": "鹿蜀",
+                "level": 50,
+                "element": "grass",
+                "templateId": 8,
+                "form": "lv50",
+                "hp": 444,
+                "atk": 343,
+                "def": 208,
+                "spd": 208,
+                "skills": [
+                  {
+                    "id": "finalBloom",
+                    "name": "终焉·芽",
+                    "element": "grass",
+                    "power": 160,
+                    "accuracy": 75,
+                    "pp": 2,
+                    "priority": 0,
+                    "unlock": 45,
+                    "fx": "finalBloom",
+                    "desc": "Lv.45 解锁，终焉绽放 · 专属大招特效",
+                    "target": "enemy",
+                    "icon": "skills/finalBloom.webp"
+                  },
+                  {
+                    "id": "canopy",
+                    "name": "森罗",
+                    "element": "grass",
+                    "power": 140,
+                    "accuracy": 80,
+                    "pp": 3,
+                    "priority": 0,
+                    "unlock": 35,
+                    "fx": "canopy",
+                    "desc": "Lv.35 解锁，森罗万象",
+                    "target": "enemy",
+                    "icon": "skills/canopy.webp"
+                  },
+                  {
+                    "id": "unity",
+                    "fx": "unity",
+                    "name": "万象归一",
+                    "unlock": 50,
+                    "power": 150,
+                    "accuracy": 90,
+                    "pp": 2,
+                    "priority": 0,
+                    "desc": "无视目标防御强化，护盾仍然有效。",
+                    "element": "normal",
+                    "icon": "skills/unity.webp",
+                    "target": "enemy"
+                  },
+                  {
+                    "id": "rage",
+                    "fx": "rage",
+                    "name": "狂暴",
+                    "unlock": 28,
+                    "power": 0,
+                    "accuracy": 100,
+                    "pp": 4,
+                    "priority": 0,
+                    "desc": "攻击提升 40%，防御下降 20%，持续 2 回合。",
+                    "element": "normal",
+                    "icon": "skills/rage.webp",
+                    "target": "self"
+                  }
+                ]
+              },
+              "hp": 444,
+              "pp": [
+                2,
+                3,
+                2,
+                4
+              ],
+              "effects": {},
+              "barrier": 0,
+              "entered": true
+            },
+            {
+              "pet": {
+                "id": "guardian",
+                "name": "饕餮",
+                "templateId": 14,
+                "level": 50,
+                "element": "metal",
+                "form": "lv50",
+                "hp": 367,
+                "atk": 108,
+                "def": 59,
+                "spd": 58,
+                "skills": [
+                  {
+                    "id": "metalLv45",
+                    "name": "终焉·万鼎归炉",
+                    "element": "metal",
+                    "power": 160,
+                    "accuracy": 75,
+                    "pp": 2,
+                    "priority": 0,
+                    "unlock": 45,
+                    "fx": "metalLv45",
+                    "desc": "金系直接攻击，克制暗、水、雷系。",
+                    "target": "enemy",
+                    "icon": "skills/metalLv45.webp"
+                  },
+                  {
+                    "id": "metalLv35",
+                    "name": "洪钟震",
+                    "element": "metal",
+                    "power": 140,
+                    "accuracy": 80,
+                    "pp": 3,
+                    "priority": 0,
+                    "unlock": 35,
+                    "fx": "metalLv35",
+                    "desc": "金系直接攻击，克制暗、水、雷系。",
+                    "target": "enemy",
+                    "icon": "skills/metalLv35.webp"
+                  },
+                  {
+                    "id": "unity",
+                    "fx": "unity",
+                    "name": "万象归一",
+                    "unlock": 50,
+                    "power": 150,
+                    "accuracy": 90,
+                    "pp": 2,
+                    "priority": 0,
+                    "desc": "无视目标防御强化，护盾仍然有效。",
+                    "element": "normal",
+                    "icon": "skills/unity.webp",
+                    "target": "enemy"
+                  },
+                  {
+                    "id": "rage",
+                    "fx": "rage",
+                    "name": "狂暴",
+                    "unlock": 28,
+                    "power": 0,
+                    "accuracy": 100,
+                    "pp": 4,
+                    "priority": 0,
+                    "desc": "攻击提升 40%，防御下降 20%，持续 2 回合。",
+                    "element": "normal",
+                    "icon": "skills/rage.webp",
+                    "target": "self"
+                  }
+                ]
+              },
+              "hp": 367,
+              "pp": [
+                2,
+                3,
+                2,
+                4
+              ],
+              "effects": {},
+              "barrier": 0,
+              "entered": true
+            }
+          ],
+          "turn": 1,
+          "winner": null,
+          "seed": 1015568748,
+          "field": {
+            "active": [
+              0,
+              0
+            ],
+            "remaining": 0
+          }
+        },
+        "warning": "距离吞噬还有 2 回合　｜　预计出招  万象归一"
+      }
+    },
+    {
+      "action": {
+        "type": "cast",
+        "turn": 1,
+        "slot": 0
+      },
+      "result": {
+        "match": {
+          "sides": [
+            {
+              "pet": {
+                "id": "hero",
+                "name": "鹿蜀",
+                "level": 50,
+                "element": "grass",
+                "templateId": 8,
+                "form": "lv50",
+                "hp": 444,
+                "atk": 343,
+                "def": 208,
+                "spd": 208,
+                "skills": [
+                  {
+                    "id": "finalBloom",
+                    "name": "终焉·芽",
+                    "element": "grass",
+                    "power": 160,
+                    "accuracy": 75,
+                    "pp": 2,
+                    "priority": 0,
+                    "unlock": 45,
+                    "fx": "finalBloom",
+                    "desc": "Lv.45 解锁，终焉绽放 · 专属大招特效",
+                    "target": "enemy",
+                    "icon": "skills/finalBloom.webp"
+                  },
+                  {
+                    "id": "canopy",
+                    "name": "森罗",
+                    "element": "grass",
+                    "power": 140,
+                    "accuracy": 80,
+                    "pp": 3,
+                    "priority": 0,
+                    "unlock": 35,
+                    "fx": "canopy",
+                    "desc": "Lv.35 解锁，森罗万象",
+                    "target": "enemy",
+                    "icon": "skills/canopy.webp"
+                  },
+                  {
+                    "id": "unity",
+                    "fx": "unity",
+                    "name": "万象归一",
+                    "unlock": 50,
+                    "power": 150,
+                    "accuracy": 90,
+                    "pp": 2,
+                    "priority": 0,
+                    "desc": "无视目标防御强化，护盾仍然有效。",
+                    "element": "normal",
+                    "icon": "skills/unity.webp",
+                    "target": "enemy"
+                  },
+                  {
+                    "id": "rage",
+                    "fx": "rage",
+                    "name": "狂暴",
+                    "unlock": 28,
+                    "power": 0,
+                    "accuracy": 100,
+                    "pp": 4,
+                    "priority": 0,
+                    "desc": "攻击提升 40%，防御下降 20%，持续 2 回合。",
+                    "element": "normal",
+                    "icon": "skills/rage.webp",
+                    "target": "self"
+                  }
+                ]
+              },
+              "hp": 444,
+              "pp": [
+                1,
+                3,
+                2,
+                4
+              ],
+              "effects": {},
+              "barrier": 0,
+              "entered": true
+            },
+            {
+              "pet": {
+                "id": "guardian",
+                "name": "饕餮",
+                "templateId": 14,
+                "level": 50,
+                "element": "metal",
+                "form": "lv50",
+                "hp": 367,
+                "atk": 108,
+                "def": 59,
+                "spd": 58,
+                "skills": [
+                  {
+                    "id": "metalLv45",
+                    "name": "终焉·万鼎归炉",
+                    "element": "metal",
+                    "power": 160,
+                    "accuracy": 75,
+                    "pp": 2,
+                    "priority": 0,
+                    "unlock": 45,
+                    "fx": "metalLv45",
+                    "desc": "金系直接攻击，克制暗、水、雷系。",
+                    "target": "enemy",
+                    "icon": "skills/metalLv45.webp"
+                  },
+                  {
+                    "id": "metalLv35",
+                    "name": "洪钟震",
+                    "element": "metal",
+                    "power": 140,
+                    "accuracy": 80,
+                    "pp": 3,
+                    "priority": 0,
+                    "unlock": 35,
+                    "fx": "metalLv35",
+                    "desc": "金系直接攻击，克制暗、水、雷系。",
+                    "target": "enemy",
+                    "icon": "skills/metalLv35.webp"
+                  },
+                  {
+                    "id": "unity",
+                    "fx": "unity",
+                    "name": "万象归一",
+                    "unlock": 50,
+                    "power": 150,
+                    "accuracy": 90,
+                    "pp": 2,
+                    "priority": 0,
+                    "desc": "无视目标防御强化，护盾仍然有效。",
+                    "element": "normal",
+                    "icon": "skills/unity.webp",
+                    "target": "enemy"
+                  },
+                  {
+                    "id": "rage",
+                    "fx": "rage",
+                    "name": "狂暴",
+                    "unlock": 28,
+                    "power": 0,
+                    "accuracy": 100,
+                    "pp": 4,
+                    "priority": 0,
+                    "desc": "攻击提升 40%，防御下降 20%，持续 2 回合。",
+                    "element": "normal",
+                    "icon": "skills/rage.webp",
+                    "target": "self"
+                  }
+                ]
+              },
+              "hp": 0,
+              "pp": [
+                2,
+                3,
+                2,
+                4
+              ],
+              "effects": {},
+              "barrier": 0,
+              "entered": true
+            }
+          ],
+          "turn": 1,
+          "winner": 0,
+          "seed": 3027450565,
+          "field": {
+            "active": [
+              0,
+              0
+            ],
+            "remaining": 0
+          }
+        },
+        "steps": [
+          {
+            "side": 0,
+            "log": "鹿蜀 · 终焉·芽　−367 · ×1.5",
+            "skill": {
+              "id": "finalBloom",
+              "name": "终焉·芽",
+              "element": "grass",
+              "power": 160,
+              "accuracy": 75,
+              "pp": 2,
+              "priority": 0,
+              "unlock": 45,
+              "fx": "finalBloom",
+              "desc": "Lv.45 解锁，终焉绽放 · 专属大招特效",
+              "target": "enemy",
+              "icon": "skills/finalBloom.webp"
+            },
+            "missed": false,
+            "hp": [
+              444,
+              0
+            ]
+          },
+          {
+            "side": 0,
+            "log": "鹿蜀 获胜",
+            "missed": false,
+            "hp": [
+              444,
+              0
+            ]
+          }
+        ],
+        "save": {
+          "version": 1,
+          "pet": {
+            "name": "鹿蜀",
+            "level": 50,
+            "exp": 0,
+            "element": "grass",
+            "satiety": 40,
+            "intimacy": 0,
+            "branch": "flame",
+            "tendency": {
+              "hp": 30,
+              "atk": 30,
+              "def": 30,
+              "spd": 30
+            },
+            "size": 100,
+            "tone": "none",
+            "mirror": false,
+            "showName": true,
+            "avatar": null,
+            "templateId": 8,
+            "lastSeen": 1798444800000,
+            "offlineExp": 0
+          },
+          "settings": {
+            "alwaysOnTop": true,
+            "opacity": 1,
+            "sound": true
+          },
+          "inventory": {
+            "apple": 3,
+            "jerky": 3,
+            "milk": 3,
+            "nut": 3,
+            "spicy": 2,
+            "candy": 0,
+            "rice": 1,
+            "fish": 1,
+            "peach": 1,
+            "mushroom": 1,
+            "bao": 1,
+            "honey": 1
+          },
+          "idle": {
+            "active": false,
+            "at": 1798444800000,
+            "since": 0,
+            "earned": 0
+          },
+          "expedition": {
+            "best": 30,
+            "floor": 0,
+            "boons": [],
+            "choices": [],
+            "cleared": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "pacts": {
+            "signed": [
+              14
+            ],
+            "active": null,
+            "changed": 0,
+            "earned": 3,
+            "spent": 0,
+            "realmDay": 0,
+            "friendDay": 0
+          }
+        },
+        "message": "契约成立 · 饕餮 · 山海召唤令 +3"
+      }
+    }
+  ],
+  "saveData": {
+    "data": {
+      "version": 1,
+      "pet": {
+        "name": "鹿蜀",
+        "level": 50,
+        "exp": 0,
+        "element": "metal",
+        "satiety": 40,
+        "intimacy": 0,
+        "branch": "flame",
+        "tendency": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spd": 30
+        },
+        "size": 100,
+        "tone": "none",
+        "mirror": false,
+        "showName": true,
+        "avatar": null,
+        "templateId": 14,
+        "lastSeen": 1798444805000,
+        "offlineExp": 0
+      },
+      "settings": {
+        "alwaysOnTop": true,
+        "opacity": 1,
+        "sound": true
+      },
+      "inventory": {
+        "apple": 3,
+        "jerky": 3,
+        "milk": 3,
+        "nut": 3,
+        "spicy": 2,
+        "candy": 0,
+        "rice": 1,
+        "fish": 1,
+        "peach": 1,
+        "mushroom": 1,
+        "bao": 1,
+        "honey": 1
+      },
+      "idle": {
+        "active": false,
+        "at": 1798444800000,
+        "since": 0,
+        "earned": 0
+      },
+      "expedition": {
+        "best": 30,
+        "floor": 0,
+        "boons": [],
+        "choices": [],
+        "cleared": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pacts": {
+        "signed": [
+          14
+        ],
+        "active": null,
+        "changed": 0,
+        "earned": 3,
+        "spent": 0,
+        "realmDay": 0,
+        "friendDay": 0
+      }
+    },
+    "action": {
+      "summon": 14
+    },
+    "result": true
+  },
+  "loadSave": {
+    "version": 1,
+    "pet": {
+      "name": "鹿蜀",
+      "level": 50,
+      "exp": 0,
+      "element": "metal",
+      "satiety": 40,
+      "intimacy": 0,
+      "branch": "flame",
+      "tendency": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spd": 30
+      },
+      "size": 100,
+      "tone": "none",
+      "mirror": false,
+      "showName": true,
+      "avatar": null,
+      "templateId": 14,
+      "lastSeen": 1798444805000,
+      "offlineExp": 0,
+      "satietyAt": 1798444800000
+    },
+    "settings": {
+      "alwaysOnTop": true,
+      "sound": true,
+      "opacity": 1
+    },
+    "inventory": {
+      "apple": 3,
+      "jerky": 3,
+      "milk": 3,
+      "nut": 3,
+      "spicy": 2,
+      "candy": 0,
+      "rice": 1,
+      "fish": 1,
+      "peach": 1,
+      "mushroom": 1,
+      "bao": 1,
+      "honey": 1
+    },
+    "idle": {
+      "active": false,
+      "at": 1798444800000,
+      "since": 0,
+      "earned": 0
+    },
+    "expedition": {
+      "best": 30,
+      "floor": 0,
+      "boons": [],
+      "choices": [],
+      "cleared": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "pacts": {
+      "signed": [
+        14
+      ],
+      "active": 14,
+      "changed": 1798444805000,
+      "earned": 3,
+      "spent": 0,
+      "realmDay": 0,
+      "friendDay": 0
+    },
+    "bag": {
+      "stock": {
+        "chest": 1,
+        "crystal": 0
+      },
+      "issued": 1,
+      "worn": [],
+      "title": null,
+      "wins": 0,
+      "losses": 0,
+      "upset": false,
+      "clutch": false
+    },
+    "chroma": {
+      "earned": 0,
+      "beasts": {}
+    }
+  }
+}

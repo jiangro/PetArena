@@ -1,0 +1,8 @@
+# 源码自动识别文本，二进制设计文件必须按原字节保留。
+* text=auto
+*.miora binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.mp4 binary

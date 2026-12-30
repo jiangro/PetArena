@@ -1,0 +1,7 @@
+/* 扫码区独立保留白色静区，缩放面板时不挤压批准与关闭操作。 */
+#phonePanel p{margin:8px 0;color:#486862;font-size:13px}
+#phonePanel strong{font:700 24px Georgia;letter-spacing:6px;margin-right:20px}
+#phonePanel button{margin:3px}
+.phoneCode{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phoneCode img{width:225px;height:225px;image-rendering:pixelated}
+.phoneCode div{flex:1;min-width:180px}

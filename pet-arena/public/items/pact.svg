@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- 山海召唤令，金边青玉与双山纹，保持小尺寸下的轮廓。 -->
+  <defs>
+    <linearGradient id="gold" x2=".4" y2="1"><stop stop-color="#ffe297"/><stop offset=".5" stop-color="#bc7022"/><stop offset=".7" stop-color="#fff4ae"/><stop offset="1" stop-color="#ac5720"/></linearGradient>
+    <linearGradient id="jade" x2=".5" y2="1"><stop stop-color="#60c6aa"/><stop offset=".55" stop-color="#136158"/><stop offset="1" stop-color="#092f36"/></linearGradient>
+  </defs>
+  <path fill="#b93d22" d="M44 69 36 95l12-6 4 9 10-28z"/>
+  <path fill="url(#gold)" stroke="#713918" stroke-width="2" d="M50 3 82 20 87 55 50 86 13 55 18 20Z"/>
+  <path fill="url(#jade)" stroke="#73391e" stroke-width="2" d="M50 12 75 25 79 52 50 76 21 52 25 25Z"/>
+  <path fill="none" stroke="url(#gold)" stroke-width="4" d="M26 50 40 31 57 54 69 37 76 49M30 55l20-8 19 8-19 14z"/>
+  <circle fill="#fff1bd" cx="55" cy="29" r="5"/>
+</svg>

@@ -1,0 +1,142 @@
+{
+  "preview": {
+    "rewards": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3
+    ],
+    "exp": 0
+  },
+  "claim": {
+    "rewards": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3
+    ],
+    "exp": 0,
+    "save": {
+      "version": 1,
+      "pet": {
+        "name": "炽核",
+        "level": 1,
+        "exp": 0,
+        "element": "fire",
+        "satiety": 40,
+        "intimacy": 0,
+        "branch": null,
+        "tendency": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spd": 0
+        },
+        "size": 100,
+        "tone": "none",
+        "mirror": false,
+        "showName": true,
+        "avatar": null,
+        "templateId": 0,
+        "lastSeen": 1798502400000,
+        "offlineExp": 0
+      },
+      "settings": {
+        "alwaysOnTop": true,
+        "opacity": 1,
+        "sound": true
+      },
+      "inventory": {
+        "apple": 3,
+        "jerky": 3,
+        "milk": 3,
+        "nut": 3,
+        "spicy": 2,
+        "candy": 0,
+        "rice": 1,
+        "fish": 1,
+        "peach": 1,
+        "mushroom": 1,
+        "bao": 1,
+        "honey": 1
+      },
+      "idle": {
+        "active": false,
+        "at": 1798502400000,
+        "since": 0,
+        "earned": 0
+      },
+      "bag": {
+        "stock": {
+          "chest": 1,
+          "crystal": 0
+        },
+        "issued": 1,
+        "worn": [],
+        "title": null,
+        "wins": 0,
+        "losses": 0,
+        "upset": false,
+        "clutch": false,
+        "gifts": {
+          "ids": [
+            "0123456789abcdef0123456789abcdef"
+          ],
+          "chest": 0,
+          "crystal": 0,
+          "parts": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "pacts": {
+        "signed": [],
+        "active": null,
+        "changed": 0,
+        "earned": 0,
+        "spent": 0,
+        "realmDay": 0,
+        "friendDay": 0
+      }
+    }
+  },
+  "repeat": "Error: GIFT_USED"
+}

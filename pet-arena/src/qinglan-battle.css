@@ -1,0 +1,84 @@
+/* 血条叠在场地上方，保留特效画布和宠物脚下的原有坐标系。 */
+#battleLayer .bhead{background:linear-gradient(105deg,#102e32,#164845);border-bottom:1px solid #af895b;color:#c5dfd8}
+/* 迷你窗口缩短标题栏，把空间让给宠物和技能。 */
+@media(max-width:660px),(max-height:450px){
+  #battleLayer .bhead{height:32px}
+}
+#bTurn{margin-right:auto;letter-spacing:1px}
+.bhud{position:absolute;z-index:10;inset:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) 116px minmax(0,1fr);align-items:center;background:none;gap:0;padding:14px 18px}
+.bcard{position:relative;padding:12px 15px;border:1px solid #e6c89266;border-radius:11px;background:#122a3ce8;backdrop-filter:none}
+.bcard .brow{font-size:15px;margin-bottom:9px;font-weight:600}
+.bbar{background:#051923}
+.bcard:last-child .bbar:not(.low,.danger) i{background:linear-gradient(90deg,#ec8848,#ffdc88)}
+.bcard .talent{position:absolute;left:0;top:calc(100% + 5px);margin:0;pointer-events:auto;padding:4px 9px;border-radius:5px;background:#0e2438db}
+.bcard:last-child .talent{right:0;left:auto}
+#battleContent .bsprite{width:min(310px,33%);height:min(310px,64%)}
+#battleContent .bsprite.l{left:calc(22.3% - min(155px,16.5%))}
+#battleContent .bsprite.r{right:calc(22.3% - min(155px,16.5%))}
+#battleLayer:has(#bench:not([hidden])) #battleContent .bsprite{height:min(280px,62%)}
+.scene-banner{top:32%}
+.scene-tag{top:auto;bottom:5px;right:6px}
+#climate,#intent{top:91px;white-space:nowrap}
+#intent{left:50%;transform:translateX(-50%);text-align:center}
+/* 环形进度只在秒数变化时刷新，不使用持续旋转或滤镜动画。 */
+#bClock{grid-column:2;grid-row:1;justify-self:center;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:12px;background:#102c3aeb;border-radius:18px;color:#ffe0a0;padding:7px 9px}
+#bClock:empty{visibility:hidden}
+#bClock.timed{--rim:#ffdc8b;--face:#122a3b;width:66px;height:66px;padding:0;border-radius:50%;background:radial-gradient(circle closest-side,var(--face) 84%,transparent 86%),conic-gradient(var(--rim) var(--arc),#405663 0);box-shadow:0 0 0 3px var(--face),0 0 0 4px #ffdb8a66;color:var(--rim)}
+#bClock.timed.urgent{--rim:#ff9479;--face:#4a2024}
+#bClock b{font-size:25px;line-height:1;color:white}
+#bClock b span{display:none}
+#bClock small{font-size:11px;line-height:1.2}
+/* 战报向上展开，始终保留选招、换宠与退出入口。 */
+.bctl{display:flex;flex-direction:column-reverse;gap:12px;padding:12px 18px 17px;background:#faf7ee;border-top:2px solid #d5aa68;backdrop-filter:none}
+.bfoot{gap:13px;color:#133d40;font-size:13px}
+#showLog{display:flex;align-items:center;gap:5px;flex:none;cursor:pointer;border:0;background:none;color:#00776d;padding:3px 0;font:inherit}
+#showLog svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+#showLog[aria-expanded=true]{font-weight:700}
+#lastAction,#bTip{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
+#lastAction{flex:1.5}
+#bTip{flex:1;color:#586e69;text-align:right;font-size:11px}
+#bLog{position:absolute;z-index:18;left:2%;bottom:150px;width:66%;height:auto;max-height:37%;overflow:auto;padding:12px;background:#fffdf5fa;border-radius:10px;box-shadow:0 6px 20px #09232533;margin:0}
+/* 三宠编队时弹层悬在换宠栏之上，不截获换宠按钮的点击。 */
+#battleContent:has(#bench:not([hidden])) #bLog{bottom:215px;max-height:30%}
+#bLog div{white-space:normal;overflow-wrap:anywhere}
+.bskills{margin:0;gap:10px}
+/* 只过渡颜色。缩放跨过布局断点时，图标和文字必须同一帧切换到新位置。 */
+.bskill{min-height:74px;border:1px solid #e1d7bf;background:#fffdf7;color:#123a3e;padding:9px 9px 9px 67px;transition:background-color .15s,border-color .15s}
+.bskill:hover:not(:disabled),.bskill.picked{background:#eef9f4;border-color:#24887a;box-shadow:inset 0 0 0 1px #24887a;opacity:1}
+.bskill b{font-size:15px;line-height:23px}
+.bskill img{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:49px;height:49px;border-radius:10px}
+.bskill small{color:#486563}
+.bskill .long-move{font-size:12px}
+.bskill .call-sky{top:2px;right:6px;font-size:10px}
+.bskill:has(.call-sky) b{padding-top:4px}
+@media(max-width:930px),(max-height:575px){
+  .bskill small span:first-child{display:none}
+  .bskill small .brief{display:inline}
+  .bskill{padding-left:56px}
+  .bskill img{width:40px;height:40px}
+  .bskill b{font-size:13px}
+}
+/* 缩小后仍将招式名、倍率与剩余 PP 分行，避免天气标签遮挡。 */
+@media(max-width:860px),(max-height:575px){
+  .bhud{padding:8px 10px;grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr)}
+  .bcard{padding:6px 10px}
+  .bcard .brow{font-size:14px;margin-bottom:5px}
+  #bClock.timed{width:51px;height:51px}
+  #bClock b{font-size:20px}
+  #bClock small{font-size:10px}
+  #climate,#intent{top:65px;font-size:12px}
+  .bctl{gap:5px;padding:5px 9px 8px}
+  #bLog{bottom:112px}
+  #battleContent:has(#bench:not([hidden])) #bLog{bottom:171px}
+  .bskills{gap:6px;margin:0}
+  .bskill,.bskill:has(.call-sky){padding:6px;min-height:56px}
+  .bskill img{position:static;width:23px;height:23px;transform:none;border-radius:5px}
+  .bskill .call-sky{top:auto;bottom:6px;right:5px}
+  .bskill:has(.call-sky) b{padding:0}
+  .bskill:has(.call-sky) .brief{display:none}
+  .bskill b{font-size:14px;width:100%}
+  .bskill em,.bskill .el{font-size:11px}
+  .bskill .long-move{font-size:11px}
+  .bskill small{font-size:11px;display:block;text-align:left}
+  .bfoot{gap:8px}
+}

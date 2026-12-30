@@ -1,0 +1,37 @@
+/* 闯关与档案共用松绿和暖金。卡片、预警层在战斗窗口缩放时保持可读。 */
+.jnav,.jfoot,.jbuffs{display:flex;align-items:center;gap:10px}
+.jnav span,.jfoot button{margin-left:auto}
+.jnav span,.jfoot p,.jrules p,.jbuffs{font-size:12px;color:var(--sub)}
+.jbody{margin-top:14px}
+.jnav button,.jbody button:not(.btn){background:white;border:1px solid var(--line);border-radius:11px;font-weight:650;cursor:pointer;padding:9px 16px}
+#tab-expedition button:disabled{opacity:.56;cursor:default}
+#tab-expedition button[aria-pressed=true]{background:var(--pine);color:var(--gold);border-color:var(--pine)}
+#tab-expedition button:enabled:hover{border-color:#358674;box-shadow:0 3px 8px #16373220}
+.jstrip,.jranks,.jchoices{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.jstrip{grid-template-columns:repeat(7,1fr)}
+.jbody .jstrip button:not(.btn){padding:6px 0 5px;font-size:12px}
+.jstrip img,.jchoices img{display:block;margin:0 auto 3px;height:55px;width:100%;object-fit:contain}
+.jstrip small{display:block;letter-spacing:2px;font-size:9px;margin-top:3px;color:#ad803e}
+.jstrip [aria-pressed=true] small{color:var(--gold)}
+.jhero{height:202px;border-radius:15px;background:linear-gradient(95deg,#082b2cec,#06242ccc 45%,#09192132),var(--art) center 52%/cover;color:white;padding:30px 24px;margin:13px 0;position:relative;overflow:hidden}
+.jhero img{position:absolute;right:2%;height:96%;top:2%;width:36%;object-fit:contain;filter:drop-shadow(0 5px 9px #091920bd)}
+.jhero small{color:var(--gold);font-size:12px}
+.jhero h2{font:800 31px "Microsoft YaHei UI",sans-serif;letter-spacing:4px;margin:9px 0}
+.jhero b{color:#ffe2ae;font-size:14px}
+.jhero p{font-size:12px;color:#e2f1ed;max-width:61%;margin:9px 0}
+.jtrack{width:55%;height:5px;border-radius:5px;background:#ffffff40;overflow:hidden;margin-top:14px}
+.jtrack i{display:block;height:100%;background:var(--gold)}
+.jfoot,.jrules{background:white;border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:13px 16px}
+.jfoot img{height:42px;width:42px}
+.jfoot p,.jrules p{margin:4px 0 0}
+.jfoot .btn{padding:11px 22px;font-size:14px}
+.jbuffs{gap:5px;flex-wrap:wrap;margin:14px 0;min-height:34px}
+.jbuffs b{margin-right:6px;color:var(--pine)}
+.jrules{padding:18px;line-height:1.8}
+.jchoices{margin-top:10px}
+.jchoices button{min-height:167px}
+.jchoices img{width:64px;height:64px;border-radius:15px;margin-bottom:9px}
+.jchoices b,.jchoices small{display:block}
+.jchoices small{color:var(--sub);font-size:12px;margin-top:6px;min-height:35px;font-weight:400}
+/* 预警与场景标签错开，回放期间隐藏，下一回合重新揭示。 */
+#intent{position:absolute;top:10px;left:13px;z-index:8;pointer-events:none;padding:7px 14px;border-radius:16px;color:#ffe6b7;border:1px solid #ffdf9270;background:#081d21e6;font-weight:600;font-size:12px}

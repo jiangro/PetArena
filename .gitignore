@@ -1,0 +1,40 @@
+# 私有授权、个人配置和运行时存档不进入版本库。
+.private/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.pa3
+*.pa3.*
+save.json
+save.json.*
+*.bak
+*.log
+
+# 依赖、编译缓存和由 npm run core 生成的校验模块。
+node_modules/
+.tmp/
+.cache/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+/pet-arena/electron/authority.cjs
+/pet-arena/dist/
+
+# Windows 发行包、修改器可执行文件和重复打包的预览。
+/pet-arena/release/
+/pet-arena/release-*/
+*.exe
+*.asar
+*.zip
+*.7z
+
+# 本机编辑器及操作系统文件。
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

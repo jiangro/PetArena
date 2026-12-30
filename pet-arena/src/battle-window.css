@@ -1,0 +1,124 @@
+/* 标题栏使用原生窗口像素，缩至最小仍有独立的拖动区域和三个可点击控件。 */
+.bhead{gap:12px;padding:6px 12px 6px 17px;min-width:0}
+#bMode{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bClock,#bTurn,.battle-size{flex:none;white-space:nowrap}
+.battle-size{display:flex;align-items:center;border-radius:8px;border:1px solid #b6eee740;
+  overflow:hidden;background:#08292880;-webkit-app-region:no-drag}
+.battle-size button{border:none;background:transparent;color:#effff9;min-width:28px;height:24px;padding:0;
+  font:600 17px/1 system-ui;cursor:pointer;-webkit-app-region:no-drag}
+.battle-size button:hover:not(:disabled){background:#317767}
+.battle-size button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.battle-size button:disabled{opacity:.4;cursor:default}
+#bResetSize,#pResetSize{width:48px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--gold);border-inline:1px solid #b6eee733}
+
+/* 面板整体缩放，滚动仍由各标签页负责。标题栏中的缩放和关闭按钮不会被长宠物名挤走。 */
+#panelViewport{position:relative;flex:1;min-height:0;overflow:hidden}
+#panelContent{position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:0 0}
+#profileMini{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.panel-title,#closePanel,.panel-head .crest{flex:none;white-space:nowrap}
+@media(max-width:610px),(max-height:489px){
+  #panelLayer{border-radius:9px}
+  .panel-head{padding:4px 8px;gap:6px}
+  .panel-head .crest{width:23px;height:23px}
+  .panel-title{font-size:13px;letter-spacing:1px}
+  #profileMini{font-size:10px}
+  #closePanel{margin:0;width:23px;height:23px}
+  #root:has(#panelLayer:not([hidden])) #toast{width:max-content;max-width:85%;font-size:11px;text-align:center}
+}
+@media(max-width:440px){
+  .panel-head{padding:3px 6px;gap:5px}
+  .panel-title .ver{display:none}
+  #profileMini{white-space:nowrap}
+}
+
+/* 视口填满所有剩余空间。内容层统一缩放，画布、按钮与结算浮层不分开拉伸。 */
+#battleViewport{position:relative;flex:1;min-height:0;overflow:hidden}
+#battleContent{position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:0 0;display:flex;flex-direction:column}
+.bhud,.bctl,#bench{flex:none}
+.bcard,.bname,.brow,#bench>div,#bench button,#bench span{min-width:0}
+.bcard .brow{align-items:center;gap:5px;white-space:nowrap}
+.bname,.blog div,#bench strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow>:not(.bname),.bfoot>span:last-child{flex:none}
+#bench strong{font-weight:inherit}
+#bench span{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#bench i{grid-column:1 / -1}
+#bTip{min-width:0;margin-right:8px}
+#bResultDesc{max-width:90%;text-align:center;overflow-wrap:anywhere}
+#battleContent .bsprite{width:min(230px,30%);height:min(230px,79%)}
+#battleContent .bsprite.l{left:calc(22.3% - min(115px,15%))}
+#battleContent .bsprite.r{right:calc(22.3% - min(115px,15%))}
+/* 宠物脚下在战场高度的 89% 处。超高窗口中把画布一起锚定到地面，避免雷击打向空中。 */
+#bArena .castLayer,#bArena .spiritLayer{top:auto;bottom:max(0px,calc(11% - 42px));height:min(100%,380px)}
+#battleContent .bskills{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bskill small{white-space:nowrap}
+.bskill .brief{display:none}
+/* 窄窗提示移到战场中央，避免从面板切入时残留的提示挡住可点击的招式。 */
+#root:has(#battleLayer:not([hidden])) #toast{bottom:54%;max-width:80%;width:max-content;text-align:center;font-size:clamp(10px,2vw,12px);padding:5px 9px}
+#intent{max-width:calc(100% - 26px)}
+/* 缩窄时先调整信息排布，天气技能与倍率各占一行。主界面与桌宠不受影响。 */
+@media(max-width:860px),(max-height:575px){
+  .bhead{padding:4px 9px;gap:8px}
+  .bhud{padding:1px 9px 6px;gap:9px}
+  .bcard{padding:5px 8px}
+  .bcard .brow{margin-bottom:4px}
+  .talent{margin-right:3px}
+  .bbar{height:7px}
+  .bctl{padding:6px 9px 7px}
+  .blog{height:34px;margin-bottom:5px;padding-left:7px}
+  .blog div{line-height:17px}
+  .bskills{gap:6px;margin-bottom:5px}
+  .bskill{padding:6px}
+  .bskill b{font-size:13px}
+  .bskill img{width:23px;height:23px;margin-right:4px}
+  .bskill small span{display:none}
+  .bskill small .brief{display:inline}
+  .bskill .long-move{font-size:11px;letter-spacing:-.25px}
+  .call-sky{top:auto;bottom:6px;right:5px}
+  .bskill:has(.call-sky) em{align-self:center}
+  .bfoot .btn{padding:4px 10px}
+  #bench:not([hidden]){padding:5px 9px;gap:10px}
+  #bench>div{gap:4px}
+  #bench button{gap:3px;padding:3px}
+  #bench img{width:27px;height:27px}
+  #bench small{margin-left:2px}
+  #climate,#intent,.scene-tag{top:5px;padding:3px 8px}
+  .scene-banner{top:23%}
+  .scene-banner b{font-size:18px}
+  .result{gap:13px}
+  #bResultIcon{width:72px;height:72px}
+}
+/* 小窗下文字适当放大抵消整体缩放，队员图标和状态并排，保留选招与换宠热区。 */
+@media(max-width:660px),(max-height:450px){
+  #battleLayer{border-radius:9px}
+  .bhead{padding:3px 6px 3px 10px;gap:6px}
+  .bhead b,#bClock,#bTurn{font-size:clamp(10px,2.2vw,12px)}
+  .battle-size button{height:21px;min-width:24px}
+  #bResetSize,#pResetSize{width:39px;font-size:10px}
+  .bcard .brow,.bskill b,.bfoot .btn,.blog{font-size:15px}
+  .talent,.bskill small,.bskill em,.bskill .el,.bfoot,.call-sky{font-size:13px}
+  .bskill b{line-height:23px}
+  .bskill .el{padding:0 3px;line-height:18px}
+  .bskill img{width:22px;height:22px}
+  .bskill small{line-height:17px;font-size:12px}
+  .bskill .long-move{font-size:12px}
+  .bskill em{letter-spacing:-.5px}
+  .blog{height:38px}
+  .blog div{line-height:19px}
+  #climate,#intent{font-size:15px}
+  #bench button{font-size:14px;gap:5px}
+  #bench strong{display:none}
+  #bench small{margin:0;font-size:14px}
+  #bench span{display:block}
+  #bench img{height:32px;width:32px}
+  #bResultDesc,.result .btn{font-size:17px}
+  .result .btn{padding:10px 24px}
+  .scene-tag{display:none}
+  .scene-banner span{display:none}
+}
+@media(max-width:440px){
+  .bhead{gap:4px;padding:3px 5px 3px 7px}
+  .battle-size button{min-width:22px;height:20px}
+  #bResetSize,#pResetSize{width:36px}
+  .bskill b{font-size:14px}
+  .bskill em,.bskill .el,.call-sky{font-size:14px}
+}

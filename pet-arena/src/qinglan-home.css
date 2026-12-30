@@ -1,0 +1,29 @@
+/* 青岚主页：宠物与实际作战属性并排，操作区不随长说明下移。 */
+#tab-stats .qtitle{display:flex;align-items:center;gap:10px;line-height:28px;margin-bottom:13px}
+#tab-stats .qtitle h2{display:flex;align-items:center;gap:9px}
+#tab-stats .qtitle h2:before{content:'';width:7px;height:7px;background:#b58a45;box-shadow:0 0 0 2px #fbf7ed,0 0 0 3px #b58a45;transform:rotate(45deg) scale(.8);margin:0 2px}
+#tab-stats .qtitle i{height:1px;background:linear-gradient(90deg,#cbb487,#dfdccc70);flex:1}
+/* 宠物主界面：水墨场景自然过渡到右侧属性，底部用一条分隔线区分养成与配招。 */
+#tab-stats .hero{height:341px;position:relative;border-bottom:1px solid #ccba8d;display:grid;grid-template-columns:53% 47%;background:#f8f6eb}
+#tab-stats .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 28%,#f8f6eb44 43%,#f8f6eb 63%),var(--land) left center/100% 100%;pointer-events:none}
+#tab-stats .hero:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 -2px 0 #fff6da95}
+#tab-stats .portrait{position:relative;display:flex;align-items:center;justify-content:center}
+#tab-stats .heroart{position:absolute;top:8px;width:298px;height:298px;transform:scaleX(-1);filter:drop-shadow(1px 7px 5px #23484c55)}
+#tab-stats .switch{position:absolute;bottom:17px;height:30px;padding:0 14px;color:#fff4d6;background:#133f42e8;border:1px solid #fff2b9a8;border-radius:18px;font-size:12px;box-shadow:0 2px 6px #163e4740}#tab-stats .switch:hover{color:white;background:#184948}
+#tab-stats .profile{z-index:1;padding:33px 31px 0 10px}
+#tab-stats .identity,#tab-stats .stageinfo,#tab-stats .trait,#tab-stats .gauge,#tab-stats .pair,#tab-stats .row,#tab-stats .pagehead,#tab-stats .lineup,#tab-stats .setting,#tab-stats .moveinfo,#tab-stats .friends>div{display:flex;align-items:center}
+#tab-stats .identity{gap:11px}#tab-stats .identity h1{font-size:42px;line-height:1.15;letter-spacing:2px;white-space:nowrap}
+#tab-stats .identity strong{font:italic 700 22px Georgia;color:#916424;margin-left:auto}#tab-stats .element{color:var(--el);background:color-mix(in srgb,var(--el) 10%,#fffdf7);border:1px solid color-mix(in srgb,var(--el) 35%,#fff);white-space:nowrap;padding:2px 8px;border-radius:5px;font-size:12px;font-weight:600}
+#tab-stats .stageinfo{margin-top:9px;color:#64756b;letter-spacing:1px;font-size:13px}#tab-stats .stageinfo span{margin-left:auto;color:#926426;font-size:12px}
+#tab-stats .stats{margin:19px 0 17px;border-block:1px solid #d6c59f;padding:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}
+#tab-stats .stats>div{display:flex;gap:8px;align-items:center;color:#4d615e}#tab-stats .stats b{margin-left:auto;font:bold 21px Georgia;color:var(--ink)}
+#tab-stats .stats svg{color:#bd5040}#tab-stats .stats>div:nth-child(2) svg{color:#be812d}#tab-stats .stats>div:nth-child(3) svg{color:#208679}#tab-stats .stats>div:nth-child(4) svg{color:#387c99}
+#tab-stats .trait{gap:7px;font-size:16px}#tab-stats .trait svg{color:#bf8732}#tab-stats .trait span{font-size:11px;border:1px solid #c7b58f;padding:0 5px;color:#856729;border-radius:4px}#tab-stats .profile p{font-size:13px;margin-top:5px}
+#tab-stats .lower{display:grid;grid-template-columns:39% 61%;padding:22px 0 20px}
+#tab-stats .lower section{padding:0 23px}#tab-stats .lower section+section{border-left:1px solid #ddd4bc}#tab-stats .gauge{gap:8px;margin:12px 0 7px;font-size:13px}#tab-stats .gauge b{margin-left:auto;font-size:15px}#tab-stats .gauge svg{color:#ad7423}#tab-stats .gauge.love svg{color:#c0685a}#tab-stats .track{height:7px;background:#e6e3d5;border-radius:5px;overflow:hidden}#tab-stats .track i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#cea152,#edc065)}
+#tab-stats .pair{gap:10px;margin-top:14px}#tab-stats .pair button{flex:1;padding:0}
+#tab-stats .moves,#tab-stats .skills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#tab-stats .move{justify-content:flex-start;gap:10px;background:#fffef8b8;border:1px solid #ddd7c3;border-radius:9px;padding:10px;min-width:0;text-align:left;position:relative;height:64px}
+#tab-stats .move:hover,#tab-stats .grid button:hover,#tab-stats .roster button:hover,#tab-stats .missions button:hover,#tab-stats .move.chosen{border-color:#538b81;box-shadow:0 2px 9px #19584f18;color:#11685c}
+#tab-stats .move img{width:39px;height:39px;border-radius:8px;box-shadow:0 0 0 1px #c0aa78}#tab-stats .move small,#tab-stats .move b,#tab-stats .friends>div>div b,#tab-stats .lineup b{display:block}#tab-stats .move em{position:absolute;right:10px;bottom:11px;font:12px Arial;color:#5a7571}
+#tab-stats .quick{display:none}

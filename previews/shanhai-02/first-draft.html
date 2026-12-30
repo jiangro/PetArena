@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山海异兽 · 第二卷造型提案</title>
+<style>
+/* 画稿按原图取景，缩放和镜像只在本页生效。 */
+*{box-sizing:border-box}
+body{margin:auto;width:min(1120px,92%);background:#f9f6ef;color:#273535;font:15px/1.6 "Microsoft YaHei",sans-serif}
+header,footer,nav,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header,footer{padding:20px 0;border-bottom:1px solid #d4c9b6}
+footer{border-bottom:none;border-top:1px solid #d4c9b6}
+h1,h2{font-family:STSong,SimSun,serif;margin:0;letter-spacing:.1em}
+h1{font-size:27px}h2{font-size:clamp(40px,6vw,67px)}
+b{color:#a44133;font-size:15px;border:3px double;padding:4px;margin-right:12px;vertical-align:middle}
+main{display:grid;grid-template-columns:52% 1fr;align-items:center;gap:4%;margin:20px 0}
+.picture{background:radial-gradient(circle,#f2e6ca 0%,transparent 66%);display:grid;place-items:center;position:relative}
+.picture:before{content:"";position:absolute;border:1px solid #d8c598;border-radius:50%;width:75%;aspect-ratio:1}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:1px solid #d4c9b6;border-radius:8px;padding:.42em 1.05em}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+small,a,span{color:var(--ink);font-size:14px}a{text-underline-offset:4px}
+nav{justify-content:flex-start;margin:24px 0}
+#stages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#stages button{padding:8px;background:white;color:#333}
+#stages button[aria-pressed=true]{outline:2px solid var(--ink);color:var(--ink)}
+svg{width:100%;display:block;mix-blend-mode:multiply;position:relative}
+#large{width:90%;transition:width .2s}
+.mirror #large{transform:scaleX(-1)}
+.tools{justify-content:center;font-size:14px}
+p{color:#545d60}label{cursor:pointer}
+@media(max-width:700px){main{display:flex;flex-direction:column;gap:20px}.picture{width:90%;margin:auto}article,section{width:100%}nav{gap:6px}button{padding:.45em .75em}header{justify-content:center}}
+</style>
+</head>
+<body>
+<header><h1><b>山海</b>异兽图鉴</h1><span>第二卷　／　造型审核稿</span><a href="concept-v2.png">查看完整原图 ↗</a></header>
+<main>
+<section>
+<div class="picture"><div id="large"></div></div>
+<div class="tools"><label><input type="checkbox" id="mirror"> 对战镜像</label><label><input type="checkbox" id="mini"> 96 像素预览</label></div>
+</section>
+<article>
+<nav id="species" aria-label="选择异兽"></nav>
+<small id="group"></small>
+<h2 id="name"></h2>
+<p id="desc"></p>
+<div id="stages" aria-label="切换形态"></div>
+<p id="caption"></p>
+</article>
+</main>
+<footer>冰、雷、风均为美术提案。战斗数值、技能和克制关系尚未确定。<a href="concept.png">对照第一稿 ↗</a></footer>
+<script>
+// 使用每只异兽的独立取景边界，保留尾羽、风纹及独足，不混入相邻画格。
+const entries=[
+ ['九尾狐','冰','#436097','雪白狐身与蓝紫尾尖呼应，额间雪纹从幼年延续到冰冠。',['抱尾而坐，耳尖染上浅紫。','三尾展开，颈间垂下一枚冰晶。','银冠与霜尾成扇，冰晶悬在身侧。'],[[44,61,296,295],[416,17,388,339],[818,4,424,353]]],
+ ['夔牛','雷','#724488','独蹄撑起圆滚滚的身体，金色闪电贯穿紫鬃。',['雷纹初现，独蹄轻轻点地。','佩上红绳铜铃，鬃毛向后翻卷。','背负雷鼓，肩甲刻着云纹。'],[[43,413,300,318],[406,383,360,360],[790,357,456,387]]],
+ ['毕方','风','#276456','丹冠、碧羽和一只朱红长足构成清晰剪影，羽尖顺着风势舒展。',['幼鸟收翅，尾羽轻卷。','展露赤斑翎羽，胸前多了一枚碧玉。','金饰沿翼骨展开，风纹绕过独足。'],[[28,811,321,373],[377,767,384,428],[760,745,489,466]]]
+];
+const names=['幼年','成长','终焉'],levels=[1,5,50],el=id=>document.getElementById(id);
+let animal=0,stage=2;
+// SVG 只负责显示原始 PNG 的指定区域，不重绘角色素材。
+function art(i){
+ const rect=entries[animal][5][i];
+ return '<svg role="img" aria-label="'+entries[animal][0]+names[i]+'" viewBox="'+rect.join(' ')+'" style="aspect-ratio:1"><svg x="'+rect[0]+'" y="'+rect[1]+'" width="'+rect[2]+'" height="'+rect[3]+'" viewBox="'+rect.join(' ')+'" overflow="hidden"><image href="concept-v2.png" width="1254" height="1254"/></svg></svg>';
+}
+// 三个阶段只代表本次造型方向，页面与存档和战斗程序完全隔离。
+function show(){
+ const [name,element,color,desc,captions]=entries[animal];
+ document.documentElement.style.setProperty('--ink',color);
+ el('name').textContent=name;
+ el('group').textContent=element+'系提案　·　Lv.'+levels[stage]+' '+names[stage];
+ el('desc').textContent=desc;
+ el('caption').textContent=captions[stage];
+ el('large').innerHTML=art(stage);
+ for(const [id,list,selected] of [['species',entries,animal],['stages',names,stage]]){
+   el(id).replaceChildren(...list.map((item,i)=>{
+     const b=document.createElement('button');
+     b.innerHTML=id==='species'?item[0]:art(i)+item;
+     b.setAttribute('aria-pressed',String(i===selected));
+     b.onclick=()=>{if(id==='species')animal=i;else stage=i;show();el(id).children[i].focus({preventScroll:true})};
+     return b;
+   }));
+ }
+}
+el('mirror').onchange=e=>document.body.classList.toggle('mirror',e.target.checked);
+el('mini').onchange=e=>el('large').style.width=e.target.checked?'96px':'90%';
+show();
+</script>
+</body>
+</html>

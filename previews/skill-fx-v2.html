@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技能特效 v2 · 逐项确认</title>
+<style>
+:root{--ink:#33302d;--sub:#8a8279;--line:#e7e1d8;--soft:#f5f1ea;--orange:#f08a3c;--orange-soft:#fff1e3;--green:#5fa96a;--red:#e0564f}
+*{box-sizing:border-box}
+body{margin:0;background:#faf7f2;color:var(--ink);font:14px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+header{padding:18px 26px 14px;border-bottom:1px solid var(--line);background:#fff}
+header h1{margin:0 0 4px;font-size:20px}
+header p{margin:0;color:var(--sub);font-size:12px}
+.badge{display:inline-block;background:var(--orange-soft);color:var(--orange);border:1px solid var(--orange);
+  border-radius:20px;padding:1px 9px;font-size:11px;margin-left:8px;vertical-align:2px}
+.layout{display:flex;gap:18px;padding:18px 26px;align-items:flex-start}
+aside{width:290px;flex:none}
+main{flex:1;min-width:0}
+aside h3,section h3{margin:0 0 10px;font-size:14px}
+.sk{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;
+  padding:9px 11px;margin-bottom:7px;cursor:pointer;transition:.15s;color:var(--ink)}
+.sk:hover{border-color:var(--orange)}
+.sk.on{border-color:var(--orange);background:var(--orange-soft);box-shadow:0 0 0 2px rgba(240,138,60,.15)}
+.sk .n{font-weight:700;font-size:13px}
+.sk .m{float:right;color:var(--sub);font-size:11px}
+.sk .d{display:block;color:var(--sub);font-size:11px;margin-top:2px}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+button.act{border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 11px;cursor:pointer;font-size:12px;color:var(--ink)}
+button.act:hover{border-color:var(--orange)}
+button.act.pri{background:var(--orange);color:#fff;border-color:var(--orange)}
+button.act.on{background:var(--orange-soft);border-color:var(--orange);color:var(--orange)}
+.spd{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px;width:100%;margin-top:4px}
+.spd input{flex:1}
+#battleLayer{position:absolute;inset:0;background:linear-gradient(#fffaf4,#f3f5f8);z-index:20;
+  display:flex;flex-direction:column;-webkit-app-region:no-drag}
+#battleLayer[hidden]{display:none}
+.bhead{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;
+  border-bottom:1px solid var(--line);flex:none}
+.bhead b{font-size:14px}
+.barena{position:relative;flex:1;min-height:0;overflow:hidden}
+.barena::before{content:'';position:absolute;left:0;right:0;bottom:12%;height:1px;background:rgba(0,0,0,.06)}
+.bground{position:absolute;bottom:9%;width:26%;height:22px;border-radius:50%;
+  background:rgba(0,0,0,.13);filter:blur(9px)}
+.bground.l{left:12%}.bground.r{right:12%}
+.bsprite{position:absolute;bottom:11%;width:230px;height:230px;object-fit:contain;
+  filter:drop-shadow(0 5px 6px rgba(0,0,0,.16));transform-origin:50% 82%}
+.bsprite.l{left:10%}.bsprite.r{right:10%}
+.fxlayer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+
+.viewport{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;height:430px}
+.vhead{display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--sub);flex:none}
+.barena{flex:1}
+.info{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;min-height:96px}
+.info h2{margin:0 0 6px;font-size:17px}
+.info .hint{color:var(--orange);font-size:13px;font-weight:600}
+.info .diff{color:var(--sub);font-size:12px;margin-top:6px}
+section.confirm{margin:0 26px 30px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;margin:10px 0 14px}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-size:12px;cursor:pointer}
+label.ck input{margin-top:3px}
+#copied{color:var(--green);font-size:12px;margin-left:10px}
+.note{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.8}
+/* ===== 技能特效 v2：8 个技能各自独立的动画语言（fx- 前缀） ===== */
+.fx-ring{position:absolute;border:3px solid;border-radius:50%;pointer-events:none;animation:fxRing .5s ease-out forwards}
+@keyframes fxRing{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
+.fx-spark{position:absolute;width:7px;height:7px;border-radius:2px;pointer-events:none;animation:fxSpark .7s ease-out forwards}
+@keyframes fxSpark{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+/* 施法横幅：技能名 + 属性色 */
+.fx-skill-banner{position:absolute;min-width:118px;text-align:center;font-size:15px;font-weight:700;
+  padding:4px 12px;border:2px solid;border-radius:10px;background:rgba(255,250,242,.95);
+  box-shadow:0 3px 10px rgba(0,0,0,.14),0 0 12px var(--fc);pointer-events:none;z-index:8;
+  animation:fxBanner 1s ease-out forwards}
+@keyframes fxBanner{0%{opacity:0;transform:translateY(10px) scale(.8)}18%{opacity:1;transform:translateY(0) scale(1.06)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-8px) scale(1)}}
+/* 通用零件 */
+.fx-speedline{position:absolute;height:4px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);
+  pointer-events:none;animation:fxSpeed .34s ease-out forwards}
+@keyframes fxSpeed{from{opacity:0;transform:scaleX(.2)}35%{opacity:.95}to{opacity:0;transform:scaleX(1.25)}}
+.fx-impact{position:absolute;width:116px;height:60px;border:5px solid rgba(255,255,255,.95);border-radius:50%;
+  pointer-events:none;animation:fxImpact .42s ease-out forwards}
+@keyframes fxImpact{from{opacity:1;transform:scale(.35)}to{opacity:0;transform:scale(1.5)}}
+.fx-dust,.fx-leaf-fly,.fx-chip,.fx-splash{position:absolute;border-radius:50%;pointer-events:none;animation:fxParticle .8s ease-out forwards}
+.fx-leaf-fly{border-radius:0 80% 0 80%;width:16px;height:16px}
+.fx-chip{border-radius:2px;width:7px;height:7px}
+.fx-splash{width:9px;height:9px}
+@keyframes fxParticle{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.35)}}
+.fx-ripple{position:absolute;border:3px solid;border-radius:50%;pointer-events:none;animation:fxRipple .7s ease-out forwards}
+@keyframes fxRipple{from{opacity:.85;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
+.fx-flash{position:absolute;inset:0;background:#fff;pointer-events:none;z-index:9;animation:fxFlash .3s ease-out forwards}
+@keyframes fxFlash{from{opacity:.55}to{opacity:0}}
+/* 火花：小火星 + 余烬上飘 */
+.fx-ember{position:absolute;border-radius:50%;pointer-events:none;z-index:5}
+.fx-ember-rise{position:absolute;width:5px;height:5px;border-radius:50%;pointer-events:none;animation:fxEmberRise 1s ease-out forwards}
+@keyframes fxEmberRise{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),-80px) scale(.3)}}
+/* 藤鞭：曲线抽出 + 叶片 + 缠绕 */
+.fx-vine2{position:absolute;inset:0;pointer-events:none}
+.fx-whip{fill:none;stroke-width:9;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:fxDraw .45s ease-out forwards}
+.fx-whip-thin{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:fxDraw .45s .06s ease-out forwards}
+@keyframes fxDraw{to{stroke-dashoffset:0}}
+.fx-leaf{position:absolute;width:18px;height:18px;border-radius:0 80% 0 80%;pointer-events:none;animation:fxLeaf .9s ease-out forwards}
+@keyframes fxLeaf{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}
+.fx-coil{position:absolute;width:96px;height:52px;border:5px solid;border-radius:50%;pointer-events:none;animation:fxCoil .6s ease-out forwards}
+@keyframes fxCoil{from{opacity:.95;transform:rotate(-25deg) scale(1.3)}to{opacity:0;transform:rotate(35deg) scale(.55)}}
+/* 水弹：水球 + 高光 + 水滴 + 涟漪 */
+.fx-waterball{position:absolute;width:34px;height:34px;border-radius:50%;z-index:5;pointer-events:none;
+  background:radial-gradient(circle at 32% 28%,#fff 0%,#bfeaff 22%,#6fc4ea 62%,#2f7fb8 100%);
+  box-shadow:0 0 16px rgba(111,196,234,.8),inset -4px -5px 8px rgba(47,127,184,.45)}
+.fx-wb-shine{position:absolute;left:6px;top:5px;width:10px;height:7px;border-radius:50%;background:rgba(255,255,255,.9);transform:rotate(-30deg)}
+.fx-wb-ring{position:absolute;inset:7px;border:2px solid rgba(255,255,255,.55);border-radius:50%}
+.fx-droplet{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;animation:fxDrop .55s ease-out forwards}
+@keyframes fxDrop{from{opacity:.9;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(26px) scale(.3)}}
+/* 烈焰突：火焰裹身 + 拖尾 + 火柱 */
+.fx-flame-aura{position:absolute;width:108px;height:108px;border-radius:50%;pointer-events:none;z-index:4;
+  background:radial-gradient(circle,rgba(255,208,106,.85) 0%,rgba(255,106,42,.75) 45%,rgba(255,106,42,0) 72%);
+  animation:fxAura .6s ease-out forwards}
+@keyframes fxAura{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.3)}}
+.fx-flametrail{position:absolute;border-radius:50%;pointer-events:none;filter:blur(3px);z-index:4;animation:fxTrail .55s ease-out forwards}
+@keyframes fxTrail{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(.3) translateY(-14px)}}
+.fx-firepillar{position:absolute;width:72px;height:170px;pointer-events:none;z-index:5;
+  background:linear-gradient(to top,#ff6a2a 0%,#ffb14a 40%,rgba(255,208,106,.15) 100%);
+  border-radius:50% 50% 20% 20%;filter:blur(2px);clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%);
+  animation:fxPillar .7s ease-out forwards}
+@keyframes fxPillar{from{opacity:1;transform:scaleY(.3) scaleX(.7)}55%{opacity:.95;transform:scaleY(1.1) scaleX(1)}to{opacity:0;transform:scaleY(1.25) scaleX(1.2)}}
+/* 木槌：槌头 + 木柄 + 地裂 */
+.fx-mallet{position:absolute;width:52px;height:112px;pointer-events:none;z-index:6;transform-origin:50% 100%}
+.fx-mallet-head{position:absolute;left:0;top:0;width:52px;height:46px;border-radius:9px;
+  background:repeating-linear-gradient(90deg,#b98a54 0 9px,#a87a46 9px 12px);border:3px solid #7a5a34;
+  box-shadow:inset 0 -7px 0 rgba(122,90,52,.45)}
+.fx-mallet-handle{position:absolute;left:20px;top:44px;width:12px;height:68px;border-radius:0 0 5px 5px;
+  background:linear-gradient(90deg,#8a6238,#b98a54,#8a6238);border:2px solid #7a5a34}
+.fx-crack{position:absolute;inset:0;pointer-events:none}
+.fx-crack-line{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:220;animation:fxDraw .35s ease-out forwards}
+/* 激流：多层横浪 + 泡沫 + 水柱 */
+.fx-surgewave{position:absolute;height:140px;pointer-events:none;z-index:4;transform-origin:0 100%;animation:fxSurge .7s ease-out forwards}
+@keyframes fxSurge{from{opacity:.9;transform:scaleX(.12)}70%{opacity:.85}to{opacity:0;transform:scaleX(1)}}
+.fx-surge-p1{animation:fxWaveBob .7s ease-in-out infinite alternate}
+.fx-surge-p2{animation:fxWaveBob .55s .1s ease-in-out infinite alternate}
+.fx-surge-p3{animation:fxWaveBob .45s .2s ease-in-out infinite alternate}
+@keyframes fxWaveBob{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+.fx-foam{position:absolute;border-radius:50%;background:rgba(255,255,255,.9);pointer-events:none;animation:fxFoam .8s ease-out forwards}
+@keyframes fxFoam{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-40px) scale(.3)}}
+.fx-waterpillar{position:absolute;width:56px;height:150px;pointer-events:none;z-index:5;
+  background:linear-gradient(to top,rgba(74,159,216,.9),rgba(142,214,242,.65),rgba(255,255,255,0));
+  border-radius:50% 50% 30% 30%;filter:blur(2px);animation:fxPillar .75s ease-out forwards}
+/* 先制爪：锐利楔形爪痕 */
+.fx-clawmark{position:absolute;width:13px;height:96px;pointer-events:none;z-index:6;
+  background:linear-gradient(to bottom,rgba(255,255,255,.95),rgba(240,217,181,.85),rgba(240,217,181,0));
+  clip-path:polygon(50% 0,100% 22%,62% 100%,38% 100%,0 22%);
+  animation:fxClaw .42s ease-out forwards}
+@keyframes fxClaw{from{opacity:1;transform:scaleY(.15) rotate(var(--rot,-28deg))}55%{opacity:1;transform:scaleY(1.05) rotate(var(--rot,-28deg))}to{opacity:0;transform:scaleY(1.1) rotate(var(--rot,-28deg))}}
+.fx-confetti{position:absolute;width:9px;height:14px;pointer-events:none;animation:fxFall 1.8s linear forwards}
+@keyframes fxFall{from{transform:translateY(0) rotate(0)}to{transform:translateY(680px) rotate(720deg);opacity:0}}
+.fx-rays{position:absolute;border-radius:50%;border:14px dashed #ffd06a;pointer-events:none;animation:fxRays 1.4s ease-out forwards}
+@keyframes fxRays{from{opacity:.9;transform:scale(.5) rotate(0)}to{opacity:0;transform:scale(1.3) rotate(120deg)}}
+.fx-float{position:absolute;font-size:26px;font-weight:700;color:#e0564f;text-shadow:0 2px 0 #fff;
+  pointer-events:none;animation:fxFloat .9s ease-out forwards;z-index:6}
+@keyframes fxFloat{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-50px) scale(1.15)}}
+.fx-tag{position:absolute;font-size:15px;font-weight:600;border:1px solid;border-radius:8px;
+  padding:3px 10px;background:rgba(255,255,255,.92);pointer-events:none;animation:fxTag 1.2s ease-out forwards;z-index:7}
+@keyframes fxTag{0%{opacity:0;transform:scale(.7)}20%{opacity:1;transform:scale(1.08)}75%{opacity:1}100%{opacity:0;transform:scale(1)}}
+.fx-lunge{animation:fxLunge .56s ease-out 1}
+@keyframes fxLunge{0%,100%{transform:translateX(0)}40%{transform:translateX(38px) scale(1.04)}}
+.fx-hit{animation:fxHit .5s ease-out 1}
+@keyframes fxHit{0%,100%{transform:translateX(0)}20%{transform:translateX(-13px) rotate(-5deg)}45%{transform:translateX(11px) rotate(4deg)}70%{transform:translateX(-6px)}}
+.fx-faint{animation:fxFaint 1.2s ease-in forwards}
+@keyframes fxFaint{to{opacity:0;transform:translateY(30px) scale(.85)}}
+.fx-jump{animation:fxJump .8s ease-out 1}
+@keyframes fxJump{0%,100%{transform:translateY(0)}45%{transform:translateY(-46px) scale(.94,1.08)}70%{transform:translateY(0) scale(1.08,.92)}}
+.fx-shake-stage{animation:fxShake .34s linear 1}
+@keyframes fxShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-6px,2px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-3px,1px)}}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>技能特效 v2 <span class="badge">8 技能 · 8 套专属动画</span></h1>
+  <p>每个技能的形状、轨迹、命中反馈都不同；施法时显示技能名横幅（属性色）。本页内嵌游戏内同一份 fx.ts 与特效 CSS，看到的就是实战效果。</p>
+</header>
+<div class="layout">
+  <aside>
+    <h3>点击技能播放</h3>
+    <div id="skills"></div>
+    <div class="ctl">
+      <button class="act pri" id="playBtn">播放选中</button>
+      <button class="act" id="autoBtn">自动轮播</button>
+      <button class="act" id="allBtn">连播 8 个</button>
+    </div>
+    <div class="spd">轮播间隔 <input type="range" id="spd" min="900" max="2800" step="100" value="1600"><span id="spdV">1.6s</span></div>
+    <p class="note">左为攻方、右为受方。技能名横幅颜色对应属性：普通=米色、火=橙、草=绿、水=蓝。</p>
+  </aside>
+  <main>
+    <div class="viewport">
+      <div class="vhead"><span id="vTitle">战斗舞台 · 选择一个技能</span><span id="vMeta"></span></div>
+      <div class="barena" id="bArena">
+        <div class="bground l"></div><div class="bground r"></div>
+        <img id="bSprite0" class="bsprite l" draggable="false" alt="攻方" src="../pet-arena/public/avatars/mecha-fire-lv1.webp">
+        <img id="bSprite1" class="bsprite r" draggable="false" alt="受方" src="../pet-arena/public/avatars/fluffy-grass-lv1.webp">
+        <div class="fxlayer" id="fxLayer"></div>
+      </div>
+    </div>
+    <div class="info" id="info"><h2>技能特效 v2</h2><div class="hint">点击左侧任一技能查看专属动画</div></div>
+  </main>
+</div>
+<section class="confirm">
+  <h3>逐项确认（勾选 = 这个特效与技能名对得上、动画够不单调）</h3>
+  <div class="checks" id="checks"></div>
+  <button class="act pri" id="copyBtn">复制确认结果</button><span id="copied"></span>
+  <p class="note">确认结果会复制到剪贴板，直接发回即可。若某个技能想再改，说明「技能名 + 想要的感觉」。</p>
+</section>
+<script>
+"use strict";
+var FxLib = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // src/renderer/fx.ts
+  var fx_exports = {};
+  __export(fx_exports, {
+    FxPlayer: () => FxPlayer,
+    SKILL_FX_META: () => SKILL_FX_META
+  });
+  var C = {
+    fire: "#ff8a3c",
+    flame: "#ff6a2a",
+    gold: "#ffd06a",
+    ember: "#ffb14a",
+    grass: "#5fa96a",
+    leaf: "#7cc98a",
+    wood: "#b98a54",
+    woodDark: "#7a5a34",
+    water: "#4a9fd8",
+    aqua: "#8ed6f2",
+    sky: "#6fc4ea",
+    normal: "#c9b8a0",
+    claw: "#f0d9b5",
+    crit: "#e0564f"
+  };
+  var SKILL_FX_META = {
+    tackle: { name: "\u51B2\u649E", color: C.normal, hint: "\u8EAB\u4F53\u51B2\u523A \xB7 \u901F\u5EA6\u7EBF \xB7 \u5C18\u571F\u51B2\u51FB\u73AF" },
+    spark: { name: "\u706B\u82B1", color: C.fire, hint: "\u591A\u70B9\u706B\u661F\u6563\u5C04 \xB7 \u567C\u556A\u7206\u95EA \xB7 \u4F59\u70EC\u4E0A\u98D8" },
+    flame: { name: "\u70C8\u7130\u7A81", color: C.flame, hint: "\u706B\u7130\u88F9\u8EAB\u7A81\u8FDB \xB7 \u62D6\u5C3E \xB7 \u706B\u67F1\u7206\u71C3" },
+    vine: { name: "\u85E4\u97AD", color: C.grass, hint: "\u5E26\u53F6\u85E4\u97AD\u7529\u51FA \xB7 \u62BD\u6253 \xB7 \u7F20\u7ED5\u6536\u62E2" },
+    hammer: { name: "\u6728\u69CC", color: C.wood, hint: "\u6728\u69CC\u65CB\u8F6C\u7838\u843D \xB7 \u5730\u88C2 \xB7 \u6728\u5C51\u51B2\u51FB\u6CE2" },
+    water: { name: "\u6C34\u5F39", color: C.sky, hint: "\u6C34\u7403\u5F39\u8DF3\u98DE\u884C \xB7 \u788E\u88C2 \xB7 \u540C\u5FC3\u6D9F\u6F2A" },
+    surge: { name: "\u6FC0\u6D41", color: C.water, hint: "\u591A\u5C42\u6A2A\u6D6A\u63A8\u8FDB \xB7 \u6CE1\u6CAB \xB7 \u6C34\u67F1\u817E\u8D77" },
+    claw: { name: "\u5148\u5236\u722A", color: C.claw, hint: "\u6781\u901F\u4E09\u9053\u722A\u75D5 \xB7 \u901F\u5EA6\u7EBF \xB7 \u788E\u88C2\u95EA\u5149" }
+  };
+  var FxPlayer = class {
+    constructor(stage, layer, s0, s1) {
+      this.timers = [];
+      this.stage = stage;
+      this.layer = layer;
+      this.sprites = [s0, s1];
+    }
+    add(cls, style = {}) {
+      const d = document.createElement("div");
+      d.className = "fx-" + cls;
+      for (const [k, v] of Object.entries(style)) {
+        if (k.startsWith("--")) d.style.setProperty(k, v);
+        else Object.assign(d.style, { [k]: v });
+      }
+      this.layer.appendChild(d);
+      this.timers.push(window.setTimeout(() => d.remove(), 2400));
+      return d;
+    }
+    later(fn, ms) {
+      this.timers.push(window.setTimeout(fn, ms));
+    }
+    center(side) {
+      const a = this.stage.getBoundingClientRect();
+      const b = this.sprites[side].getBoundingClientRect();
+      return { x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height * 0.55 };
+    }
+    spark(x, y, color, n = 12, spread = 60) {
+      for (let i = 0; i < n; i++) {
+        const ang = Math.random() * Math.PI * 2, r = spread * (0.4 + Math.random());
+        this.add("spark", {
+          left: x + "px",
+          top: y + "px",
+          background: color,
+          "--dx": Math.cos(ang) * r + "px",
+          "--dy": Math.sin(ang) * r + "px"
+        });
+      }
+    }
+    ring(x, y, color, size = 70, width = 3) {
+      this.add("ring", {
+        left: x - size / 2 + "px",
+        top: y - size / 2 + "px",
+        width: size + "px",
+        height: size + "px",
+        borderColor: color,
+        borderWidth: width + "px"
+      });
+    }
+    shake() {
+      this.stage.classList.remove("fx-shake-stage");
+      void this.stage.offsetWidth;
+      this.stage.classList.add("fx-shake-stage");
+      this.later(() => this.stage.classList.remove("fx-shake-stage"), 360);
+    }
+    tag(text, x, y, color) {
+      const d = this.add("tag", { left: x + "px", top: y + "px", color, borderColor: color });
+      d.textContent = text;
+    }
+    /** 施法横幅：技能名 + 属性色，让特效与技能名显式对应 */
+    banner(name, fx, side) {
+      if (!name) return;
+      const meta = SKILL_FX_META[fx];
+      const color = meta ? meta.color : C.normal;
+      const p = this.center(side);
+      const d = this.add("skill-banner", {
+        left: p.x - 70 + "px",
+        top: p.y - 172 + "px",
+        color,
+        borderColor: color,
+        "--fc": color
+      });
+      d.textContent = "\u300C" + name + "\u300D";
+    }
+    speedLines(side, x, y, len) {
+      const dir = side === 0 ? 1 : -1;
+      for (let i = 0; i < 5; i++) {
+        this.add("speedline", {
+          left: x - dir * (20 + i * 6) + "px",
+          top: y - 52 + i * 20 + "px",
+          width: Math.max(50, len * (0.5 - i * 0.06)) + "px",
+          animationDelay: i * 26 + "ms"
+        });
+      }
+    }
+    dust(x, y) {
+      for (let i = 0; i < 12; i++) {
+        this.add("dust", {
+          left: x - 40 + Math.random() * 80 + "px",
+          top: y - 8 + Math.random() * 12 + "px",
+          "--dx": Math.random() * 70 - 35 + "px",
+          "--dy": -10 - Math.random() * 34 + "px",
+          width: 5 + Math.random() * 7 + "px",
+          height: 5 + Math.random() * 7 + "px"
+        });
+      }
+    }
+    ripples(x, y, color) {
+      for (let i = 0; i < 3; i++) {
+        this.add("ripple", {
+          left: x - 20 - i * 16 + "px",
+          top: y - 8 - i * 6 + "px",
+          width: 40 + i * 32 + "px",
+          height: 16 + i * 12 + "px",
+          borderColor: color,
+          animationDelay: i * 90 + "ms"
+        });
+      }
+    }
+    /** 播放技能专属动画；命中时刻执行 extra 与 onHit（外层用来更新血条与飘字） */
+    play(fx, side, onHit, skillName = "") {
+      const to = side === 0 ? 1 : 0;
+      const dir = side === 0 ? 1 : -1;
+      const p0 = this.center(side), p1 = this.center(to);
+      const hitAt = (ms, extra) => this.later(() => {
+        this.hit(to);
+        if (extra) extra();
+        onHit();
+      }, ms);
+      this.banner(skillName || (SKILL_FX_META[fx] ? SKILL_FX_META[fx].name : ""), fx, side);
+      switch (fx) {
+        /* 冲撞：无属性色，靠「身体真的冲过去」表达普通系物理撞击 */
+        case "tackle": {
+          const dx = (p1.x - p0.x) * 0.72;
+          this.sprites[side].animate([
+            { transform: "translateX(0) scale(1)", offset: 0 },
+            { transform: `translateX(${-12 * dir}px) scale(.94,1.06)`, offset: 0.2 },
+            { transform: `translateX(${dx}px) scale(1.1,.92)`, offset: 0.58 },
+            { transform: `translateX(${dx * 0.86}px) scale(1.02,.98)`, offset: 0.74 },
+            { transform: "translateX(0) scale(1)", offset: 1 }
+          ], { duration: 660, easing: "ease-out" });
+          this.speedLines(side, p0.x, p0.y, Math.abs(dx));
+          hitAt(400, () => {
+            this.add("impact", { left: p1.x - 58 + "px", top: p1.y - 30 + "px" });
+            this.ring(p1.x, p1.y, C.normal, 76, 4);
+            this.dust(p1.x, p1.y + 28);
+          });
+          break;
+        }
+        /* 火花：一簇小火星散射，轻快、多点、无拖尾无震动（与烈焰突刻意区分） */
+        case "spark": {
+          for (let i = 0; i < 16; i++) {
+            const sx = p0.x + dir * 16, sy = p0.y - 48;
+            const ex = p1.x + (Math.random() * 90 - 45);
+            const ey = p1.y - 24 - Math.random() * 66;
+            const d = this.add("ember", {
+              left: sx + "px",
+              top: sy + "px",
+              background: i % 3 ? C.gold : C.fire,
+              boxShadow: "0 0 9px " + C.fire,
+              width: 5 + Math.random() * 5 + "px",
+              height: 5 + Math.random() * 5 + "px"
+            });
+            try {
+              d.animate([
+                { transform: "translate(0,0) scale(1)", opacity: 1 },
+                { transform: `translate(${(ex - sx) * 0.5}px,${(ey - sy) * 0.5 - 42}px) scale(1.25)`, opacity: 1, offset: 0.5 },
+                { transform: `translate(${ex - sx}px,${ey - sy}px) scale(.25)`, opacity: 0 }
+              ], { duration: 420 + Math.random() * 170, delay: i * 22, easing: "ease-out", fill: "forwards" });
+            } catch (e) {
+            }
+          }
+          hitAt(470, () => {
+            for (let i = 0; i < 3; i++) this.ring(p1.x + (i - 1) * 24, p1.y - 40, C.fire, 40, 2);
+            this.spark(p1.x, p1.y - 40, C.gold, 10, 38);
+            for (let i = 0; i < 8; i++) this.add("ember-rise", {
+              left: p1.x - 42 + Math.random() * 84 + "px",
+              top: p1.y - 28 + "px",
+              background: C.ember,
+              "--dx": Math.random() * 30 - 15 + "px",
+              animationDelay: Math.random() * 0.25 + "s"
+            });
+          });
+          break;
+        }
+        /* 藤鞭：细长带叶的鞭状曲线抽出，末端抽打 + 缠绕收拢 */
+        case "vine": {
+          const x0 = p0.x + dir * 20, y0 = p0.y - 42;
+          const x1 = p1.x - dir * 10, y1 = p1.y - 48;
+          const cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - 118;
+          const v = this.add("vine2");
+          v.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 1000 600" preserveAspectRatio="none">
+          <path class="fx-whip" d="M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}" stroke="${C.grass}"/>
+          <path class="fx-whip-thin" d="M${x0} ${y0 + 9} Q${cx} ${cy + 16} ${x1} ${y1 + 8}" stroke="${C.leaf}"/></svg>`;
+          for (let i = 1; i <= 4; i++) {
+            const t = i / 5;
+            const lx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1;
+            const ly = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
+            this.add("leaf", {
+              left: lx + "px",
+              top: ly + "px",
+              background: i % 2 ? C.leaf : C.grass,
+              transform: `rotate(${20 + i * 40}deg)`,
+              animationDelay: 0.12 + i * 0.08 + "s"
+            });
+          }
+          hitAt(450, () => {
+            this.add("coil", { left: p1.x - 48 + "px", top: p1.y - 84 + "px", borderColor: C.grass });
+            this.spark(p1.x, p1.y - 40, C.leaf, 14, 64);
+            for (let i = 0; i < 6; i++) this.add("leaf-fly", {
+              left: p1.x - 20 + Math.random() * 40 + "px",
+              top: p1.y - 60 + "px",
+              background: C.leaf,
+              "--dx": Math.random() * 90 - 45 + "px",
+              "--dy": 20 + Math.random() * 40 + "px"
+            });
+          });
+          break;
+        }
+        /* 水弹：单颗水球弹跳飞行，命中「啪」地碎成水滴 + 同心涟漪 */
+        case "water": {
+          const d = this.add("waterball", { left: p0.x - 16 + "px", top: p0.y - 62 + "px" });
+          d.innerHTML = '<i class="fx-wb-shine"></i><i class="fx-wb-ring"></i>';
+          const dx = p1.x - p0.x, dy = p1.y - 40 - (p0.y - 62);
+          try {
+            d.animate([
+              { transform: "translate(0,0) scale(.7)", offset: 0 },
+              { transform: `translate(${dx * 0.33}px,${dy * 0.33 - 46}px) scale(1)`, offset: 0.33 },
+              { transform: `translate(${dx * 0.66}px,${dy * 0.66 - 22}px) scale(.94)`, offset: 0.66 },
+              { transform: `translate(${dx}px,${dy}px) scale(1.12)`, offset: 1 }
+            ], { duration: 520, easing: "ease-in-out", fill: "forwards" });
+          } catch (e) {
+          }
+          for (let i = 0; i < 5; i++) this.later(() => this.add("droplet", {
+            left: p0.x + dx * (0.1 + i * 0.14) + "px",
+            top: p0.y - 56 - i * 4 + "px",
+            background: C.aqua
+          }), i * 92);
+          hitAt(520, () => {
+            this.ripples(p1.x, p1.y + 8, C.sky);
+            for (let i = 0; i < 10; i++) this.add("splash", {
+              left: p1.x - 6 + "px",
+              top: p1.y - 44 + "px",
+              background: i % 2 ? C.aqua : C.sky,
+              "--dx": Math.random() * 110 - 55 + "px",
+              "--dy": -20 - Math.random() * 60 + "px"
+            });
+          });
+          break;
+        }
+        /* 烈焰突：火焰裹身 + 大位移突进 + 火团拖尾 + 火柱爆燃（高威力重量感） */
+        case "flame": {
+          const dx = (p1.x - p0.x) * 0.8;
+          this.add("flame-aura", { left: p0.x - 54 + "px", top: p0.y - 100 + "px" });
+          this.sprites[side].animate([
+            { transform: "translateX(0) scale(1)", offset: 0 },
+            { transform: `translateX(${-16 * dir}px) scale(.93,1.08)`, offset: 0.18 },
+            { transform: `translateX(${dx}px) scale(1.12,.9)`, offset: 0.62 },
+            { transform: `translateX(${dx * 0.9}px) scale(1.02,.98)`, offset: 0.78 },
+            { transform: "translateX(0) scale(1)", offset: 1 }
+          ], { duration: 620, easing: "ease-out" });
+          for (let i = 0; i < 7; i++) this.later(() => {
+            const t = i / 7, s = 36 - i * 3;
+            this.add("flametrail", {
+              left: p0.x + dx * t - s / 2 + "px",
+              top: p0.y - 52 - t * 8 + "px",
+              width: s + "px",
+              height: s + "px",
+              background: i % 2 ? C.gold : C.flame
+            });
+          }, i * 52);
+          hitAt(600, () => {
+            this.add("firepillar", { left: p1.x - 36 + "px", top: p1.y - 196 + "px" });
+            this.ring(p1.x, p1.y - 40, C.flame, 124, 7);
+            this.ring(p1.x, p1.y - 40, C.gold, 76, 4);
+            this.spark(p1.x, p1.y - 40, "#ff7a30", 26, 100);
+            this.add("flash", {});
+            this.shake();
+          });
+          break;
+        }
+        /* 木槌：真正的槌头 + 木柄旋转砸落，地面裂纹 + 木屑 + 冲击波 */
+        case "hammer": {
+          const h = this.add("mallet", { left: p1.x - 26 + "px", top: p1.y - 128 + "px" });
+          h.innerHTML = '<i class="fx-mallet-head"></i><i class="fx-mallet-handle"></i>';
+          try {
+            h.animate([
+              { transform: "translateY(-86px) rotate(-55deg)", opacity: 0.9, offset: 0 },
+              { transform: "translateY(0) rotate(0)", opacity: 1, offset: 0.72 },
+              { transform: "translateY(7px) rotate(2deg)", opacity: 1, offset: 0.86 },
+              { transform: "translateY(4px) rotate(1deg)", opacity: 0, offset: 1 }
+            ], { duration: 520, easing: "ease-in", fill: "forwards" });
+          } catch (e) {
+          }
+          hitAt(400, () => {
+            const c = this.add("crack");
+            c.innerHTML = `<svg width="100%" height="100%"><path class="fx-crack-line" d="M${p1.x} ${p1.y + 18} l-26 -12 l-18 8 M${p1.x} ${p1.y + 18} l30 -8 l20 10 M${p1.x} ${p1.y + 18} l-6 16" stroke="${C.woodDark}"/></svg>`;
+            this.ring(p1.x, p1.y + 6, C.wood, 96, 5);
+            for (let i = 0; i < 14; i++) this.add("chip", {
+              left: p1.x - 12 + Math.random() * 24 + "px",
+              top: p1.y - 10 + "px",
+              background: i % 2 ? C.wood : C.leaf,
+              "--dx": Math.random() * 120 - 60 + "px",
+              "--dy": -20 - Math.random() * 60 + "px"
+            });
+            this.shake();
+          });
+          break;
+        }
+        /* 激流：多层波浪横向推进覆盖全场，泡沫 + 水柱腾起（与水弹的单球完全区分） */
+        case "surge": {
+          const left = side === 0 ? p0.x - 30 : p1.x - 30;
+          const width = Math.abs(p1.x - p0.x) + 140;
+          const w = this.add("surgewave", { left: left + "px", top: p1.y - 106 + "px", width: width + "px" });
+          w.innerHTML = `<svg viewBox="0 0 600 140" preserveAspectRatio="none" width="100%" height="100%">
+          <path class="fx-surge-p1" d="M0 88 Q60 26 120 72 T240 68 T360 76 T480 62 T600 78 L600 140 L0 140Z" fill="${C.water}" opacity=".55"/>
+          <path class="fx-surge-p2" d="M0 104 Q70 52 140 90 T280 86 T420 94 T560 80 T600 94 L600 140 L0 140Z" fill="${C.sky}" opacity=".8"/>
+          <path class="fx-surge-p3" d="M0 122 Q80 92 160 116 T320 112 T480 118 T600 110 L600 140 L0 140Z" fill="${C.aqua}" opacity=".7"/></svg>`;
+          for (let i = 0; i < 16; i++) this.add("foam", {
+            left: left + Math.random() * width + "px",
+            top: p1.y - 96 + Math.random() * 80 + "px",
+            width: 4 + Math.random() * 7 + "px",
+            height: 4 + Math.random() * 7 + "px",
+            animationDelay: Math.random() * 0.3 + "s"
+          });
+          hitAt(500, () => {
+            this.add("waterpillar", { left: p1.x - 28 + "px", top: p1.y - 176 + "px" });
+            this.ring(p1.x, p1.y - 40, C.water, 112, 5);
+            this.ripples(p1.x, p1.y + 12, C.aqua);
+            this.spark(p1.x, p1.y - 40, C.aqua, 22, 86);
+            this.sprites[to].animate([
+              { transform: "translateX(0)", offset: 0 },
+              { transform: `translateX(${dir * 16}px) rotate(${dir * 4}deg)`, offset: 0.4 },
+              { transform: "translateX(0)", offset: 1 }
+            ], { duration: 420 });
+          });
+          break;
+        }
+        /* 先制爪：无蓄力无拖尾，三道锐利爪痕 + 速度线，总时长最短体现「抢先手」 */
+        case "claw": {
+          this.sprites[side].animate([
+            { transform: "translateX(0)", offset: 0 },
+            { transform: `translateX(${dir * 18}px)`, offset: 0.3 },
+            { transform: "translateX(0)", offset: 1 }
+          ], { duration: 260, easing: "ease-out" });
+          for (let i = 0; i < 3; i++) this.later(() => {
+            this.add("clawmark", {
+              left: p1.x - 62 + i * 20 + "px",
+              top: p1.y - 108 + i * 18 + "px",
+              "--rot": -28 + i * 5 + "deg"
+            });
+            this.add("speedline", {
+              left: p1.x - 130 + "px",
+              top: p1.y - 100 + i * 22 + "px",
+              width: "150px"
+            });
+          }, i * 68);
+          hitAt(300, () => {
+            this.spark(p1.x, p1.y - 40, "#eee0c8", 10, 54);
+            this.add("flash", {});
+          });
+          break;
+        }
+        default: {
+          const dx = (p1.x - p0.x) * 0.6;
+          this.sprites[side].animate([
+            { transform: "translateX(0)", offset: 0 },
+            { transform: `translateX(${dx}px)`, offset: 0.55 },
+            { transform: "translateX(0)", offset: 1 }
+          ], { duration: 520 });
+          hitAt(360, () => {
+            this.ring(p1.x, p1.y, C.normal, 70, 3);
+            this.spark(p1.x, p1.y, C.normal, 10, 50);
+          });
+        }
+      }
+    }
+    hit(side) {
+      const el = this.sprites[side];
+      el.classList.remove("fx-hit");
+      void el.offsetWidth;
+      el.classList.add("fx-hit");
+      this.later(() => el.classList.remove("fx-hit"), 500);
+    }
+    /** 战斗反馈：伤害飘字、克制提示、暴击、升级、胜利 */
+    damage(value, side, crit = false, mul = 1) {
+      const p = this.center(side);
+      const d = this.add("float", { left: p.x - 20 + "px", top: p.y - 90 + "px" });
+      d.textContent = "-" + value;
+      if (crit) {
+        this.ring(p.x, p.y - 40, C.crit, 100, 6);
+        this.spark(p.x, p.y - 40, C.crit, 16, 70);
+        this.shake();
+        this.tag("\u66B4\u51FB\uFF01", p.x - 50, p.y - 160, C.crit);
+      }
+      if (mul > 1) {
+        this.tag("\u6548\u679C\u62D4\u7FA4\uFF01", p.x - 80, p.y - 170, "#e8a13a");
+        this.spark(p.x, p.y - 40, C.gold, 22, 90);
+        this.ring(p.x, p.y - 40, C.gold, 90, 3);
+      }
+    }
+    text(text, side, kind) {
+      const p = this.center(side);
+      this.tag(text, p.x - 80, p.y - 175, kind === "crit" ? C.crit : kind === "super" ? "#e8a13a" : C.gold);
+    }
+    faint(side) {
+      const el = this.sprites[side];
+      el.classList.add("fx-faint");
+      this.later(() => el.classList.remove("fx-faint"), 1400);
+    }
+    victory(side) {
+      const cs = ["#f08a3c", "#5fa96a", "#4a9fd8", "#e0564f", "#f0c060"];
+      for (let i = 0; i < 46; i++) this.add("confetti", {
+        left: Math.random() * this.stage.clientWidth + "px",
+        top: "-20px",
+        background: cs[i % 5],
+        animationDelay: Math.random() * 0.7 + "s",
+        borderRadius: i % 3 ? "2px" : "50%"
+      });
+      this.tag("VICTORY", this.stage.clientWidth / 2 - 80, 40, "#f08a3c");
+      const el = this.sprites[side];
+      el.classList.remove("fx-jump");
+      void el.offsetWidth;
+      el.classList.add("fx-jump");
+      this.later(() => el.classList.remove("fx-jump"), 800);
+    }
+    levelUp(side) {
+      const p = this.center(side);
+      for (let i = 0; i < 3; i++) this.add("rays", { left: p.x - 110 + "px", top: p.y - 120 + "px", width: "220px", height: "220px", animationDelay: i * 0.18 + "s" });
+      this.tag("LEVEL UP!", p.x - 60, p.y - 190, "#f08a3c");
+      this.spark(p.x, p.y - 60, C.gold, 20, 90);
+    }
+    clear() {
+      this.timers.forEach((t) => window.clearTimeout(t));
+      this.timers = [];
+      this.layer.innerHTML = "";
+      this.stage.classList.remove("fx-shake-stage");
+      this.sprites.forEach((s) => s.classList.remove("fx-lunge", "fx-hit", "fx-faint", "fx-jump"));
+    }
+  };
+  return __toCommonJS(fx_exports);
+})();
+
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const DATA = [
+  { k:'tackle', name:'冲撞',   el:'普通', power:40, acc:100, unlock:'Lv.1', diff:'v1：原地平移 38px + 一个圆环 → v2：真的冲到对方面前再弹回，加速度线、扁冲击环与落地尘土' },
+  { k:'spark',  name:'火花',   el:'火',   power:40, acc:100, unlock:'Lv.1', diff:'v1：3 颗小火球直线飞 → v2：16 点火星抛物线散射，命中噼啪三连小爆闪 + 余烬上飘' },
+  { k:'flame',  name:'烈焰突', el:'火',   power:75, acc:85,  unlock:'Lv.5', diff:'v1：2 个火球 + 圆环 → v2：火焰裹身大位移突进、7 团渐隐拖尾、火柱爆燃 + 白闪 + 震屏' },
+  { k:'vine',   name:'藤鞭',   el:'草',   power:40, acc:100, unlock:'Lv.1', diff:'v1：一条绿色曲线 → v2：双层带叶藤鞭路径绘制、4 片叶、命中缠绕圈收拢 + 叶片飞散' },
+  { k:'hammer', name:'木槌',   el:'草',   power:70, acc:90,  unlock:'Lv.5', diff:'v1：一个棕色方块下落 → v2：真正槌头+木柄旋转砸落、地裂绘制、木屑冲击波 + 震屏' },
+  { k:'water',  name:'水弹',   el:'水',   power:40, acc:100, unlock:'Lv.1', diff:'v1：普通蓝色小球 → v2：高光水球三段弹跳飞行、拖尾水滴、命中碎成 10 滴水花 + 3 层涟漪' },
+  { k:'surge',  name:'激流',   el:'水',   power:70, acc:90,  unlock:'Lv.5', diff:'v1：一个椭圆渐变 → v2：三层波浪横向推进覆盖全场、泡沫上浮、水柱腾起 + 目标被冲退' },
+  { k:'claw',   name:'先制爪', el:'普通', power:30, acc:100, unlock:'Lv.10', diff:'v1：3 条横线 → v2：楔形锐利爪痕依次撕裂、速度线、碎裂闪光；总时长最短，体现抢先手' }
+];
+const META = FxLib.SKILL_FX_META;
+const fx = new FxLib.FxPlayer($('bArena'), $('fxLayer'), $('bSprite0'), $('bSprite1'));
+let cur = 0, auto = null, chain = null, firstPlay = null;
+
+$('skills').innerHTML = DATA.map((d,i)=>
+  `<button class="sk${i===0?' on':''}" data-i="${i}"><span class="n" style="color:${META[d.k].color}">${d.name}</span>`+
+  `<span class="m">${d.el} · ${d.power}/${d.acc} · ${d.unlock}</span><span class="d">${META[d.k].hint}</span></button>`).join('');
+$('checks').innerHTML = DATA.map(d=>
+  `<label class="ck"><input type="checkbox" data-k="${d.k}" checked><span><b style="color:${META[d.k].color}">${d.name}</b> · ${META[d.k].hint}</span></label>`).join('');
+
+function select(i){
+  cur=i;
+  document.querySelectorAll('.sk').forEach((b,j)=>b.classList.toggle('on',j===i));
+  const d=DATA[i];
+  $('vTitle').textContent=`正在演示：${d.name}`;
+  $('vMeta').textContent=`${d.el} · 威力 ${d.power} · 命中 ${d.acc} · ${d.unlock}`;
+  $('info').innerHTML=`<h2 style="color:${META[d.k].color}">「${d.name}」</h2>`+
+    `<div class="hint">${META[d.k].hint}</div><div class="diff">${d.diff}</div>`;
+}
+function play(i){
+  if(firstPlay){clearTimeout(firstPlay);firstPlay=null;}
+  select(i); fx.clear();
+  const d=DATA[i];
+  fx.play(d.k,0,()=>{},d.name);
+  const delay={tackle:700,spark:640,flame:720,vine:640,hammer:620,water:660,surge:680,claw:420}[d.k]||700;
+  setTimeout(()=>fx.damage(Math.round(d.power/3.2),1,false,d.el==='火'?1.5:1),delay);
+}
+$('skills').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;stopAuto();play(+b.dataset.i);};
+$('playBtn').onclick=()=>{stopAuto();play(cur);};
+function stopAuto(){if(auto){clearInterval(auto);auto=null;$('autoBtn').classList.remove('on');$('autoBtn').textContent='自动轮播';}if(chain){clearTimeout(chain);chain=null;}}
+$('autoBtn').onclick=()=>{
+  if(auto){stopAuto();return;}
+  $('autoBtn').classList.add('on');$('autoBtn').textContent='停止轮播';
+  play(cur); auto=setInterval(()=>play((cur+1)%DATA.length),+$('spd').value);
+};
+$('allBtn').onclick=()=>{stopAuto();let i=0;const step=()=>{if(i>=DATA.length)return;play(i++);chain=setTimeout(step,+$('spd').value);};step();};
+$('spd').oninput=e=>{$('spdV').textContent=(e.target.value/1000).toFixed(1)+'s';if(auto){clearInterval(auto);auto=setInterval(()=>play((cur+1)%DATA.length),+$('spd').value);}};
+$('copyBtn').onclick=()=>{
+  const lines=DATA.map(d=>{const c=document.querySelector(`input[data-k="${d.k}"]`).checked;return `${c?'✅':'❌'} ${d.name}（${d.el}）— ${META[d.k].hint}`;});
+  const txt='技能特效 v2 确认：\n'+lines.join('\n');
+  navigator.clipboard.writeText(txt).then(()=>{$('copied').textContent='已复制';setTimeout(()=>$('copied').textContent='',2000);})
+    .catch(()=>{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('copied').textContent='已复制';});
+};
+select(0);
+firstPlay = setTimeout(()=>play(0),400);
+</script>
+</body></html>

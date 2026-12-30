@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>山海异兽 · 第二批审核稿</title>
+  <link rel="stylesheet" href="review/review.css">
+  <script defer src="review/levels.js"></script>
+  <script defer src="review/atlas.js"></script>
+  <script defer src="review/ideas.js"></script>
+  <script defer src="review/review.js"></script>
+</head>
+<body>
+  <!-- 审核页完全独立，换形象和试选等级都不会写入游戏。 -->
+  <header><div class="wrap top">
+    <h1><span class="seal">山海</span>异兽图鉴</h1>
+    <nav id="species" aria-label="切换异兽"></nav>
+    <small>桌宠擂台　 /　第二批 · 审核稿</small>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="portrait"><button id="heroArt" title="放大查看当前形态"></button></div>
+      <div class="intro">
+        <div class="eyebrow" id="volume"></div>
+        <h2 id="title"></h2>
+        <p id="story"></p><div class="quick"><label><input type="checkbox" id="mirror"> 对战镜像</label><label><input type="checkbox" id="mini"> 96 像素</label><a id="sheet" target="_blank">九宫格原图 ↗</a></div>
+        <div class="bar"><label for="level" id="stage"></label>
+          <select id="branch" aria-label="预览进化分支"><option value="flame">烈焰型 · 攻速</option><option value="armor">铁壁型 · 防御</option></select>
+        </div>
+        <div class="slider"><button id="minus" aria-label="降低一级">−</button><input id="level" type="range" min="1" max="50" value="50"><button id="plus" aria-label="提高一级">+</button></div>
+        <div id="basis"></div><div id="stats"></div><div id="equipment"></div>
+      </div>
+    </section>
+    <nav id="tabs" aria-label="图鉴内容"></nav>
+    <section id="panel"></section>
+    <footer>第二批美术审核稿 · 角色、属性与招式均未接入游戏。新属性的克制关系与技能效果待确认。 <a href="../shanhai/index.html">对照第一批 ↗</a></footer>
+
+
+
+
+  </main>
+  <dialog id="zoom"><button id="close" aria-label="关闭大图">×</button><div id="detail"></div></dialog>
+</body>
+</html>

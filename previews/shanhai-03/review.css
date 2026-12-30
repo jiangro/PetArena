@@ -1,0 +1,66 @@
+/* 以深色底检查小图可读性，浅底只切换立绘画布，方便检查透明边缘。 */
+:root{color-scheme:dark;--paper:#121e2b;--line:#2e3b49;--ink:#f6eee2;--muted:#a7b5bf;--gold:#eac182;--tint:#ff926a;--mat:#0d1723}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1290px;padding:26px 36px;background:radial-gradient(ellipse at 12% 0,#1c3040,transparent 60%) fixed,#09111b;color:var(--ink);font:14px/1.65 "Microsoft YaHei",sans-serif}
+header,.heading,.tools,.caption,nav button,.controls,#trait{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:0 0 22px}small,a{color:var(--gold);text-decoration:none}small{letter-spacing:2px}
+h1,h2,h3{font-family:"STKaiti","KaiTi",serif;letter-spacing:3px;line-height:1.25;margin:0;font-size:36px}
+h1{margin-top:4px}h2{font-size:42px}h3{font-size:22px}
+i{font:20px KaiTi;border:1px solid #ec9e77;border-radius:4px;background:#a44030;padding:3px;vertical-align:middle}
+p,span,footer{color:var(--muted);margin:4px 0;font-size:13px}
+button,select{background:#13202c;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 15px;cursor:pointer;font:inherit}
+button:hover:enabled,select:hover,button[aria-pressed=true]{border-color:var(--tint);color:var(--tint);background:color-mix(in srgb,var(--tint) 9%,#101e2a)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold)}
+nav,#grid,#moves,#stats,.spread{display:grid;gap:12px}
+nav{grid-template-columns:repeat(5,1fr);margin-bottom:16px}
+nav button{padding:5px 13px;justify-content:flex-start;font-size:19px;letter-spacing:2px}
+nav img{width:60px;height:60px;object-fit:contain}
+nav span{margin-left:auto;font-size:12px}
+.spread{grid-template-columns: 1fr 1.2fr;gap:16px}
+article,details{border-radius:18px;background:var(--paper);border:1px solid var(--line);padding:20px 24px;min-width:0}
+#hero{display:flex;flex-direction:column;position:relative;background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--tint) 18%,var(--mat)),var(--paper) 66%);overflow:hidden}
+#hero small,#element,#trait b,#lv,#stage{color:var(--tint)}.align{text-align:right}#element{font-size:17px}
+#original{display:grid;place-items:center;flex:1;margin:8px 0;cursor:zoom-in;border-radius:12px}
+#portrait{width:100%;height:clamp(300px,30vw,425px);object-fit:contain;filter:drop-shadow(0 12px 13px #0004)}
+.caption{font-size:15px}#trait{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;justify-content:flex-start}
+#trait b{white-space:nowrap}#trait span{max-width:32em}
+#grid{grid-template-columns:repeat(3,1fr);margin:13px 0;gap:9px}
+#grid button{padding:5px;background:var(--mat);font-size:12px}
+#grid button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--tint)}
+#grid img{display:block;width:100%;object-fit:contain;height:clamp(84px,7.9vw,122px);margin-bottom:4px}
+input{accent-color:var(--tint);flex:1;min-width:30px}#lv{font-weight:bold;min-width:45px}
+.controls{margin:6px 0}select{padding:5px}
+#stats{grid-template-columns:repeat(5,1fr);gap:5px;text-align:center;margin:10px 0}
+#stats b{display:block;font-size:17px}#stats div{background:#0e1925;border-radius:8px;padding:4px}
+details,.panel{margin:16px 0}summary{cursor:pointer;color:var(--gold);font-size:16px}
+.scroll{overflow:auto;max-height:470px}table{width:100%;text-align:center;white-space:nowrap;border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px}th{position:sticky;top:0;background:#1f3040}tr.active{color:var(--tint)}
+td.win{color:#78e4c3;background:#153531}td.loss{color:#ffac80;background:#382626}
+#moves{grid-template-columns:repeat(3,1fr);margin-top:16px}
+#moves button{text-align:left;padding:11px;font-size:13px}#moves span,#moves small{display:block;font-size:12px;letter-spacing:0}
+#moves img{float:left;width:46px;height:46px;margin:0 10px 6px 0;border-radius:9px}
+#moves span:first-of-type{clear:left}#moves button:disabled{cursor:default}
+#moves button.locked{opacity:.58}#slots{color:var(--ink)}
+.mirror :is(#grid,#atlas,#original,nav) img{transform:scaleX(-1)}
+.light :is(#original,#grid button,#atlas button){background:#f3ebdc;color:#18232f}
+/* 动作和面板状态在窄屏下按行重排。 */
+#poses{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));text-align:center;gap:8px}
+#poses img{width:100%;display:block}
+#poses div:nth-child(n+10) span{color:var(--gold)}
+.mirror #poses img{transform:scaleX(-1)}
+.light #poses img{background:#f3ebdc}
+#atlas{overflow:auto}#atlas .row{min-width:850px;display:grid;grid-template-columns:70px repeat(9,1fr);gap:6px;align-items:center;text-align:center;margin:6px 0}
+#atlas img{width:100%;height:clamp(80px,9vw,132px);object-fit:contain;display:block}
+#atlas b{color:var(--tint);font-size:18px}#atlas button{padding:2px;border-radius:9px;background:var(--mat)}
+@media(max-width:900px){
+  body{padding:16px}nav button{flex-direction:column;gap:0;padding:4px;font-size:15px}nav span{margin:auto}
+  .spread{grid-template-columns:1fr}#moves{grid-template-columns:repeat(2,1fr)}
+  .tools,header{flex-wrap:wrap;gap:6px}article,details{padding:14px}
+}
+@media(max-width:560px){
+  body{padding:10px}nav{gap:4px}nav img{width:42px;height:42px}#moves{grid-template-columns:1fr}
+  .tools span{width:100%}.align p{font-size:11px}#grid{gap:4px}#grid button{font-size:11px;padding:4px 1px}#trait{flex-wrap:wrap;gap:0}
+}
+/* 仅对新出图的白泽幼年到极相阶段预览项目原有的底雾处理，首领原图保持原样。 */
+img[src*="baize-lv"]:not([src*="lv50"]){filter:url(#fur)}
+#portrait[src*="baize-lv"]:not([src*="lv50"]){filter:url(#fur) drop-shadow(0 12px 13px #0004)}

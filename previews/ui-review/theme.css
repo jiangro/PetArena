@@ -1,0 +1,85 @@
+/* 青岚审核稿：深青导航、纸面内容、鎏金细节。所有尺寸均针对游戏逻辑窗口。 */
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--deep:#102e32;--ink:#17383a;--jade:#0d6964;--muted:#647877;--paper:#faf7ed;--line:#dad8c6;--gold:#b78439;--serif:'STKaiti','KaiTi','SimSun',serif}
+body{margin:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:var(--ink);font:14px/1.5 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;background:radial-gradient(ellipse at top,#f3f4ec,#c4d5cf)}
+body:before{content:'';position:fixed;inset:0;background:var(--land) center/cover;opacity:.12;filter:blur(4px);z-index:-1}
+button,input,textarea{color:inherit;font:inherit}button{cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;white-space:nowrap;transition:background-color .16s,box-shadow .16s,color .16s}
+button:hover{color:#ad7322}button:focus-visible{outline:2px solid #dc9834;outline-offset:-2px}button:active{filter:brightness(.94)}
+img{object-fit:contain;display:block;pointer-events:none}svg{flex:none;vertical-align:middle}
+h1,h2,h3,p,hr{margin:0}h1,h2,.brand{font-family:var(--serif);font-weight:bold}h1{font-size:28px}h2{font-size:21px}
+small,.note{font-size:12px;color:var(--muted)}p{color:#496461;line-height:1.75}
+*{scrollbar-width:thin;scrollbar-color:#b7c6bd transparent}
+#stage{position:relative}#game{transform-origin:top left;background:var(--paper);border-radius:15px;overflow:hidden;box-shadow:0 22px 60px #0c2b3038,0 4px 10px #15363825;display:grid;grid-template:48px 1fr / 111px 1fr;position:absolute;isolation:isolate}
+#review{display:flex;align-items:center;gap:6px;color:#325650;font-size:13px}
+#review strong{font:700 20px var(--serif);letter-spacing:2px}#review span{margin-right:12px}
+#review button{padding:6px 13px;border-radius:6px;background:#ffffff60}#review button.on{background:#1c4b49;color:white}
+header,nav{color:#dfede5;background:#102f33}
+header{grid-column:1/-1;display:flex;align-items:center;padding:0 13px 0 16px;background:linear-gradient(110deg,#112f32,#174746 62%,#113638);gap:15px;border-bottom:1px solid #dcb568a3}
+.brand{font-size:22px;letter-spacing:2px;color:#ffebbb;display:flex;align-items:center;gap:9px}
+.brand img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px #e5c27d}
+.headlabel{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:#c4d8d1}
+.headlabel b,.dot{display:inline-block;width:6px;height:6px;background:#5cd7a5;box-shadow:0 0 7px #54ebad80;border-radius:50%;margin-right:2px}
+.zoom{display:flex;border:1px solid #74938b75;border-radius:6px;color:#e4e8d6;font:13px Arial}.zoom button{height:25px;width:28px}.zoom button:nth-child(2){width:43px;border-inline:1px solid #74938b4d}.x{width:22px;height:28px}header button:hover{color:#ffdc98}.hamb{display:none}
+nav{position:relative;display:flex;flex-direction:column;padding:15px 8px 12px;gap:5px;isolation:isolate;background:linear-gradient(174deg,#102f33,#164b4b 77%,#133434)}
+nav:before{content:'';position:absolute;inset:auto 0 0;height:152px;z-index:-1;background:var(--land) left bottom/420px 210px;opacity:.21;mask-image:linear-gradient(transparent,#000 65%,#0001)}
+nav button{height:42px;color:#d2e4df;gap:11px;font-size:15px;letter-spacing:1px;border-radius:7px;position:relative}
+nav button:last-child{margin-top:auto}nav button:hover{background:#45837e55;color:white}
+nav button.active{color:#183a39;font-weight:700;background:linear-gradient(115deg,#f9e6af,#e1b66d);box-shadow:inset 0 0 0 1px #f5d9a0,inset 0 0 0 3px #99631636,0 3px 8px #08202155}
+nav hr{height:1px;border:0;background:linear-gradient(90deg,transparent,#bbbe9680,transparent);margin:7px}
+article,.page,.split,.grid,.missions,.missions>section,.missions>div{min-height:0;min-width:0}article{background:radial-gradient(ellipse at 40% 0,#fffefa,#f6f2e6);position:relative;overflow:hidden}
+.primary,.outline,.disabled{height:37px;border-radius:7px;padding:0 16px;font-weight:600;font-size:14px}
+.primary{background:linear-gradient(#208076,#10615c);color:#fff8df;box-shadow:0 3px 6px #184d4719,inset 0 0 0 1px #19574e,inset 0 0 0 3px #9cd6b840}
+.primary:hover{color:white;filter:brightness(1.1)}.outline{background:#fcfaf2;border:1px solid #a7bcb0;color:#18685f}.disabled{background:#eae7db;color:#737f76}
+.link{color:#176e67;font-size:13px;gap:3px;min-height:28px}
+.title{display:flex;align-items:center;gap:10px;line-height:28px;margin-bottom:13px}
+.title h2{display:flex;align-items:center;gap:9px}
+.title h2:before{content:'';width:7px;height:7px;background:#b58a45;box-shadow:0 0 0 2px #fbf7ed,0 0 0 3px #b58a45;transform:rotate(45deg) scale(.8);margin:0 2px}
+.title i{height:1px;background:linear-gradient(90deg,#cbb487,#dfdccc70);flex:1}
+/* 宠物主界面：水墨场景自然过渡到右侧属性，底部用一条分隔线区分养成与配招。 */
+.hero{height:341px;position:relative;border-bottom:1px solid #ccba8d;display:grid;grid-template-columns:53% 47%;background:#f8f6eb}
+.painting,.feature:before{position:absolute;inset:0;background:linear-gradient(90deg,transparent 28%,#f8f6eb44 43%,#f8f6eb 63%),var(--land) left center/100% 100%;pointer-events:none}
+.hero:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 -2px 0 #fff6da95}
+.portrait{position:relative;display:flex;align-items:center;justify-content:center}
+.heroart{position:absolute;top:8px;width:298px;height:298px;transform:scaleX(-1);filter:drop-shadow(1px 7px 5px #23484c55)}
+.switch{position:absolute;bottom:17px;height:30px;padding:0 14px;color:#fff4d6;background:#133f42e8;border:1px solid #fff2b9a8;border-radius:18px;font-size:12px;box-shadow:0 2px 6px #163e4740}.switch:hover{color:white;background:#184948}
+.profile{z-index:1;padding:33px 31px 0 10px}
+.identity,.stageinfo,.trait,.gauge,.pair,.row,.pagehead,.lineup,.setting,.moveinfo,.friends>div{display:flex;align-items:center}
+.identity{gap:11px}.identity h1{font-size:42px;line-height:1.15;letter-spacing:2px;white-space:nowrap}
+.identity strong{font:italic 700 22px Georgia;color:#916424;margin-left:auto}.element{color:var(--el);background:color-mix(in srgb,var(--el) 10%,#fffdf7);border:1px solid color-mix(in srgb,var(--el) 35%,#fff);white-space:nowrap;padding:2px 8px;border-radius:5px;font-size:12px;font-weight:600}
+.stageinfo{margin-top:9px;color:#64756b;letter-spacing:1px;font-size:13px}.stageinfo span{margin-left:auto;color:#926426;font-size:12px}
+.stats{margin:19px 0 17px;border-block:1px solid #d6c59f;padding:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}
+.stats>div{display:flex;gap:8px;align-items:center;color:#4d615e}.stats b{margin-left:auto;font:bold 21px Georgia;color:var(--ink)}
+.stats svg{color:#bd5040}.stats>div:nth-child(2) svg{color:#be812d}.stats>div:nth-child(3) svg{color:#208679}.stats>div:nth-child(4) svg{color:#387c99}
+.trait{gap:7px;font-size:16px}.trait svg{color:#bf8732}.trait span{font-size:11px;border:1px solid #c7b58f;padding:0 5px;color:#856729;border-radius:4px}.profile p{font-size:13px;margin-top:5px}
+.lower{display:grid;grid-template-columns:39% 61%;padding:22px 0 20px}
+.lower section{padding:0 23px}.lower section+section{border-left:1px solid #ddd4bc}.gauge{gap:8px;margin:12px 0 7px;font-size:13px}.gauge b{margin-left:auto;font-size:15px}.gauge svg{color:#ad7423}.gauge.love svg{color:#c0685a}.track{height:7px;background:#e6e3d5;border-radius:5px;overflow:hidden}.track i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#cea152,#edc065)}
+.pair{gap:10px;margin-top:14px}.pair button{flex:1;padding:0}
+.moves,.skills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.move{justify-content:flex-start;gap:10px;background:#fffef8b8;border:1px solid #ddd7c3;border-radius:9px;padding:10px;min-width:0;text-align:left;position:relative;height:64px}
+.move:hover,.grid button:hover,.roster button:hover,.missions button:hover,.move.chosen{border-color:#538b81;box-shadow:0 2px 9px #19584f18;color:#11685c}
+.move img{width:39px;height:39px;border-radius:8px;box-shadow:0 0 0 1px #c0aa78}.move small,.move b,.friends>div>div b,.lineup b{display:block}.move em{position:absolute;right:10px;bottom:11px;font:12px Arial;color:#5a7571}
+.quick{display:none}
+/* 二级页面共用入口、分类条和物品详情位，列表区域独立滚动。 */
+.page{display:flex;flex-direction:column;height:100%;padding:18px 23px 22px;gap:15px}
+.pagehead{gap:17px;height:42px;flex:none}.pagehead h1{margin-right:auto;white-space:nowrap}
+.tabs{display:flex;border-radius:7px;background:#e8e9df;padding:3px;gap:1px}
+.tabs button{font-size:13px;min-width:54px;padding:6px 12px;border-radius:5px;flex:1;color:#51645f}
+.tabs .on{background:#17665e;color:white;box-shadow:0 2px 3px #1a494522}
+.row{gap:12px;justify-content:space-between}.search{border:1px solid var(--line);background:#fffdf7;border-radius:7px;display:flex;align-items:center;gap:7px;padding:7px 10px;color:#63807c;font-size:13px}
+input{min-width:0}.search input{width:105px;outline:none;background:none;border:0}
+.split{display:grid;grid-template-columns:1fr 221px;gap:17px;flex:1}
+.grid{overflow-y:auto;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:8px;padding-right:4px}
+.grid button,.roster button,.missions>div button{border:1px solid var(--line);background:#fffdf6;border-radius:9px;position:relative}
+.grid button,.roster button{flex-direction:column;gap:4px;height:99px;font-size:12px}
+.grid img{width:55px;height:55px;filter:drop-shadow(0 3px 3px #392f1e20)}.grid small{position:absolute;top:3px;right:4px;padding:0 4px;font-size:11px;color:#385553;background:#fffdf3d6;border-radius:4px}
+.grid button.selected,.roster button.selected,.missions button.selected,.move.chosen{border-color:#be8938;box-shadow:inset 0 0 0 1px #d0a45d;background:#fff3d7;color:#79501f}
+aside,.missions>section,.feature{border-radius:12px;border:1px solid #cfc4a7;overflow:hidden;background:#fffdf6}
+aside{display:flex;align-items:center;flex-direction:column;padding:0 15px 15px;text-align:center}
+.artbox{width:calc(100% + 30px);align-self:center;margin-inline:-15px;height:138px;display:grid;place-items:center;background:linear-gradient(#fffffb38,#f6eeda80),var(--land) left center/cover;margin-bottom:13px}
+.artbox img{width:103px;height:103px;filter:drop-shadow(0 6px 4px #0c2f3450)}
+aside p{border-top:1px solid var(--line);margin:14px 0 8px;padding-top:11px;font-size:13px;text-align:left;width:100%}
+.note{align-self:stretch;text-align:left}aside .primary{width:100%;margin-top:auto}
+.notice{padding:9px 12px;border-radius:7px;background:#e6eee5;color:#32635d;display:flex;gap:9px;font-size:13px}
+.looks{grid-template-columns:1fr 251px}.looks .grid{grid-template-columns:repeat(3,1fr)}
+.pets button{height:111px;font-size:13px}.pets svg{position:absolute;right:8px;top:8px}.pets img{width:81px;height:81px}
+.looks .artbox{height:211px}.looks .artbox img{width:190px;height:190px}

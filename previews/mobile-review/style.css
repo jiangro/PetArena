@@ -1,0 +1,170 @@
+/* 电脑审稿时显示侧边场景目录，手机上只留可操作的竖屏内容。 */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#143a3b;--gold:#c69247;--jade:#116b64;--line:#e0d7c1;--soft:#58736f;--serif:STKaiti,KaiTi,'Songti SC',SimSun,serif}
+body{background:radial-gradient(ellipse at 60% 28%,#245552,#0c2c30 75%);font:14px/1.5 'Microsoft YaHei UI','PingFang SC',sans-serif;color:var(--ink);margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:clamp(35px,7vw,140px)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif)}h1{font-size:34px;line-height:1.2}h2{font-size:21px}p{line-height:1.7;color:var(--soft)}small{font-size:12px;color:var(--soft)}strong,b{font-weight:650}
+button{font:inherit;color:inherit;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:5px;border:none;background:transparent;padding:0;touch-action:manipulation}
+button:active{filter:brightness(.9);transform:translateY(1px)}button:focus-visible{outline:2px solid #d7953f;outline-offset:-2px}
+svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex:none}
+img{display:block;object-fit:contain;pointer-events:none}
+#guide{width:216px;color:#fff4d8}
+#guide h1{font-size:43px;margin:12px 0 4px;letter-spacing:3px}
+#guide p,#guide small{color:#adccc4;letter-spacing:1px}
+#guide small{color:#ffd48b}
+#guide p{margin:5px 0 22px;font-size:13px}
+#guide p:last-child{margin:24px 0 0;font-size:12px}
+#guide button{width:100%;padding:11px;border-bottom:1px solid #9dc3ae28;gap:17px;color:#d3e1da}
+#guide button svg{margin-left:auto;width:15px}
+#guide span{font:italic 14px Georgia;color:#eec985}
+#guide button.sel,#guide button:hover{background:#e2c17f19;color:#ffdfa0;border-radius:7px}
+#phone{background:#faf6ed;width:390px;height:min(844px,94dvh);border-radius:34px;box-shadow:0 0 0 6px #0b2326,0 0 0 7px #c4a574,0 25px 68px #00121277;position:relative;overflow:hidden;container-type:inline-size}
+#screen,.war{height:100%;display:flex;flex-direction:column}
+header,nav{display:flex;align-items:center;background:linear-gradient(100deg,#0f2e32,#164e49);color:#ffe4ad;flex:none}
+header{border-bottom:1px solid #bc965b;padding:env(safe-area-inset-top) 4.6cqw 0;height:calc(58px + env(safe-area-inset-top));gap:10px}
+header>img{width:32px;border-radius:50%;border:1px solid #ffda8e}
+header h2{font-size:clamp(18px,5.4cqw,23px);letter-spacing:1px}
+.device{color:#e2eee9;font-size:12px;margin-left:auto;height:42px;gap:7px}
+.device i{height:7px;width:7px;border-radius:50%;background:#71dfaf;box-shadow:0 0 7px #5ee9ac99}
+.device svg,.trait svg:last-child{width:14px}
+nav{border-top:1px solid #cfa759;padding:0 1.8cqw env(safe-area-inset-bottom);justify-content:space-between}
+nav button{height:68px;flex:1;color:#c3d6ce;flex-direction:column;font-size:12px;position:relative}
+nav svg{width:24px;height:24px}
+nav .sel{color:#ffdc93;background:linear-gradient(#f9cc7621,transparent)}
+nav .sel:before{content:'';position:absolute;inset:0 17% auto;height:3px;background:#f4ce87;border-radius:0 0 3px 3px}
+section{flex:1;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;background:linear-gradient(#fffcf3,#f6f0e3)}
+.pad,.paper{padding:18px 5cqw 23px}
+.inline,.pair,.stats,.skillrow,.seg,.strip,.reward,.foodline,footer,.weather,.hudline{display:flex;align-items:center;justify-content:space-between}
+h3{display:flex;align-items:center;gap:10px;line-height:1.4;font-size:20px;margin:19px 0 13px}
+h3 i{width:7px;height:7px;background:#c18b41;transform:rotate(45deg);box-shadow:0 0 0 2px #fffaf1,0 0 0 3px #c18b41;margin-left:3px}
+h3:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,#cba56788,#cfbf9438)}
+h3 small{order:1;font:12px 'Microsoft YaHei',sans-serif;color:#606f65}
+.pad h3:first-child{margin-top:2px}
+.pair{gap:11px;margin-top:15px}
+.pair button,.full{min-height:46px;border-radius:11px;background:#fffdf6;border:1px solid #a3b9a6;color:#17655f;flex:1;font-weight:600;font-size:15px}
+.full{width:100%;margin-top:18px}
+button.primary{background:linear-gradient(#217b71,#105852);color:#fff7df;box-shadow:inset 0 0 0 2px #13605b,inset 0 0 0 3px #9dcca655,0 3px 8px #10393618;border-color:#155754}
+/* 首页的立绘和远山分别铺设，姓名与快捷操作保持可读。 */
+.hero{position:relative;isolation:isolate;height:clamp(251px,min(85cqw,40dvh),374px);background:linear-gradient(155deg,#f8f6e9d9,transparent 44%),var(--land) 19% center/cover}
+.name{position:absolute;left:5cqw;top:8%;font:600 15px Georgia,'Microsoft YaHei';color:#91622b}
+.name h1{font:700 clamp(28px,8.5cqw,40px)/1.24 var(--serif);letter-spacing:2px;color:#123937;margin-bottom:7px}
+.name p{font:12px/2.7 'Microsoft YaHei';color:#314d47}
+.type{font:12px 'Microsoft YaHei';color:#f4fffa;padding:3px 8px;background:#19788a;border-radius:6px;margin-right:4px}
+.beast{position:absolute;inset:8% 0 7% 18%;z-index:-1;filter:drop-shadow(0 8px 6px #07393342)}
+.beast img{width:100%;height:100%}
+.switch,.trait,.weather{background:#103739de;color:#ffeac0;border:1px solid #e2bc7480;border-radius:28px;font-size:12px;padding:7px 12px}
+.switch,.trait{bottom:9%;position:absolute}
+.switch svg,.trait svg{height:18px;width:18px}
+.switch{right:5%}.trait{left:5%;color:#fff7da}.trait svg:first-child{color:#f4c76b}
+.paper{position:relative;margin-top:-15px;border-top:2px solid #d9b879;background:linear-gradient(#fffcf3,#f7f1e5);border-radius:24px 24px 0 0;padding-top:20px}
+.stats{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.stats>div{flex:1;text-align:center;font-size:12px;color:#496060;position:relative}
+.stats>div+div{border-left:1px solid var(--line)}
+.stats svg{width:16px;height:16px;color:#cc5643;vertical-align:-3px;margin-right:4px}
+.stats div:nth-child(2) svg{color:#c58734}.stats div:nth-child(3) svg{color:#218071}.stats div:nth-child(4) svg{color:#4281b2}
+.stats b{display:block;letter-spacing:.6px;font:700 24px/1.3 Georgia;color:var(--ink)}
+.inline strong{font:600 15px Georgia;color:#99703d}
+.track{height:7px;background:#e3e5d7;border-radius:8px;overflow:hidden;margin:8px 0}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#cf963b,#f2c86c);border-radius:inherit}
+.skillrow button{flex-direction:column;width:23%;font-size:13px}
+.skillrow img{width:min(14cqw,61px);border-radius:14px;border:2px solid #fff8df;box-shadow:0 0 0 1px #bdaa81,0 3px 6px #71532624;margin-bottom:2px}
+/* 背包、图鉴与关卡采用同一套分段选择和金色选中边框。 */
+.seg{background:#e8e6d9;border-radius:11px;padding:4px;gap:2px}
+.seg button{font-size:13px;flex:1;min-height:35px;border-radius:8px}
+.seg .sel{color:white;background:var(--jade);box-shadow:0 2px 5px #365e5033}
+.banner,.scene,.invite,.portrait{position:relative;isolation:isolate;border-radius:18px;overflow:hidden}
+.banner{background:linear-gradient(90deg,#083638ed,#1a554639),var(--land) center/cover;color:#ffebba;padding:19px;margin-bottom:17px}
+.banner h1{font-size:28px;margin:6px 0 11px}.banner small,.scene small,.scene p{color:#fff6db}
+.banner img:first-child,.scene img,.invite img,.modes img{position:absolute;right:1%;top:4%;height:92%;z-index:-1;max-width:50%}
+.banner img:last-of-type{display:inline;width:22px;vertical-align:middle}
+.grid,.roster,.modes,.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}
+.grid button,.roster button{flex-direction:column;min-width:0;font-size:13px}
+.grid button>div,.roster button,.strip button,.reward,.skills button,.foodline{background:#fffdf7;border:1px solid var(--line);border-radius:12px}
+.grid button>div{width:100%;aspect-ratio:1;position:relative;display:grid;place-items:center}
+.grid img{width:79%;height:79%;position:absolute}
+.grid small{position:absolute;right:1px;top:1px;background:#fffdf0df;padding:0 4px;border-radius:6px;font-size:11px;color:#8b632f}
+.grid .on div,.strip .on,.roster .on,.skills .on{background:#fff1cf;border-color:#c48a3a;box-shadow:inset 0 0 0 1px #d59943}
+.portrait{background:linear-gradient(transparent 40%,#f9f5eb 81%),var(--land) center/cover;text-align:center;padding:8px;margin-top:14px}
+.portrait img{height:clamp(154px,25dvh,242px);width:100%}
+.roster{grid-template-columns:repeat(3,1fr);gap:9px}
+.roster button{padding:5px}.roster img{height:clamp(55px,9dvh,83px)}
+.scene{background:linear-gradient(90deg,#112e32f5,transparent),var(--scene) center/cover;color:#ffdda0;margin:16px 0;padding:6cqw 4cqw;min-height:212px}
+.scene h1{font-size:28px;color:white;margin:7px 0}
+.scene p{width:54%;margin-top:11px;font-size:13px}
+.scene img{top:18%;height:76%}
+.strip{gap:4px}.strip button{flex:1;aspect-ratio:.84;min-width:0;border-radius:8px}.strip img{width:100%}
+.reward,.foodline{margin:18px 0;padding:14px 11px;gap:10px;justify-content:flex-start}
+.reward img,.foodline img{width:14cqw}
+.reward p,.foodline p{font-size:13px}
+.reward img:last-child,.reward button{margin-left:auto}
+.invite{background:linear-gradient(90deg,#11323aea,transparent),var(--fire) center/cover;color:#ffdfac;padding:26px 17px 16px}
+.invite p{color:white;font-size:13px;margin:6px 0 40px}
+.invite img{height:72%}.invite .pair button{min-height:42px}
+.modes,.skills{grid-template-columns:repeat(2,1fr);gap:10px}
+.modes button{min-height:86px;border-radius:12px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#113336,#11333644),var(--water) center/cover;justify-content:flex-start;padding:12px;color:#ffebc0;font:700 17px var(--serif)}
+/* 对战时隐藏底栏，四个触控区始终与手机底部相邻。 */
+.war header{justify-content:space-between;color:#f9deb0}
+.war header button{height:45px;color:#f3f1e4;font-size:13px}
+.arena{flex:1;position:relative;background:linear-gradient(#00182dbd,transparent 65%,#06152270),var(--battle) center/cover;color:#fff;padding:5cqw 3cqw 0}
+.hudline{gap:3cqw}
+.hud{flex:1;background:#0e293ed9;border-radius:10px;border:1px solid #ecd39566;padding:7px 10px;font:12px Arial}
+.hud b{font:700 17px var(--serif)}.hud small{color:#d4e5ed}
+.hud .track{background:#051c2a;margin:6px 0}.hud i{background:linear-gradient(90deg,#29ba8c,#8af8bb)}.foe i{background:linear-gradient(90deg,#e48140,#ffd985)}
+#clock{--rim:#ffd887;height:15cqw;width:15cqw;background:radial-gradient(circle closest-side,#102b3c 83%,transparent 85%),conic-gradient(var(--rim) var(--angle),#526774 0);border-radius:50%;display:grid;align-content:center;text-align:center;font:11px/1.1 'Microsoft YaHei';color:var(--rim);box-shadow:0 0 0 3px #102b3c}
+#clock b{font:700 23px/1.1 Arial;color:white}
+#clock.urgent{--rim:#ff866a}
+.weather{display:flex;justify-content:center;gap:5px;margin:13px auto;width:max-content;background:#102b43e3;color:#ebf7ff}
+.weather svg{width:16px;height:16px}
+.combatants{display:flex;position:absolute;inset:32% 0 5%;align-items:center}
+.combatants img{width:50%;height:98%;filter:drop-shadow(0 6px 6px #051c3780)}
+.combatants img:first-child{transform:scaleX(-1)}
+.combatants b{position:absolute;left:50%;top:4%;transform:translateX(-50%);color:#ffdf8c;font:italic bold 23px Georgia;text-shadow:0 2px 5px #001835}
+.orders{padding:4px 4cqw max(10px,env(safe-area-inset-bottom));background:#faf6ed;border-top:2px solid #dba653}
+.orders .inline button{color:#ad452b;min-height:43px;width:48px}
+.skills button{gap:9px;justify-content:flex-start;text-align:left;padding:12px 2cqw;min-height:76px}
+.skills b,.skills small{display:block;white-space:nowrap}.skills b{font-size:16px}.skills small{font-size:11px;margin-top:4px}
+.skills img{width:12cqw;border-radius:10px}
+footer{justify-content:center;gap:6px;padding-top:12px;color:var(--soft);font-size:12px}
+footer svg{width:15px}
+/* 底部抽屉显示确认、道具与连接状态，短屏可独立滚动。 */
+.shade{position:absolute;inset:0;z-index:3;background:#051f28a1;display:flex;align-items:flex-end}
+article{width:100%;border-radius:24px 24px 0 0;background:#faf7ef;max-height:95%;overflow:auto;padding:10px 5cqw max(25px,env(safe-area-inset-bottom))}
+article .grid{gap:9px}
+article .grid button>div{height:min(18cqw,9dvh);aspect-ratio:auto}
+article .grid img{height:84%}
+article>img{width:68px;border-radius:13px;margin-top:10px}
+article>p{margin-top:15px}
+.handle{width:39px;height:4px;border-radius:6px;background:#c9c7b8;margin:0 auto 10px}
+.x{width:42px;height:42px}
+.foodline{background:#f0ebdc;margin:10px 0 15px}.foodline svg{width:44px;height:44px}
+.link{text-align:center;padding:25px 0 6px}
+.link svg{height:65px;width:65px;color:var(--jade)}
+.link h2,.link p{margin-top:10px}
+.link strong{display:block;font:700 34px Georgia;color:var(--jade);background:#e3eee4;border-radius:12px;padding:12px;margin:20px 3cqw;letter-spacing:5px}
+#toast:not(:empty){background:#123836f5;color:white;padding:10px 18px;border-radius:14px;position:absolute;z-index:6;bottom:17%;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+@media(max-width:735px){
+  #guide{display:none}
+  #phone{height:100vh;height:100dvh;max-width:520px;width:100%;border-radius:0;box-shadow:none}
+}
+@media(max-height:730px){
+  header{height:calc(49px + env(safe-area-inset-top))}nav button{height:59px}
+  .hero{height:245px}.paper{padding-top:13px}.stats{padding-bottom:9px}
+  h3{margin:12px 0 8px}.pair{margin-top:10px}.pair button{min-height:42px}
+  .arena{padding-top:9px}.combatants{top:40%}.weather{margin-top:5px}
+  .skills button{min-height:62px;padding-block:7px}
+}
+@media(max-width:360px){
+  .skills button{gap:5px}.skills b{font-size:14px}.skills small{font-size:10px}.hud{padding:6px}
+  .name p{font-size:11px}.grid button{font-size:12px}
+}
+/* 强化长形态名称与立绘的层次，配对期间不显示已连接状态。 */
+.name{text-shadow:0 1px 4px #fffcdf,0 0 9px #fffce6}
+.type{text-shadow:none}
+.name p{background:linear-gradient(90deg,#f9f7e293,#f9f7e24d);border-radius:4px;padding:0 3px;display:table;line-height:1.8;margin-top:7px}
+#phone:has(.link) .device{visibility:hidden}
+.hud b{margin-right:3px}
+.link strong{font-family:Georgia,'Microsoft YaHei',sans-serif;font-variant-numeric:lining-nums}
+@media(max-height:620px){
+  .combatants{inset:44% 0 1%}.combatants b{font-size:15px;top:-9%}
+  .weather{font-size:11px;padding:3px 10px}
+  .hud b{font-size:15px}
+}

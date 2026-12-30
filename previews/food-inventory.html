@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v1.4.0 改动：胜利掉落 + 食物库存</title>
+<style>
+  :root{--ink:#2f3439;--sub:#7d8792;--line:#e5e8ec;--soft:#f3f5f7;--orange:#f08a3c;--orange-soft:#fff2e7;--green:#5fa96a}
+  *{box-sizing:border-box}
+  body{margin:0;padding:26px 22px 70px;background:#f6f7f9;color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+  h1{font-size:22px;margin:0 0 6px}
+  .lead{font-size:13px;color:var(--sub);margin:0 0 24px;line-height:1.8}
+  h2{font-size:15px;margin:26px 0 12px;padding-left:10px;border-left:4px solid var(--orange)}
+  .panel{max-width:980px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+    box-shadow:0 3px 14px rgba(30,40,60,.06)}
+  .phead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .phead h3{font-size:15px;margin:0 6px 0 0}
+  .tag{font-size:11px;background:var(--soft);border-radius:20px;padding:4px 11px;color:var(--sub)}
+  .tag.hot{background:var(--orange-soft);color:var(--orange);font-weight:700}
+  .desc{font-size:12px;color:var(--sub);line-height:1.8;margin:0 0 14px}
+  .desc b{color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .food{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;text-align:left}
+  .food.empty{background:var(--soft);opacity:.6}
+  .food .nm{font-size:13px;font-weight:500}
+  .food .fcount{float:right;font-size:11px;font-weight:700;color:var(--orange);background:var(--orange-soft);border-radius:6px;padding:1px 7px}
+  .food.empty .fcount{color:var(--sub);background:#e9ecef}
+  .food .nt{font-size:11px;color:var(--sub);margin-top:4px;line-height:1.5}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+  button{font-family:inherit}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 16px;font-size:12px;cursor:pointer;color:var(--ink)}
+  .btn.primary{background:var(--orange);color:#fff;border-color:var(--orange);font-weight:700}
+  .btn:hover{filter:brightness(.97)}
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+  .result{background:var(--soft);border-radius:9px;padding:11px 14px;font-size:12px;color:var(--sub);min-height:42px;line-height:1.7}
+  .result b{color:var(--orange)}
+  table{border-collapse:collapse;width:100%;font-size:12px;margin-top:10px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.6}
+  th{background:var(--soft);font-weight:600}
+  td code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:11px}
+  .twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+  .resultcard{border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
+  .resultcard h4{margin:0 0 8px;font-size:24px;letter-spacing:1px}
+  .resultcard.win h4{color:var(--orange)}
+  .resultcard.lose h4{color:var(--sub)}
+  .resultcard p{font-size:12px;color:var(--sub);margin:0}
+  .ok{color:var(--green);font-weight:700}
+  ul{margin:8px 0 0;padding-left:20px;font-size:12px;line-height:1.9;color:var(--sub)}
+  ul b{color:var(--ink)}
+</style>
+</head>
+<body>
+<h1>v1.4.0 改动预览：胜利掉落 + 食物库存</h1>
+<p class="lead">食物不再是无限免费：每次喂食消耗 1 个库存，<b>只有对战胜利才掉落 2–4 个</b>（星光糖 4% 真稀有）。<br>
+下面三块分别是新的喂食面板、掉落演示、以及本轮修掉的两个 bug 的文案对比；可点按钮实际操作。</p>
+
+<h2>① 新喂食面板</h2>
+<div class="panel">
+  <div class="phead"><h3>喂食</h3><span class="tag" id="satTag">饱食度 40/100</span><span class="tag hot" id="invTag">库存 14 个</span></div>
+  <p class="desc">食物靠 <b>对战胜利掉落</b>（每胜 2–4 个，星光糖最稀有，失败不掉）。每次喂食消耗 1 个库存并 +15 饱食度；饱食度每小时 −8，达到 80 就吃不下。喂什么决定成长流派。</p>
+  <div class="grid" id="foodGrid"></div>
+  <p class="desc" style="margin:14px 0 0">点击有库存的食物即可投喂（本页演示用，不影响真实存档）。</p>
+</div>
+
+<h2>② 掉落演示</h2>
+<div class="panel">
+  <div class="bar">
+    <button class="btn primary" id="winBtn">模拟一场胜利</button>
+    <button class="btn" id="loseBtn">模拟一场失败</button>
+    <button class="btn" id="resetBtn">重置库存</button>
+  </div>
+  <div class="result" id="dropLog">点击「模拟一场胜利」看掉落结果。</div>
+  <table><thead><tr><th>食物</th><th>权重</th><th>说明</th></tr></thead><tbody id="weightBody"></tbody></table>
+  <p class="desc" style="margin:12px 0 0">每胜随机抽 2–4 次（平均 3 个），权重实测与配置一致；失败返回空数组，结算页不显示掉落。</p>
+</div>
+
+<h2>③ 本轮修复的三个 bug</h2>
+<div class="twocol">
+  <div class="panel">
+    <div class="phead"><h3>结算文案按各自视角</h3></div>
+    <p class="desc">原来 <code>reason</code> 是主机视角的「击倒对手」，发给双方，失败方也看到「击倒对手」。现在失败方换成自己的视角。</p>
+    <div class="twocol" style="margin-top:10px">
+      <div class="resultcard win"><h4>VICTORY!</h4><p>击倒对手 · 获得 80 经验 · 掉落 苹果×2</p></div>
+      <div class="resultcard lose"><h4>DEFEAT</h4><p>被击倒 · 获得 25 经验</p></div>
+    </div>
+    <p class="desc" style="margin:12px 0 0">认输场景：赢家「对手认输」，输家「已认输」。</p>
+  </div>
+  <div class="panel">
+    <div class="phead"><h3>多次启动不再出现重复程序</h3></div>
+    <p class="desc">截图里同一个 <code>192.168.1.22</code> 刷出 3 条邻居，是多次双击 exe 多开进程、各自广播且 TCP 端口只有一个能监听导致的。</p>
+    <ul>
+      <li><b>单实例锁</b>：第二次启动直接 <code>app.exit(0)</code> 并聚焦已有窗口，不再多开</li>
+      <li><b>按 IP 去重</b>：同一 IP 只留一个邻居，不同 id 的幽灵条目会被新消息覆盖</li>
+      <li><b>PETBYE 告别包</b>：正常退出立刻从对端列表移除，不用等 15 秒 TTL</li>
+    </ul>
+    <p class="desc" style="margin:12px 0 0">⚠️ 已经多开着的旧进程需要先全部退出，再打开新 exe 一次。</p>
+  </div>
+  <div class="panel">
+    <div class="phead"><h3>多次切换形象不再消失 / 卡死</h3></div>
+    <p class="desc">原实现每次切换都 <code>renderAll()</code> 重建整个形象面板的 12 张图，且 <code>setStage()</code> 无条件重设桌宠立绘 <code>src</code>（会短暂空白），连点会造成解码风暴。</p>
+    <ul>
+      <li><b>面板骨架只建一次</b>，之后只同步动态值；6 张阶段图仅在形象/形态真的变化时才换</li>
+      <li><b>setStage 去重</b>：参数没变就不重设立绘、不重复 decode</li>
+      <li><b>写档串行化</b>：连点不会并发覆盖 <code>save.json.tmp</code></li>
+      <li><b>rAF 循环加保护</b>：单帧异常不再停掉整个灵动调度</li>
+    </ul>
+    <p class="desc" style="margin:12px 0 0">60 次连续切换实测：DOM 中 <code>&lt;img&gt;</code> 稳定 15 个、立绘 <code>naturalWidth=256</code>、零 JS 报错。</p>
+  </div>
+</div>
+
+<h2>④ 改动清单与验证</h2>
+<div class="panel">
+  <table><thead><tr><th>文件</th><th>改动</th></tr></thead><tbody>
+    <tr><td><code>src/core/foods.ts</code></td><td>新增 <code>START_INVENTORY</code>、<code>DROP_WEIGHTS</code>、<code>rollDrops(win)</code>、<code>describeDrops</code>、<code>normalizeInventory</code></td></tr>
+    <tr><td><code>src/core/types.ts</code></td><td><code>Save</code> 增加可选 <code>inventory</code> 字段（兼容旧存档）</td></tr>
+    <tr><td><code>src/core/pet.ts</code></td><td><code>createDefaultSave()</code> 带起始库存</td></tr>
+    <tr><td><code>src/renderer/main.ts</code></td><td>读档补发库存、喂食面板显示「×N」并禁用 0 库存、<code>doFeed</code> 扣库存、<code>reward</code> 接收掉落入库；形象面板骨架只建一次、写档串行化</td></tr>
+    <tr><td><code>src/renderer/rig.ts</code></td><td><code>setStage</code> 按 stageKey 去重、rAF 循环单帧异常保护</td></tr>
+    <tr><td><code>src/renderer/arena.ts</code></td><td>结算页显示掉落、失败方文案换视角、<code>ArenaHooks.reward</code> 增加 drops 参数</td></tr>
+    <tr><td><code>src/style.css</code></td><td>库存徽标 <code>.fcount</code> 与空库存 <code>.food.empty</code> 样式</td></tr>
+    <tr><td><code>electron/main.cjs</code></td><td>单实例锁 + <code>second-instance</code> 聚焦</td></tr>
+    <tr><td><code>electron/net.cjs</code></td><td>按 IP 去重、PETBYE 收发、退出告别广播与延时关 socket</td></tr>
+    <tr><td><code>GAMEPLAY.md</code> / <code>docs/GDD.md</code></td><td>食物获取、掉落规则、胜负奖励、联机发现说明同步</td></tr>
+  </tbody></table>
+  <ul style="margin-top:14px">
+    <li><b>存档保护</b>：用模拟的旧档（Lv.4 / exp90 / 无 inventory 字段）实测，补发 14 个食物后等级经验不变；喂一次苹果 exp 90→110、库存 14→13、苹果 ×3→×2，写档正确</li>
+    <li><b>掉落分布</b>：10 万次胜利平均 3.00 个，苹果 26.0% / 肉干 22.1% / 牛奶 20.0% / 铁核桃 17.9% / 辣条 10.0% / 星光糖 4.0%</li>
+    <li><b>邻居去重</b>：隔离端口实测同 IP 三个不同 id → 1 条；PETBYE 后 → 0 条</li>
+    <li><b>单实例</b>：第二个实例 502ms 退出、无窗口、无报错；<code>tsc</code> / <code>vite build</code> / <code>node --check</code> 全通过</li>
+    <li><b>形象切换</b>：60 次连续切换，DOM 图片数稳定、立绘始终 256px 可见、零 JS 报错</li>
+  </ul>
+</div>
+
+<script>
+const FOODS = [
+  {id:'apple',name:'苹果',exp:20,color:'#e0564f',note:'稳妥，偏生命'},
+  {id:'jerky',name:'肉干',exp:25,color:'#b8763f',note:'偏攻击'},
+  {id:'milk',name:'牛奶',exp:20,color:'#e8e2d2',note:'偏血量'},
+  {id:'nut',name:'铁核桃',exp:20,color:'#8a7a5c',note:'偏防御'},
+  {id:'spicy',name:'辣条',exp:30,color:'#e07a3c',note:'速攻流，牺牲血量'},
+  {id:'candy',name:'星光糖',exp:80,color:'#f0c060',note:'稀有，全属性'}
+];
+const W = {apple:26,jerky:22,milk:20,nut:18,spicy:10,candy:4};
+const START = {apple:3,jerky:3,milk:3,nut:3,spicy:2,candy:0};
+let inv = {...START}, sat = 40;
+const $ = id => document.getElementById(id);
+
+function render(){
+  $('foodGrid').innerHTML = FOODS.map(f => {
+    const n = inv[f.id] || 0;
+    return `<div class="food${n<=0?' empty':''}" data-id="${f.id}" style="cursor:${n>0?'pointer':'not-allowed'}">
+      <div class="nm"><i class="dot" style="background:${f.color}"></i>${f.name}<span class="fcount">×${n}</span></div>
+      <div class="nt">+${f.exp} 经验<br>${f.note}</div></div>`;
+  }).join('');
+  document.querySelectorAll('.food').forEach(el => el.onclick = () => {
+    const id = el.dataset.id;
+    if ((inv[id]||0) <= 0 || sat >= 80) return;
+    inv[id]--; sat = Math.min(100, sat+15);
+    const f = FOODS.find(x=>x.id===id);
+    $('dropLog').innerHTML = `投喂 <b>${f.name}</b> · +${f.exp} 经验 · 饱食度 +15`;
+    render();
+  });
+  const total = FOODS.reduce((s,f)=>s+(inv[f.id]||0),0);
+  $('satTag').textContent = '饱食度 '+sat+'/100';
+  $('invTag').textContent = '库存 '+total+' 个';
+}
+function roll(){
+  const pool = FOODS.filter(f=>W[f.id]>0), total = pool.reduce((s,f)=>s+W[f.id],0);
+  const n = 2+Math.floor(Math.random()*3), out=[];
+  for(let k=0;k<n;k++){ let r=Math.random()*total;
+    for(const f of pool){ r-=W[f.id]; if(r<=0){ out.push(f.id); break; } }
+    if(out.length<=k) out.push(pool[0].id); }
+  return out;
+}
+function describe(ids){
+  const m=new Map(); ids.forEach(i=>m.set(i,(m.get(i)||0)+1));
+  return [...m].map(([i,n])=>`${FOODS.find(f=>f.id===i).name}×${n}`).join('、');
+}
+$('winBtn').onclick = () => {
+  const d = roll(); d.forEach(i=>inv[i]=(inv[i]||0)+1);
+  $('dropLog').innerHTML = `<b>VICTORY!</b> 击倒对手 · 获得 80 经验 · 掉落 <b>${describe(d)}</b>（共 ${d.length} 个）`;
+  render();
+};
+$('loseBtn').onclick = () => {
+  $('dropLog').innerHTML = '<b>DEFEAT</b> 被击倒 · 获得 25 经验 · <span style="color:#7d8792">无掉落（失败不掉食物）</span>';
+};
+$('resetBtn').onclick = () => { inv={...START}; sat=40; $('dropLog').textContent='已重置为起始库存。'; render(); };
+$('weightBody').innerHTML = FOODS.map(f=>`<tr><td><i class="dot" style="background:${f.color}"></i>${f.name}</td><td>${W[f.id]}%</td><td>${f.note}${f.id==='candy'?' · 只靠胜利掉落':''}</td></tr>`).join('');
+render();
+</script>
+</body>
+</html>

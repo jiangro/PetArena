@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>桌宠擂台 · 六宠焕新图鉴</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<!-- 通过显示滤镜抑制透明稿的低浓度底雾，原始像素和游戏文件均不改写。 -->
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<filter id="clean" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feComponentTransfer><feFuncA type="table" tableValues="0 0 0 .006 .035 .12 .32 .62 .85 .96 1 1 1"/></feComponentTransfer>
+</filter></defs></svg>
+<header><div class="wrap bar">
+  <div class="brand"><span>宠</span><h1>桌宠擂台</h1><i></i> 六宠焕新图鉴</div>
+  <small>形象审核稿　·　未接入游戏</small>
+</div></header>
+<main class="wrap">
+  <nav id="pets" aria-label="选择宠物"></nav>
+  <div class="layout">
+    <aside class="paper">
+      <div id="large"></div>
+      <div class="tools"><button id="compare">新旧对照</button><button id="dark">深色底</button><button id="mirror">镜像</button><button id="small">缩小至 96px</button></div>
+      <div class="info" id="detail"></div>
+    </aside>
+    <article class="paper">
+      <div class="tabs"><button data-tab="stages">九种形态</button><button data-tab="poses">动作与状态</button><button data-tab="levels">逐级核对</button></div>
+      <div id="content"></div>
+    </article>
+  </div>
+  <footer>原形象、等级和进化路径沿用项目记录。点击大图可放大，切换预览不会读取或修改玩家存档。</footer>
+</main>
+<dialog id="zoom"><button id="close">关闭 ×</button><div id="focus"></div></dialog>
+<script src="levels.js"></script>
+<script src="atlas.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

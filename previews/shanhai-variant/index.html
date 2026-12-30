@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>山海异色 · 首轮审核</title>
+  <link rel="stylesheet" href="review.css">
+  <script defer src="data.js"></script>
+  <script defer src="review.js"></script>
+</head>
+<body>
+<main>
+  <!-- 原色与异色始终可以对照。演示区的解锁状态独立于审图权限。 -->
+  <header>
+    <div><small>桌宠擂台　/　首轮美术审核</small><h1>山海异色</h1></div>
+    <div class="tools">
+      <button id="overview" aria-pressed="false">六兽总览</button>
+      <button id="light" aria-pressed="false">浅色底</button>
+      <button id="mirror" aria-pressed="false">镜像</button>
+      <button id="mini" aria-pressed="false">96 px</button>
+    </div>
+  </header>
+  <section id="atlas" aria-label="异色立绘总览"></section>
+  <nav id="gallery" aria-label="切换异兽"></nav>
+  <section class="stage">
+    <figure><a id="original" target="_blank" rel="noopener"><img alt=""></a>
+      <figcaption id="oldName"></figcaption></figure>
+    <span class="ornament" aria-hidden="true">✧</span>
+    <figure><a id="variant" target="_blank" rel="noopener"><img alt=""></a>
+      <figcaption id="newName"></figcaption></figure>
+  </section>
+  <div class="line"><span id="palette"></span><span>Lv.50 终焉形态　·　点击立绘看原图</span></div>
+
+  <!-- 演示不请求游戏接口，刷新页面后清空。 -->
+  <section class="demo">
+    <div class="loot">
+      <a href="scale.png" target="_blank" rel="noopener"><img src="scale.png" alt="烛龙逆鳞原图"></a>
+      <div><small>进化材料　/　挑战塔限定</small><h2>烛龙逆鳞 × <span id="stock"></span></h2>
+        <p>每轮击败第 100 层烛龙获得 1 枚。旧档最高 100 层补发 1 枚。</p></div>
+    </div>
+    <div class="play">
+      <div class="line"><strong>吞噬演示</strong><span id="progress"></span></div>
+      <div id="active"><img id="equipped" alt=""><div><b id="current"></b><p id="trialText"></p></div></div>
+      <div class="tools">
+        <button class="primary" id="devour"></button><button id="trial">模拟通过试炼</button>
+        <button id="tower">模拟再登顶</button><button id="reset">重置</button>
+      </div>
+      <p role="status" id="notice"></p>
+    </div>
+  </section>
+  <p>本页仅作演示，初始模拟一次登顶。每枚仅解锁当前一只，切换其他宠物可验证。试炼目标与称号为提案，未接入游戏。</p>
+
+  <!-- 逐级查阅已发布资料，未出图的异色阶段不套用满级稿。 -->
+  <details id="reference">
+    <summary>成长、技能与动作参考　·　原版数据</summary>
+    <div class="filters"><label>等级 <input type="range" min="1" max="50" value="50" id="level">
+      <output id="levelLabel"></output></label>
+      <select id="branch" aria-label="进化分支"><option value="flame">烈焰型</option><option value="armor">铁壁型</option></select>
+    </div>
+    <div id="stats"></div>
+    <h3>技能图鉴</h3><p>零喂食倾向，分支从 Lv.10 生效。推荐配招按未手选技能计算，不读取实际存档。点选已解锁技能可模拟换招，再次点击卸下。</p>
+    <div id="slots"></div><div id="moves"></div>
+    <h3>动作参考</h3><div id="poses" class="strip"></div>
+    <h3>界面状态示意</h3><div id="states" class="strip"></div>
+    <p>以上均为现有原色资源。首轮仅审六只满级异色立绘与道具，其他形态、动作、状态、技能特效、光环与入场另审。</p>
+  </details>
+  <footer>山海异兽　/　异色图鉴　　<a href="../../docs/SHANHAI-VARIANTS.md">查看设计文档</a></footer>
+</main>
+</body>
+</html>

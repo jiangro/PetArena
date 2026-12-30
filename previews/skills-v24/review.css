@@ -1,0 +1,167 @@
+/* 审核台使用暖纸色和青墨色区分操作与选中态，舞台沿用项目原画。 */
+:root{--ink:#182f34;--green:#13695c;--mint:#e5f2ec;--line:#e2e1d8;--muted:#607472;--gold:#956328}
+html,body{height:auto;min-height:100%;overflow:visible;background:#f4f3ec;color:var(--ink);font-size:14px}
+body{background:radial-gradient(ellipse at top left,#e0eee7,transparent 52%),#f5f4ee}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+button,select{background:none;border:0;padding:0}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,select:focus-visible{outline:3px solid #d6923f;outline-offset:2px}
+header{background:rgba(255,255,252,.92);border-bottom:1px solid var(--line)}
+.wrap{width:min(1190px,96%);margin:auto}
+.top,.heading,.controls,.rowbtn,.item,.brand,nav,.filters,.tile,.title,.controls label{display:flex;align-items:center}
+.top,.heading,.rowbtn{justify-content:space-between;gap:10px}
+.top{min-height:74px}
+.brand{gap:12px;font-size:17px;font-family:KaiTi,'Microsoft YaHei UI',serif;letter-spacing:1px}
+.brand strong{font-size:22px}
+.brand i{height:17px;border-left:1px solid #b4c6ba}
+.seal{background:#ad452c;color:#fff6e5;border-radius:8px 4px 9px 5px;padding:4px 7px;box-shadow:inset 0 0 0 2px #ad452c,inset 0 0 0 3px #ffc5a8;font-size:23px;transform:rotate(-4deg)}
+.stamp{font-size:12px;color:#896230;background:#fbf1dd;border:1px solid #eddbb7;padding:5px 12px;border-radius:6px}
+nav{align-self:stretch;gap:32px}
+nav button{height:100%;font-weight:bold;letter-spacing:1px;border-bottom:3px solid transparent;padding:0 6px;color:var(--muted)}
+nav button.active{border-color:var(--green);color:var(--green)}
+.controls{gap:28px;padding:19px 0;flex-wrap:wrap}
+.controls label{gap:12px;font-weight:bold}
+.controls small{margin-left:auto}
+output{width:48px;color:var(--green)}
+input[type=range]{width:130px;accent-color:var(--green)}
+select{padding:7px 28px 7px 9px;background:#fffefa;border:1px solid #d2ddd5;border-radius:7px}
+.columns{display:grid;grid-template-columns:32% 1fr;gap:22px;align-items:start;padding-bottom:22px}
+.panel,dialog{background:#fffefa;border:1px solid #deded5;border-radius:18px;box-shadow:0 7px 26px #263a3210;overflow:hidden}
+article,.detail,.demo,.rules{padding:22px}
+h1,h2,p{margin:0}
+h2{font-size:19px;letter-spacing:.6px}
+h1{font-size:26px;font-family:KaiTi,serif;letter-spacing:2px}
+em,small,.hint{font-size:12px;color:var(--muted);font-weight:normal;font-style:normal}
+em{margin-left:6px;letter-spacing:0}
+.outline,.primary{border:1px solid #bed2c9;background:#f0f7f3;padding:8px 16px;border-radius:9px;font-weight:bold;color:var(--green);white-space:nowrap}
+.primary{background:var(--green);border-color:var(--green);color:white}
+button:not(:disabled):hover{filter:brightness(.94)}
+.outline:hover,.tile:hover,.slot:hover{border-color:var(--green)}
+/* 左侧显示当前形态，图片尺寸由画布边界决定，避免裁切足部与尾羽。 */
+.portrait{position:relative;background:linear-gradient(#12252eeb,transparent 45%,#031a22e8),url('../../pet-arena/public/scenes/astral-nexus.webp') center/cover;color:white;isolation:isolate}
+.portrait:before{content:"";position:absolute;inset:11px;border:1px solid #ebd8ad57;border-radius:12px;z-index:-1}
+.title{gap:10px;padding:24px 24px 0}
+.title span:last-child{color:#f2e8ce;font-size:13px}
+.pet{display:block;width:100%;height:clamp(184px,27vh,292px);object-fit:contain;filter:drop-shadow(0 10px 8px #11232eaa)}
+.numbers,.metrics{display:flex;justify-content:space-around;text-align:center}
+.numbers{padding:6px 13px 22px;color:#eae4d2;font-size:12px}
+.numbers b,.metrics b{display:block;font-size:18px;line-height:1.5;font-variant-numeric:tabular-nums}
+.numbers b{color:white}
+.item{gap:13px}
+.item h2{margin-bottom:6px}
+.symbol{display:inline-block;flex:none;width:44px;height:44px;border-radius:10px;background-color:#303939;color:white;font-size:20px;line-height:44px;text-align:center;box-shadow:0 1px 3px #21190e2b}
+.item .symbol{width:56px;height:56px}
+.metrics{border-block:1px solid var(--line);padding:10px 0;margin:16px 0 12px;font-size:12px;color:var(--muted)}
+.metrics b{color:var(--ink)}
+.detail p{font-size:14px;line-height:1.7;min-height:59px}
+.rowbtn>*{flex:1;padding-inline:8px}
+.code{display:block;margin-top:12px;font:11px/1.5 Consolas,monospace}
+.kind{font-size:11px;line-height:19px;padding:0 6px;border-radius:4px;display:inline-block;font-weight:bold;color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,white)}
+.title .kind{background:#fff7ee}
+.slots,#commands{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 10px}
+.slot,.tile{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;transition:background .16s,border-color .16s}
+.slot{padding:12px 3px;background:#f8f8f3}
+.slot .symbol,.slot .plus{display:block;margin:auto auto 6px;width:48px;height:48px;font-size:30px;line-height:48px}
+.slot small{position:absolute;top:8px;left:9px;color:#879994;font:12px Georgia}
+.slot.active,.tile.active{border-color:var(--green);background:var(--mint);box-shadow:inset 0 0 0 .5px var(--green)}
+p.hint{padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.filters{gap:5px;margin:14px 0;flex-wrap:wrap}
+.filters button{padding:7px 13px;color:var(--muted);border-radius:20px;font-size:13px}
+.filters button.active{color:white;background:var(--green)}
+.library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-height:clamp(316px,calc(27vh + 83px),390px);overflow:auto;padding:1px 6px 1px 1px;scrollbar-color:#bad1c7 transparent;scrollbar-width:thin}
+.tile{padding:11px;gap:10px;text-align:left;min-height:67px}
+.tile small{display:block;margin-top:4px;font-size:11px}
+.tile i{position:absolute;right:6px;top:6px;background:var(--green);color:#fff;font:11px/16px Arial;border-radius:50%;width:16px;text-align:center}
+.tile.locked .symbol{filter:grayscale(.9);opacity:.6}
+.tile.locked{color:#687876}
+#notice:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:10px 20px;color:#fff;background:#163932ed;box-shadow:0 4px 16px #0002;border-radius:12px;z-index:50}
+/* 特效舞台与试打使用同一个图层坐标系，缩放时不移动受击点。 */
+dialog{padding:0;color:var(--ink);width:min(900px,96vw);max-height:95vh;overflow:auto;margin:auto}
+dialog::backdrop{background:#0e202cc7;backdrop-filter:blur(6px)}
+#popup .heading{padding:16px 22px}
+#stage{position:relative;isolation:isolate;overflow:hidden;height:clamp(260px,38vh,405px);background:linear-gradient(#08152099,transparent 40%),url('../../pet-arena/public/scenes/astral-nexus.webp') center/cover}
+.actors,.classic,canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.actors{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:3%}
+.actors>div{width:44.6%;height:82%}
+.actors img{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 8px 6px #06062766)}
+.actors>div:first-child{transform:scaleX(-1)}
+#caption:not(:empty){position:absolute;top:10px;left:50%;transform:translateX(-50%);color:#ffebbe;background:#151b2ada;border:1px solid #edd4a95e;border-radius:20px;padding:7px 14px;white-space:nowrap;max-width:100%;font-size:13px}
+.demo{max-width:980px;margin:0 auto 28px}
+.demo #stage{margin:12px 0;border-radius:12px}
+#history{max-height:126px;overflow:auto;color:var(--muted);font-size:13px;line-height:1.9}
+#meters{display:flex;gap:24px;margin-top:15px}
+#meters>div{flex:1}
+#meters span:not(.kind){float:right}
+meter{display:block;width:100%;height:17px}
+.rules{line-height:1.9;margin-bottom:30px}
+.rules h2{margin-top:15px}
+.rules p{margin-top:10px}
+table{border-collapse:collapse;width:100%;text-align:center;margin:8px 0;font-size:13px}
+td,th{padding:7px;border:1px solid var(--line)}
+th,.current{background:#f2f4ef}
+.up{background:#ddf1e5;color:#15634f;font-weight:bold}
+.down{background:#feeee7;color:#ab532a}
+.scroll{overflow:auto}
+.scroll td{white-space:nowrap}
+@media(max-width:1050px){
+  .columns{grid-template-columns:35% 1fr;gap:14px}
+  article,.detail{padding:15px}
+  .library{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .slot{font-size:12px}.slot small{display:none}
+  .controls{gap:12px}.controls small{display:none}
+  nav{gap:13px}.top{min-height:60px}
+  #commands{grid-template-columns:1fr 1fr}
+}
+@media(max-width:800px){
+  .brand,.brand strong{font-size:15px}.stamp{display:none}
+  .filters button{font-size:12px;padding:5px 7px}
+  .symbol{width:35px;height:35px}
+  .tile{padding:7px;gap:6px;font-size:12px}
+  .tile i{bottom:5px;top:auto;right:4px}
+  .detail .item .symbol{width:40px;height:40px}
+  .rowbtn button{font-size:12px}
+  .controls label{font-size:12px;gap:6px}
+}
+@media(max-width:680px){
+  .top{flex-direction:column;padding-top:10px}
+  nav{justify-content:center}nav button{padding-bottom:10px}
+  .columns{display:block}
+  .controls{gap:6px;justify-content:space-between}
+  .controls label{flex-wrap:wrap}
+  .controls input{width:80px}select{padding-right:5px}
+  .portrait{display:flex;align-items:center;padding:8px 0;justify-content:space-around}
+  .pet{height:133px;width:37%}
+  .title{display:block;padding:0 0 0 14px}
+  .title span:last-child{display:block;font-size:11px;margin-top:7px}
+  .numbers{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:0 18px 0 0}
+  h1{font-size:20px}h2{font-size:16px}
+  .detail p{min-height:33px}.metrics{margin:9px 0;padding:6px 0}
+  .code{display:none}
+  article{margin-top:12px}
+  .slot .symbol{width:38px;height:38px}
+  .filters{gap:1px}.tile{overflow-wrap:anywhere}
+  .rules,.demo{padding:10px;overflow:auto}
+  .actors>div{height:73%}
+  td,th{padding:3px}table{font-size:11px}
+  .demo .heading small{display:none}
+}
+/* 避免游戏桌宠节点的尺寸规则影响同名选择框。 */
+.controls #pet{width:auto;height:auto;cursor:pointer}
+.controls label{white-space:nowrap}
+.library{max-height:clamp(297px,calc(27vh + 106px),406px)}
+@media(max-width:420px){.controls label{gap:4px}.controls input{width:60px}}
+/* 雷系特效连看区，缩窄窗口后分成两排，保留各招的名称。 */
+.thunder-strip{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;background:#142439;padding:12px}
+.thunder-strip button{display:grid;place-items:center;gap:6px;color:#e0deb9;padding:8px 0 6px;border:1px solid transparent;border-radius:8px;font-size:12px}
+.thunder-strip button[aria-pressed=true]{color:#ffe993;border-color:#f0b85f;background:linear-gradient(#65502f,#39334b);box-shadow:inset 0 0 15px #ffbf4124}
+.thunder-strip button:hover{background:#394563}
+.thunder-strip .symbol{width:38px;height:38px;border-radius:8px}
+@media(max-width:740px){.thunder-strip{grid-template-columns:repeat(4,1fr);gap:4px;padding:6px}.thunder-strip button{font-size:11px}.thunder-strip .symbol{width:30px;height:30px}}
+/* 选择示范异兽时保留主标题和关闭按钮。 */
+#performer{margin-left:auto;color:var(--green);padding:7px 9px}
+@media(max-width:600px){
+  #popup .heading{flex-wrap:wrap;padding:10px;gap:6px}
+  #popup .heading .item{flex:1 1 100%}
+  #performer{margin-left:0}
+  #popup .heading p{font-size:12px}
+}

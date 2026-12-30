@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>山海异兽 · 第三卷 | 桌宠擂台审核稿</title>
+  <link rel="stylesheet" href="review.css">
+  <script defer src="data.js"></script>
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <!-- 复用六宠审核页的透明度曲线预览白泽毛发，保留生成原稿的透明通道。 -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs><filter id="fur"><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 .006 .035 .12 .32 .62 .85 .96 1 1 1"/></feComponentTransfer></filter></defs>
+  </svg>
+  <!-- 所有切换均停留在本地，不连接游戏或存档。 -->
+  <header><div><small>桌宠擂台　/　山海图鉴　·　卷三</small><h1>山海异兽 <i>叁</i></h1></div>
+    <div class="tools"><span>原色审核稿　·　v2.8.12 已接入</span>
+    <button id="mirror" aria-pressed="false">镜像</button><button id="light" aria-pressed="false">浅底</button>
+    <button id="all" aria-pressed="false">全部 45 张</button></div>
+  </header>
+  <main>
+    <section id="atlas" hidden></section>
+    <div id="single">
+      <nav id="pets" aria-label="选择异兽"></nav>
+      <section class="spread">
+        <article id="hero">
+          <div class="heading"><div><small id="index"></small><h2 id="title"></h2></div>
+            <div class="align"><strong id="element"></strong><p id="motto"></p></div></div>
+          <a id="original" target="_blank" title="打开单张原图"><img id="portrait" alt=""></a>
+          <div class="caption"><b id="stage"></b><a id="sheet" target="_blank">打开生成图集 ↗</a></div>
+          <div id="trait"></div>
+        </article>
+        <article class="growth">
+          <div class="heading"><h3>成长九相</h3><span>点选立绘查看该阶段</span></div>
+          <div id="grid"></div>
+          <div class="heading controls"><label for="level" id="lv"></label><input type="range" id="level" min="1" max="50" value="50">
+            <select id="branch" aria-label="十级分支"><option value="flame">烈焰型</option><option value="armor">铁壁型</option></select></div>
+          <div id="stats"></div>
+          <p>10 级二选一，15 级起共用立绘，分支加成保留。面板为零喂食倾向的试算值。</p>
+        </article>
+      </section>
+      <!-- 正式包的动作和状态从客户端目录直接读取，和成长原稿分开展示。 -->
+      <details id="frames"><summary>游戏动作与状态　·　12 张</summary>
+        <p>前九张是 Lv.5–9 专属动作，其他阶段沿用本阶段立绘。末三张用于挂机面板。</p>
+        <div id="poses"></div>
+      </details>
+      <details id="progress"><summary>逐级成长　·　Lv.1 – 50</summary><div class="scroll"><table id="levels"></table></div></details>
+      <article class="panel">
+        <div class="heading"><h3>技能与配招</h3><button id="reset">恢复推荐</button></div>
+        <p id="rules"></p><p>策略对战中，10、20、35 级本系招式命中会改变天气，同系伤害提高 20%，持续 3 回合。<a href="icons.png" target="_blank">查看 24 个新图标 ↗</a></p><p id="slots"></p>
+        <div id="moves"></div>
+      </article>
+      <details id="matchups"><summary>九系克制表与联机建议　·　提案</summary>
+        <p>行是招式属性，列是目标属性。通用招式对所有属性均为 1 倍。新系为光、暗、金。</p>
+        <div class="scroll"><table id="matrix"></table></div>
+        <p>建议九系使用独立对战协议，旧版可在列表看到升级提示，双方升级后再发起挑战。保留手动应战和超时规则。详见<a href="DESIGN.md" target="_blank">完整设计方案 ↗</a>。</p>
+      </details>
+      <footer>本页保留第三卷审核数据，动作和状态取自游戏资源。烛龙和白泽的图集末格仅供参考，满级以首领原图为准。</footer>
+    </div>
+  </main>
+</body>
+</html>
+
+

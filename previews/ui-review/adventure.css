@@ -1,0 +1,111 @@
+/* 大厅将模式、我方阵容、对手分为三行，避免好友信息和编队嵌套。 */
+.modes,.roster{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+.modes button{overflow:hidden;background:#163a3c;position:relative;border-radius:10px;height:97px;isolation:isolate;color:white;flex-direction:column;align-items:flex-start;padding:14px 10px 0;gap:2px}
+.modes img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;opacity:.6}
+.modes img+img{width:86px;height:86px;inset:-4px -12px auto auto;opacity:1;object-fit:contain}
+.modes button:before{content:'';position:absolute;inset:0;background:linear-gradient(35deg,#0b222dfc,#112530ba 42%,transparent 70%);z-index:0}
+.modes b,.modes small{color:white;z-index:1}.modes b{font-size:16px}.modes small{color:#d7e7e4}
+.modes .selected{outline:2px solid #b78035;outline-offset:2px}.modes .selected b{color:#ffdc90}
+.lineup{background:#e7efe8;border:1px solid #cbdad1;border-radius:9px;padding:7px 15px;gap:9px}
+.lineup img,.friends img{width:51px;height:51px}.lineup>div{margin-right:14px}.lineup>img:not(:first-child){width:33px;height:33px;border-radius:6px}
+.lineup button,.friends button,.setting button,.missioninfo .primary{margin-left:auto}
+.arena .title{margin:0}.friends{margin-top:-13px}
+.friends>div{gap:15px;border-bottom:1px solid #dfdbcd;height:72px}.friends>div>div{width:135px}.friends>div>small{margin-left:auto;min-width:60px;display:flex;gap:5px;align-items:center}.friends button{height:32px;font-size:13px;min-width:84px}
+.missions{flex:1;display:grid;grid-template-columns:162px 1fr;gap:16px}.missions>div{overflow:auto}
+.missions>div button{width:100%;height:55px;justify-content:flex-start;padding:0 12px;gap:13px;margin-bottom:9px;font-weight:bold}
+.missions>div small{color:#996b30;font:italic 16px Georgia}.missions>div svg{margin-left:auto}
+.scenery{position:relative;height:57%;color:white;background:#1b4344;overflow:hidden}
+.scenery img{width:100%;height:100%;object-fit:cover;position:absolute;opacity:.75}.scenery img+img{width:53%;right:3%;object-fit:contain;opacity:1}
+.scenery:after{content:'';position:absolute;inset:0;background:linear-gradient(30deg,#0b2a35eb,transparent 55%)}
+.scenery h1,.scenery span{position:absolute;z-index:1;left:25px;bottom:52px;font-size:32px;text-shadow:0 2px 5px #122}
+.scenery span{bottom:25px;font-size:16px;color:#ffe098}.missioninfo{padding:17px 21px}.missioninfo p{margin:13px 0;min-height:49px}.missioninfo img{height:39px}.missioninfo .row{justify-content:flex-start}
+.roster{grid-template-columns:repeat(5,1fr)}.roster button{height:117px}.roster img{height:81px}
+.feature{position:relative;display:flex;align-items:center;flex:1;gap:18px;isolation:isolate}.feature:before{content:'';z-index:-1}.feature img{width:45%;max-height:280px;filter:drop-shadow(0 7px 4px #18434a52)}
+.feature section{flex:1;padding:12px 21px}.feature p{margin:13px 0}.feature a{color:var(--jade)}
+.setting{height:58px;border-bottom:1px solid var(--line);padding-bottom:12px}.setting input{margin-left:auto;accent-color:var(--jade)}.setting b{width:56px;text-align:right}.settings .title{margin:8px 0 0}
+.veil{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:#0a25338a}
+.dialog{background:var(--paper);padding:21px 24px;width:440px;max-width:94%;max-height:90%;overflow:auto;border-radius:13px;border:1px solid #ccac70;box-shadow:0 15px 48px #061f2540}
+.dialog p{margin:12px 0 17px}.moveinfo{gap:13px}.moveinfo img{width:52px;border-radius:8px}
+.dialog .primary{width:100%}.dialog textarea{width:100%;border:1px solid var(--line);padding:10px;border-radius:8px;resize:none;margin:12px 0}
+.available{margin-top:14px;max-height:300px;overflow:auto}.available .move{height:53px}.available .move img{width:32px;height:32px}
+/* 对战台独立布局。战报和技能说明不再占用整列，保留中央战场。 */
+#game.duel{grid-template-columns:1fr;grid-template-rows:44px auto}.return{color:#ffe2a8}.duel .headlabel{position:absolute;left:50%;transform:translateX(-50%);font-size:14px;letter-spacing:2px}.duel .volume{margin-left:auto}
+.battle{display:flex;flex-direction:column}.field{position:relative;flex:1;background-size:cover;background-position:center 54%;isolation:isolate}
+.field:before{content:'';position:absolute;inset:0;background:linear-gradient(#0d182bca,transparent 40%,transparent 85%,#0a1b2b66);z-index:-1}
+.combatants{display:grid;grid-template-columns:1fr 122px 1fr;padding:15px 18px 0;color:white}
+.hp{background:linear-gradient(120deg,#0e2437ef,#172d40ca);padding:10px 16px;border:1px solid #cbbf9569;border-radius:10px;position:relative}
+.hp>div:first-child{display:flex;align-items:center;gap:10px;font-size:17px}.hp .element{padding:1px 6px;color:white;background:var(--el);border:0;font-size:11px}.hp small{color:#c6ddd8}
+.hp strong{margin-left:auto;font-size:14px}.hp .track{margin-top:7px;height:8px;background:#051a25}
+.hp i{background:linear-gradient(90deg,#359c76,#79efb2)}.hp:last-child i{background:linear-gradient(90deg,#e18453,#ffd98b)}
+.hp>span{position:absolute;top:calc(100% + 5px);font-size:12px;left:2px;background:#0e243aca;color:#ffd895;border-radius:4px;padding:3px 9px}.hp:last-child>span{right:2px;left:auto}
+.round{text-align:center;font-size:14px;color:#ffedc2;padding-top:7px}.round b{font:italic bold 35px Georgia}
+.weather{position:absolute;top:90px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:12px;color:#d3efff;background:#0d233cdc;padding:5px 15px;border-radius:18px;border:1px solid #6396b6}
+.fighter{position:absolute;width:37%;height:67%;bottom:4%;filter:drop-shadow(0 8px 4px #081a3180)}
+.left{left:4%;transform:scaleX(-1)}.right{right:4%}
+.commands{height:145px;padding:6px 18px 18px;border-top:2px solid #be9c5d}
+.msg{height:38px;display:flex;align-items:center;gap:18px;font-size:13px;margin-bottom:5px}
+.msg button:last-child{margin-left:auto;color:#95543b}.msg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skills{grid-template-columns:repeat(4,1fr)}.skills .move{height:75px;font-size:16px;background:#fffdf6}.skills .move.chosen{background:#fff3d7}
+.skills .move img{height:49px;width:49px}.skills b{margin-bottom:5px}.skills em{top:16px;font-size:11px;bottom:auto}.skills .move small{font-size:11px}
+/* 320 × 220 的掌心布局：收起侧栏，主操作和技能在首屏，长列表内部滚动。 */
+@media(max-height:420px),(max-width:545px){#review{display:none}}
+.mini#game{border-radius:9px;grid-template:30px 190px / 1fr;font-size:11px}
+.mini header{gap:8px;padding:0 7px}.mini .brand{font-size:15px;letter-spacing:1px}.mini .brand img,.mini .volume{display:none}
+.mini .hamb{display:flex}.mini .headlabel{font-size:10px}.mini .zoom button{width:21px;height:19px;font-size:10px}.mini .zoom button:nth-child(2){width:35px}
+.mini nav{display:none}.mini.menu-open nav{position:absolute;inset:30px 0 0;display:grid;grid-template-columns:repeat(3,1fr);z-index:4;padding:9px;gap:5px}
+.mini nav hr{display:none}.mini nav button{margin:0;height:100%;font-size:13px;background-color:#ffffff0f}.mini nav button.active{background:#e9c581}
+.mini .lower,.mini .trait,.mini .profile p,.mini .stageinfo span{display:none}
+.mini .hero{height:151px;grid-template-columns:48% 52%}.mini .heroart{width:127px;height:127px;top:2px}
+.mini .switch{bottom:5px;height:20px;font-size:10px;padding:0 7px}.mini .switch svg{width:11px}
+.mini .profile{padding:15px 11px 0 2px}.mini .identity{gap:6px}.mini .identity h1{font-size:21px;letter-spacing:0}.mini .identity strong{font-size:13px}
+.mini .element{font-size:10px;padding:1px 4px}.mini .stageinfo{font-size:10px;margin-top:4px;letter-spacing:0}.mini .stats{margin:10px 0;padding:8px 0;gap:9px 12px}.mini .stats>div{font-size:10px;gap:2px}.mini .stats svg{width:11px}.mini .stats b{font-size:12px}
+.mini .quick{display:grid;grid-template-columns:repeat(4,1fr);height:39px;color:var(--jade)}.mini .quick button{font-size:12px}
+.mini article:not(.pet){overflow-y:auto}.mini .page{padding:8px;gap:7px;height:auto;min-height:100%}.mini .pagehead{height:23px;gap:8px}.mini h1,.mini h2{font-size:15px}
+.mini .tabs{padding:2px;gap:0}.mini .tabs button{min-width:0;font-size:10px;padding:4px 6px}
+.mini .outline,.mini .primary,.mini .disabled,.mini .link{font-size:10px;min-height:0;height:23px;padding:0 6px;gap:4px}.mini .link svg,.mini .outline svg{width:12px}
+.mini .notice,.mini .search,.mini .lineup img:not(:first-child){display:none}
+.mini .split{grid-template-columns:1fr 117px;gap:6px;flex:auto;align-items:start}.mini .grid{grid-template-columns:repeat(3,1fr);gap:4px;padding:0;max-height:174px;scrollbar-width:none}
+.mini .bag .grid{max-height:108px}.mini .grid button,.mini .roster button{height:52px;font-size:9px;gap:1px;border-radius:5px}.mini .grid img,.mini .roster img{width:33px;height:33px}
+.mini .grid small{font-size:8px;right:1px;top:0;padding:0 2px}.mini aside{padding:5px;gap:3px;border-radius:6px}.mini .artbox,.mini aside .note{display:none}.mini aside h2{font-size:12px}
+.mini aside p,.mini p{font-size:10px;line-height:1.4;margin:1px 0;padding:2px 0}.mini small{font-size:9px}
+.mini .modes,.mini .roster{gap:5px}.mini .modes button{height:48px;padding:20px 3px 0;gap:0;border-radius:6px}
+.mini .modes b{font-size:11px}.mini .modes small{display:none}.mini .modes img+img{width:41px;height:41px;right:-4px}
+.mini .lineup,.mini .friends>div{height:38px;gap:7px;padding:2px 6px}.mini .lineup img,.mini .friends img{width:32px;height:32px}.mini .arena .lineup{display:none}.mini .friends{margin-top:-5px}.mini .friends>div>div{width:68px}.mini .friends button{min-width:49px}
+.mini .title{margin:0;line-height:22px;gap:6px}.mini .title h2{font-size:13px}
+.mini .missions{grid-template-columns:82px 1fr;gap:6px}.mini .missions>div{height:140px}.mini .missions>div button{height:24px;font-size:10px;padding:0 3px;gap:4px;margin-bottom:4px}.mini .missions>div svg{display:none}
+.mini .scenery{height:66px}.mini .scenery h1{left:9px;bottom:23px;font-size:16px}.mini .scenery span{left:9px;bottom:7px;font-size:11px}
+.mini .missioninfo{padding:5px}.mini .missioninfo p{min-height:0}.mini .missioninfo img{height:20px}.mini .row{gap:3px}
+.mini .feature section{padding:7px}.mini .feature{gap:2px;flex:auto}.mini .feature img{width:37%}.mini .setting{height:32px;padding:0 0 4px}
+.mini.duel .headlabel{left:44%;font-size:9px;letter-spacing:0}.mini.duel .zoom{margin-left:auto}
+.mini .commands{height:62px;padding:1px 4px 3px}.mini .msg{height:18px;font-size:9px;gap:5px;margin-bottom:1px}.mini .msg button{height:16px;font-size:9px}
+.mini .skills{gap:4px}.mini .skills .move{height:36px;padding:3px;font-size:10px;gap:3px;border-radius:5px}.mini .skills .move img{width:20px;height:20px;border-radius:4px}
+.mini .skills b{margin:0;font-size:9px}.mini .skills small,.mini .hp>span,.mini .hp small,.mini .hp .element{display:none}.mini .skills em{position:static;display:none}.mini .skills .move>div{align-self:flex-start}.mini .skills .move em{display:block;position:absolute;top:18px;right:auto;left:27px;font-size:8px}
+.mini .combatants{padding:4px;grid-template-columns:1fr 54px 1fr}.mini .hp{padding:3px 6px;border-radius:5px}.mini .hp>div:first-child,.mini .hp strong{font-size:10px}.mini .hp .track{margin-top:2px;height:4px}
+.mini .round{font-size:9px;padding:2px 0}.mini .round b{font-size:14px}.mini .weather{font-size:8px;top:36px;gap:3px;padding:1px 4px}.mini .weather svg{width:10px;height:10px}
+.mini .dialog{padding:9px 12px}.mini .dialog p{margin:7px 0}.mini .available{gap:4px}.mini .move{height:37px;padding:3px}.mini .move img,.mini .moveinfo img{width:26px;height:26px}
+/* 小窗减少非必要留白，确保常用按钮在可视范围内。 */
+.mini .painting{background:linear-gradient(90deg,transparent 31%,#f8f6eb 52%),var(--land) left center/100% 100%}
+.mini .scenery{height:55px}.mini .missioninfo{padding:3px 5px}.mini .missioninfo .tabs button{padding:2px 5px}
+.mini .missions>div{scrollbar-width:none}.mini .missioninfo p{margin:3px 0}
+.mini .feed .grid,.mini .looks .grid{max-height:145px}
+.mini .roster button{height:37px;gap:0}.mini .roster img{height:23px}
+.mini .pact .feature{min-height:97px}.mini .pact .feature section{padding:3px 6px}
+.mini .pact .feature img{width:31%}.mini .pact .feature p{margin:0;padding:1px 0}
+.mini .pact .feature .primary{margin-top:3px}
+.mini .pact .feature:before{background:linear-gradient(90deg,transparent 18%,#f8f6eb 43%),var(--land) left center/cover}
+/* 选招倒计时占用两条血条之间的固定位置，不推挤技能与天气。 */
+.turnClock{--rim:#f8d895;--face:#11293d;position:relative;justify-self:center;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;line-height:1;border-radius:50%;color:var(--rim);background:radial-gradient(circle closest-side,var(--face) 84%,transparent 86%),conic-gradient(var(--rim) var(--arc),#405663 0);box-shadow:0 0 0 3px #102737,0 0 0 4px #d1b17288,0 3px 12px #03172588}
+.turnClock b{font:700 27px/1 Georgia,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums;color:#fffaf0}
+.turnClock small{color:inherit;font-size:11px;margin-top:3px}
+.turnClock.urgent{--rim:#ff896d;--face:#501f22;box-shadow:0 0 0 3px #361e29,0 0 0 4px #ef806a,0 0 18px #e1442990}
+.turnClock.urgent b{color:#ffb196}
+.msg .warning{color:#ae3322;font-weight:700}
+.matchType{border-right:1px solid #739690;padding-right:15px;margin-right:8px}
+.skills button:disabled,#review button:disabled{cursor:default;pointer-events:none}
+.skills button:disabled:not(.chosen){opacity:.68}
+#review button:disabled{opacity:.58}
+#review{max-width:100%;flex-wrap:wrap;justify-content:center}
+.mini .matchType,.mini .turnClock small{display:none}
+.mini .turnClock{width:27px;height:27px;box-shadow:0 0 0 1px var(--face)}
+.mini .turnClock b{font:700 14px/1 Arial,sans-serif}
+.mini .turnClock.urgent{box-shadow:0 0 0 1px #ff8766,0 0 6px #d44733}

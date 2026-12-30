@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山海机铠 · 满级机械进化</title>
+<style>
+/* 设计稿与现有数据分区陈列，缩窄页面时角色栏改为横向选择。 */
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#193d3b;font:15px/1.6 "Microsoft YaHei",sans-serif}header{background:#0d3234;color:#fff9e7;border-bottom:3px solid #c89b54}
+.top,main{max-width:1220px;margin:auto;padding:20px 32px}.top{display:flex;align-items:center;gap:20px}header b{font:700 27px Georgia,SimSun,serif;letter-spacing:4px}header span{color:#e9c891}a{color:inherit}header a{margin-left:auto}
+main{display:grid;grid-template-columns:222px minmax(0,1fr);gap:24px;margin:6px auto 28px}
+h2,h3,p{margin:0}button,input{font:inherit;cursor:pointer}button{color:inherit;border:1px solid transparent;background:none;border-radius:10px}button:hover{border-color:#c8aa74}
+nav{display:grid;gap:4px}nav button{display:flex;align-items:center;gap:13px;text-align:left;padding:5px 10px}nav img{width:50px;height:50px;object-fit:contain}small{display:block;font-size:12px;color:#637672}nav [aria-pressed=true],.branches [aria-pressed=true]{color:white;background:#155550}nav [aria-pressed=true] small{color:#f0cc90}
+h3{font-size:15px;margin:0 0 10px}aside h3{padding:0 10px;letter-spacing:2px}
+article{min-width:0}.hero,section,details{border:1px solid #ddd9cc;border-radius:17px;background:#fffef9;overflow:hidden}.hero{display:grid;grid-template-columns:44% 56%;min-height:354px}.portrait{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#356961,#0b2b31 76%);color:#f5d99e}
+.portrait:before{content:'';position:absolute;width:75%;aspect-ratio:1;border:1px solid #c7c28a72;border-radius:50%;box-shadow:0 0 0 7px #133d3c,0 0 0 8px #f2d38545}
+#image{position:relative;width:86%;height:296px;object-fit:contain;margin:26px 0 36px}.portrait small,.portrait strong{position:absolute;color:inherit;z-index:1}.portrait small{bottom:13px}.portrait strong{top:12px;left:18px;font-size:12px;letter-spacing:1px}
+.copy{padding:24px 28px}.eyebrow{color:#95672e;font-size:12px;font-weight:bold;letter-spacing:2px}h1{margin:4px 0 8px;font:700 34px/1.5 SimSun,serif;letter-spacing:3px}.copy h2{font-size:18px;margin:17px 0 4px;border-top:1px solid #e5dfd0;padding-top:13px}.goal{margin-top:17px;background:#e9f1eb;border-left:3px solid #418a76;padding:10px 12px;border-radius:4px}.goal b{margin-right:10px}
+section,details{margin-top:16px;padding:16px 22px}.row,.stats,.steps,.branches{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row{justify-content:space-between}.steps{gap:4px;margin:10px 0}.steps button{font-size:13px;padding:5px 10px;background:#f1eee5;border-radius:6px}.steps [aria-pressed=true]{background:#fae3b9;color:#694514;border-color:#bd8e46}
+.branches{gap:2px;background:#e9eee8;padding:3px;border-radius:8px}.branches button{font-size:13px;padding:3px 13px;border-radius:6px}input{width:100%;accent-color:#16655c}.stats{justify-content:space-between;margin:7px 0 14px}.stats b{font-size:19px;margin-left:6px}.stats span{font-size:13px}.moves{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.moves div,li{display:flex;align-items:center;gap:9px}.moves div{padding:7px;background:#f1f4ed;border-radius:7px;font-size:13px}img.icon{height:31px;width:31px;border-radius:7px}
+summary{cursor:pointer;font-weight:700}ul{margin:10px 0 0;padding:0}li{padding:9px 0;border-top:1px solid #e5dfd0;font-size:13px}li img{flex:none}footer{padding:15px 3px;color:#637672;font-size:13px}
+@media(max-width:880px){main{display:block;padding:15px}nav{display:flex;overflow:auto;margin-bottom:14px}nav button{flex:none}nav img{width:37px;height:37px}.top{padding:12px;gap:10px;flex-wrap:wrap}.moves{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.hero{display:block}.copy{padding:16px}#image{height:217px}.portrait:before{width:205px}header a{display:none}.top span{font-size:12px}.stats{gap:6px}section,details{padding:14px}.moves div{padding:5px}.steps button{padding:4px 7px}h1{font-size:28px}}
+/* 对照区始终显示满级机械稿，低等级只看原色。切换宠物时不展示上一只的机铠。 */
+.hero{display:block}.compare{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#3a5657}.portrait{min-width:0;background:radial-gradient(ellipse at center,#2f585a,#0b232a 83%)}.portrait:before{display:none}
+.portrait strong{position:static;justify-self:start;padding:14px 18px 0}.portrait small{position:static;padding:6px 0 14px}.portrait a{display:grid;place-items:center;width:100%;cursor:zoom-in}
+#image,#machine{width:93%;height:auto;aspect-ratio:1;object-fit:contain;margin:0}.copy{display:grid;grid-template-columns:1fr 1.08fr;gap:10px 28px;padding:20px 24px}.copy h2{margin:0;padding:0;border:none}.goal{margin:5px 0 0;grid-column:1/-1}.eyebrow{letter-spacing:1px}
+[hidden]{display:none!important}.compare.solo{grid-template-columns:1fr}.solo #image{width:min(90%,330px)}nav button.ready{border-color:#cdb783}nav button.ready small:after{content:"";font-size:11px}
+@media(max-width:620px){.copy{display:block;padding:16px}.copy h2,.goal{margin-top:12px}.portrait strong{padding:10px 6px 2px;font-size:11px;letter-spacing:0}.portrait small{font-size:11px}.hero h1{font-size:25px}.top a{display:block;font-size:12px}}
+</style></head><body>
+<header><div class="top"><b>山海机铠</b><span>满级机械进化 · v2.10.0</span><a href="../../docs/SHANHAI-MECHA.md">玩法说明 ↗</a></div></header>
+<main><aside><h3>异兽名录　/　11</h3><nav id="list" aria-label="选择山海异兽"></nav></aside>
+<article>
+<div class="hero">
+<div class="compare" id="compare">
+<div class="portrait"><strong id="who"></strong><img id="image" alt=""><small id="original"></small></div>
+<div class="portrait" id="design" hidden><strong id="title"></strong><a id="full" target="_blank" rel="noopener"><img id="machine" alt=""></a><small>v2.10.0 · 点击看原图 ↗</small></div>
+</div>
+<div class="copy"><div><div class="eyebrow" id="status"></div><h1 id="armor"></h1><p id="look"></p></div>
+<div><h2 id="special"></h2><p id="effect"></p></div><div class="goal"><b>精通目标</b><span id="quest"></span></div></div></div>
+<section><div class="row"><b id="stage"></b><div class="branches"><button id="fire">烈焰型</button><button id="guard">铁壁型</button></div></div>
+<div class="steps" id="steps"></div><input id="level" aria-label="宠物等级" type="range" min="1" max="50" value="50">
+<div id="stats" class="stats"></div><div id="growth"></div></section>
+<section><b>当前等级推荐配招</b><div id="equipped" class="moves"></div><small>成长基值取自 v2.9.2，零喂食倾向，无装备。未读取玩家配招。装甲能力仅在机关城和精通试炼使用，不占技能槽。</small></section>
+<details><summary id="count"></summary><ul id="skills"></ul></details>
+<footer>机关城三关　齿轮组 ＋ 灵能炉心 ＋ 合金甲片　→　满级后选择一只异兽永久进化　→　完成专属试炼</footer>
+</article></main><script src="data.js"></script><script>
+/** 本地规划页只显示审核快照，切换角色、等级和分支都不会保存到游戏。 */
+const by=id=>document.getElementById(id),root='../../pet-arena/public/';
+const steps=[[1,'幼年'],[5,'成长'],[10,'烈焰'],[10,'铁壁'],[15,'强化'],[20,'完全体'],[30,'觉醒'],[40,'极相'],[50,'终焉']];
+/** 按模板目录加载全部满级机铠，低等级只展示原色。 */
+const drafts=Object.fromEntries(review.plans.map(p=>[p.name,p.art.lv50.split('/').pop().replace('.webp','.png')]));
+const plans=[...review.plans].sort((a,b)=>Number(!!drafts[b.name])-Number(!!drafts[a.name]));
+let chosen=review.plans[0],branch=1;
+const moveMap=new Map(review.moves.map(m=>[m.id,m]));
+/** 展示当前等级可学技能以及后续解锁，区分装甲构想和正式游戏数据。 */
+function render(){
+  const lv=Number(by('level').value),p=chosen,row=p.levels[lv-1], [key,...values]=row[branch];
+  const index=Object.keys(review.forms).indexOf(key);
+  by('who').textContent=p.title+'系　/　Lv.'+lv;
+  by('image').src=root+p.art[key];by('image').alt=p.name+'原色立绘';
+  // 满级两条分支共用一张立绘，未出图的角色仅显示设计说明。
+  const draft=drafts[p.name], show=lv===50 && !!draft;
+  by('design').hidden=!show;by('compare').classList.toggle('solo',!show);
+  by('original').textContent='现有原色立绘';
+  by('status').textContent=lv!==50?'Lv.50 开放机械进化':draft?'满级机铠 · 四项属性 +10%':'满级机铠构想 · 待绘制';
+  if(show){
+    by('title').textContent=p.armor+'　/　Lv.50';
+    by('full').href=draft;by('machine').src=draft;by('machine').alt=p.name+'满级机械形态';
+  }else{
+    by('machine').removeAttribute('src');by('full').removeAttribute('href');
+  }
+  by('armor').textContent=p.armor;by('look').textContent=p.look;
+  by('special').textContent='装甲能力 · '+p.skill;by('effect').textContent=p.desc;by('quest').textContent=p.goal;
+  by('stage').textContent='Lv.'+lv+'　'+review.forms[key].label.split(' ').slice(1).join(' ');
+  by('growth').textContent=lv===50?'原色 → 机械 +10%　·　异色 +5%，形态不叠加，切回原色恢复原值。':'尚未满级 · Lv.50 才能机械进化。点击「50 终焉」查看满级方案。';
+  by('stats').innerHTML=values.map((n,i)=>'<span>'+['生命','攻击','防御','速度'][i]+'<b>'+n+(show?' → '+Math.round(n*110/100):'')+'</b></span>').join('');
+  by('list').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',p===plans[i]));
+  by('steps').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+  by('fire').setAttribute('aria-pressed',branch===1);by('guard').setAttribute('aria-pressed',branch===2);
+  const available=review.moves.filter(m=>m.element==='normal'||m.element===p.kind).sort((a,b)=>a.unlock-b.unlock);
+  const icon=m=>`<img class="icon" alt="" src="${root+m.icon}">`;
+  by('equipped').innerHTML=row[0].map(k=>{const m=moveMap.get(k);return `<div>${icon(m)}${m.name}</div>`}).join('');
+  by('count').textContent='技能图鉴　'+available.filter(m=>m.unlock<=lv).length+' / '+available.length+' 已可学习';
+  by('skills').innerHTML=available.map(m=>`<li>${icon(m)}<div><b>${m.name}</b>　${review.labels[m.element]} · Lv.${m.unlock}　${m.unlock>lv?'待解锁':row[0].includes(m.id)?'推荐装备':'可学'}<small>威力 ${m.power}　命中 ${m.accuracy}　PP ${m.pp}　优先级 ${m.priority}　特效 ${m.fx}</small>${m.desc}</div></li>`).join('');
+}
+/** 保留当前等级方便同级比较。点两个十级节点时同步切换成长分支。 */
+plans.forEach(p=>{
+  const b=document.createElement('button');
+  b.innerHTML=`<img alt="" src="${root+p.art.lv50}"><span>${p.name}<small>${p.armor}</small></span>`;
+  b.classList.toggle('ready',!!drafts[p.name]);b.onclick=()=>{chosen=p;render()};by('list').append(b);
+});
+steps.forEach(([lv,name],i)=>{
+  const b=document.createElement('button');b.textContent=lv+' '+name;
+  b.onclick=()=>{by('level').value=lv;if(lv===10)branch=i===2?1:2;render()};by('steps').append(b);
+});
+by('guard').onclick=()=>{branch=2;render()};by('fire').onclick=()=>{branch=1;render()};
+by('level').oninput=render;render();
+</script></body></html>

@@ -57,8 +57,12 @@ npm run dist
 
 便携版输出到 `pet-arena/release/v2.11.0/PetArena-Portable.exe`。发行附件只提供游戏，个人存档和修改器授权文件不随项目分发。
 
+## 参与开发
+
+欢迎 Fork 后在个人分支开发、测试并向 `main` 提交 Pull Request，由仓库所有者合并。贡献许可不包含独立发布衍生版本或单独分发游戏素材的授权。请先阅读[贡献流程](CONTRIBUTING.md)和[授权范围](LICENSE.md)。
+
 ## 项目导航
 
 - [游戏规则](pet-arena/src/core/) · [桌面界面](pet-arena/src/renderer/) · [手机页面](pet-arena/public/mobile/) · [Electron 主进程](pet-arena/electron/)
-- [游戏设计](docs/GDD.md) · [接口文档](docs/api/) · [美术与界面预览](previews/) · [贡献指南](AGENTS.md)
+- [游戏设计](docs/GDD.md) · [接口文档](docs/api/) · [美术与界面预览](previews/) · [开发约定](AGENTS.md)
 - [v2.11.0 自测记录](docs/TEST-2.11.0.md) 记录了模拟手机、跨版本联机测试和仍需真机验证的场景。
